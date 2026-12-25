@@ -1,0 +1,65 @@
+[workspace]
+members = ["windows-names"]
+resolver = "3"
+
+[package]
+name = "sg-installer"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+ctrlc = "3.5"
+getrandom = "0.4"
+tempfile = "3"
+crc32fast = "1.5"
+hex = "0.4"
+md-5 = "0.10"
+num-traits = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "arbitrary_precision"] }
+sha2 = "0.10"
+thiserror = "2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = {version = "1.1.6", features = ["fs", "process"]}
+flate2 = "1.1"
+
+[target.'cfg(windows)'.dependencies]
+flate2 = { version = "1.1", default-features = false, features = ["zlib-ng"] }
+process-wrap = {version="=10.0.1",default-features=false,features=["std","creation-flags","job-object"]}
+win32job = "2.0.3"
+windows = {version = "0.62", features = ["Win32_System_Threading"]}
+sg-windows-names = {path = "windows-names"}
+
+[build-dependencies]
+serde_json = "1"
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["unbounded_depth"] }
+ra-ap-rustc_lexer = "0.100"
+divan = "0.1"
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+unreachable_pub = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+exit = "deny"
+undocumented_unsafe_blocks = "deny"
+
+[profile.release]
+strip = true
+overflow-checks = true
+
+[profile.dev.package.libz-ng-sys]
+opt-level = 2
+debug = false

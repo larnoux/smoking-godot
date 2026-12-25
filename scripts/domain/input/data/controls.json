@@ -1,0 +1,74 @@
+{
+	"schema_version": 1,
+	"actions": [
+		{"id": "move_forward", "label": "Forward", "group": "move", "defaults": ["key:W", "key:Up"]},
+		{"id": "move_back", "label": "Back", "group": "move", "defaults": ["key:S", "key:Down"]},
+		{"id": "move_left", "label": "Strafe left", "group": "move", "defaults": ["key:A"]},
+		{"id": "move_right", "label": "Strafe right", "group": "move", "defaults": ["key:D"]},
+		{"id": "jump", "label": "Jump", "group": "move", "defaults": ["key:Space"]},
+		{"id": "crouch", "label": "Crouch", "group": "move", "defaults": ["key:C"]},
+		{"id": "walk", "label": "Walk", "group": "move", "defaults": ["key:Shift"]},
+		{"id": "lean_left", "label": "Lean left", "group": "move", "defaults": ["key:Q"]},
+		{"id": "lean_right", "label": "Lean right", "group": "move", "defaults": ["key:E"]},
+
+		{"id": "turn_left", "label": "Turn left", "group": "look", "defaults": ["key:Left"]},
+		{"id": "turn_right", "label": "Turn right", "group": "look", "defaults": ["key:Right"]},
+		{"id": "look_up", "label": "Look up", "group": "look", "defaults": ["key:PageDown"]},
+		{"id": "look_down", "label": "Look down", "group": "look", "defaults": ["key:Delete"]},
+		{"id": "center_view", "label": "Centre view", "group": "look", "defaults": ["key:End"]},
+		{"id": "strafe", "label": "Strafe with the turn keys", "group": "look", "defaults": ["key:Alt"]},
+
+		{"id": "attack", "label": "Fire / left pistol", "group": "combat", "defaults": ["mouse:left"]},
+		{"id": "aim", "label": "Sights / right pistol", "group": "combat", "defaults": ["mouse:right", "key:V"]},
+		{"id": "attack_alt", "label": "Alternate fire", "group": "combat", "defaults": ["mouse:middle"]},
+		{"id": "reload", "label": "Reload", "group": "combat", "defaults": ["key:R"]},
+		{"id": "use", "label": "Use / take over bot", "group": "combat", "defaults": ["key:F"]},
+		{"id": "holdable", "label": "Use item (scope)", "group": "combat", "defaults": ["key:Enter", "key:Kp Enter"]},
+		{"id": "drop_weapon", "label": "Drop weapon", "group": "combat", "defaults": ["key:G"]},
+
+		{"id": "weapon_1", "label": "Melee", "group": "weapons", "defaults": ["key:1"]},
+		{"id": "weapon_2", "label": "Pistol", "group": "weapons", "defaults": ["key:2"]},
+		{"id": "weapon_3", "label": "Gun", "group": "weapons", "defaults": ["key:3"]},
+		{"id": "weapon_4", "label": "Other", "group": "weapons", "defaults": ["key:4"]},
+		{"id": "weapon_next", "label": "Next weapon", "group": "weapons", "defaults": ["wheel:up", "key:BracketRight"]},
+		{"id": "weapon_prev", "label": "Previous weapon", "group": "weapons", "defaults": ["wheel:down", "key:BracketLeft"]},
+		{"id": "last_weapon", "label": "Last weapon used", "group": "weapons", "defaults": ["key:X"]},
+
+		{"id": "scoreboard", "label": "Scores", "group": "interface", "defaults": ["key:Tab"]},
+		{"id": "buy_menu", "label": "Buy menu", "group": "interface", "defaults": ["key:B"]},
+		{"id": "inventory", "label": "Inventory", "group": "interface", "defaults": ["key:I"]},
+		{"id": "spectate", "label": "Spectate / play", "group": "interface", "defaults": ["key:O"]},
+		{"id": "admin_panel", "label": "Server admin", "group": "interface", "defaults": ["key:F5"]},
+		{"id": "vote_yes", "label": "Vote yes", "group": "interface", "defaults": ["key:F1"]},
+		{"id": "vote_no", "label": "Vote no", "group": "interface", "defaults": ["key:F2"]}
+	],
+	"options": [
+		{"id": "mouse.sensitivity", "type": "float", "group": "mouse", "default": 1.0, "minimum": 0.1, "maximum": 5.0, "step": 0.05, "format": "%.2fx", "label": "Mouse sensitivity"},
+		{"id": "mouse.acceleration", "type": "float", "group": "mouse", "default": 0.0, "minimum": 0.0, "maximum": 10.0, "step": 0.05, "format": "%.2f", "zero_label": "Off", "label": "Mouse acceleration"},
+		{"id": "mouse.invert_y", "type": "bool", "group": "mouse", "default": false, "label": "Invert mouse"},
+		{"id": "mouse.smoothing", "type": "bool", "group": "mouse", "default": false, "label": "Smooth mouse"},
+		{"id": "toggle.crouch", "type": "bool", "group": "mouse", "default": false, "label": "Crouch toggles"},
+		{"id": "toggle.walk", "type": "bool", "group": "mouse", "default": false, "label": "Walk toggles"},
+		{"id": "toggle.aim", "type": "bool", "group": "mouse", "default": false, "label": "Sights toggle"},
+		{"id": "keyboard.turn_speed", "type": "float", "group": "look", "default": 140.0, "minimum": 30.0, "maximum": 400.0, "step": 5.0, "format": "%d°/s", "label": "Turn speed"},
+		{"id": "keyboard.pitch_speed", "type": "float", "group": "look", "default": 140.0, "minimum": 30.0, "maximum": 400.0, "step": 5.0, "format": "%d°/s", "label": "Look up / down speed"},
+		{"id": "touch.controls", "type": "bool", "group": "interface", "default": true, "label": "Touch screen controls"}
+	],
+	"reserved": [
+		{"binding": "key:Escape", "reason": "opens the menu"},
+		{"binding": "key:F3", "reason": "is left free in a match (F12 opens the debug panel)"},
+		{"binding": "key:F4", "reason": "is left free in a match (F12 opens the debug panel)"},
+		{"binding": "key:F6", "reason": "is left free in a match (F12 opens the debug panel)"},
+		{"binding": "key:F7", "reason": "is left free in a match (F12 opens the debug panel)"},
+		{"binding": "key:F8", "reason": "is left free in a match (F12 opens the debug panel)"},
+		{"binding": "key:F9", "reason": "is left free in a match (F12 opens the debug panel)"},
+		{"binding": "key:F10", "reason": "is left free in a match (F12 opens the debug panel)"},
+		{"binding": "key:F11", "reason": "is left free in a match (F12 opens the debug panel)"},
+		{"binding": "key:F12", "reason": "opens the debug panel"}
+	],
+	"fixed": [
+		{"keys": "Esc", "label": "Menu / pause / close"},
+		{"keys": "F12", "label": "Debug panel: performance overlay, bot labels, collision shapes, aim views, and restart or quit where the game has them"},
+		{"keys": "1-9, 0, arrows, Enter, Space", "label": "Buy menu navigation while it is open (original); bindable for play"}
+	]
+}

@@ -1,0 +1,58 @@
+tech3bsp - licence notice
+
+Component: tech3bsp, a Godot addon that reads Quake 3 / Tech 3 BSP map files.
+Upstream:  https://github.com/daniel-abbott/tech3bsp
+Commit:    7adf74b7821db7c7c944343c65ae526ceed764f7
+Licence:   MIT. Copyright (c) 2025 Daniel Abbott.
+
+What a build carries of it, as of 2026-10-09. This project patches a copy of the
+addon's map reader by text substitution (tools/maps/prepare_reference_maps.ps1) into
+assets/_restricted_derivatives/reference_maps/ on the machine that bakes the maps.
+That folder holds
+  - addons/tech3bsp/tech3bsp_reader.gd (the patched copy of the addon's reader),
+  - addons/tech3bsp/BSPScene.gd (the patched copy of the addon's scene script),
+  - the rest of addons/tech3bsp/ (reference_tech3_math.gd, example scenes, shaders),
+  - bsp_test_reader.gd, the reader bridge generated from
+    tools/maps/bsp_test_reader.gd.template, in which some functions are adapted from
+    the addon's reader,
+  - bridge_materials.gd and one loader script per map.
+The game's code pack (SmokinGuns.pck) is exported with
+assets/_restricted_derivatives/reference_maps/*.gd and
+assets/_restricted_derivatives/reference_maps/addons/* excluded (export_presets.cfg,
+tools/release/release_surface.json), so none of the files above is in a build. A baked
+map load runs none of them.
+What a build still carries that came out of the addon:
+  - the baked map data in MapData.pck. The patched reader was run on the original
+    maps when the data was baked; the pack holds the resulting geometry and tables
+    and no file of the reader.
+  - scripts/adapters/maps/map_bundle_reader.gd defines TextureRow, a row of three
+    fields (name, flags, content_flags), the three fields of the addon reader's
+    BSPTexture class.
+This notice is copied into every build (build_release.ps1, licenses/).
+planning/ASSET_IMPORT_REFACTOR_PLAN.md section 13.6 records how this was traced.
+
+The licence text of the addon follows the separator line below, copied byte for
+byte from the LICENSE file of the commit above. The separator line is not part
+of it.
+-----8<----- tech3bsp LICENSE, verbatim, starts on the next line -----
+MIT License
+
+Copyright (c) 2025 Daniel Abbott
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

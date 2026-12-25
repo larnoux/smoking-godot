@@ -1,0 +1,11 @@
+{"schema": "sg.content.source_profile/1", "profile_id": "sg11", "profile_version": 1,
+ "title": "Smokin' Guns 1.1",
+ "archives": [
+  {"path": "smokinguns/sg_pak0.pk3", "size": 387526330, "sha256": "49dbb50da958d910f62d34eba7abb52bbd5c75b7d2ed402a36be8237ed186100"},
+  {"path": "smokinguns/included_fanpak0.pk3", "size": 27153817, "sha256": "95c63dc245d0bb3f5af781dc8900270aabe8770ac9ce2f8ca7dd0da91cf7f6de"},
+  {"path": "baseq3/pak0.pk3", "size": 865113, "sha256": "6ed732edc06c0d1223422d4f57bd2c33f15d7435faf20d34ee858e69d23ced2c"}],
+ "precedence": "first_listed_wins",
+ "precedence_evidence": "Quake III search order: the game directory before baseq3, and within a directory the archive later in name order first. Stated from the engine's documented behaviour, not measured against the 1.1 client.",
+ "limits": {"max_members_per_archive": 4096, "max_member_bytes": 134217728,
+            "max_expanded_bytes_per_archive": 1610612736, "max_compression_ratio": 200},
+ "loose_files": "ignored", "unlisted_archives": "ignored_and_reported"}

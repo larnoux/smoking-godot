@@ -1,0 +1,1405 @@
+{
+  "catalogue": {
+    "availability_meaning": "status from existing private GLB index; no path to a local derivative is retained",
+    "index": "assets/_restricted_derivatives/asset_catalogue/glb/glb-index.json"
+  },
+  "schema_version": 1,
+  "source": {
+    "files": [
+      {
+        "path": "code/game/bg_misc.c",
+        "sha256": "a2d2d8f0b374b9df4de4e6fe7e46cd0d666c2a59ad6578ef8daa04b0d7a60663"
+      },
+      {
+        "path": "code/game/bg_public.h",
+        "sha256": "e067f27cdcd3e9f2dacd2900bd0c1e239888d20d527ed7e0001d25be00abc66f"
+      }
+    ],
+    "license": "GPL-2.0-or-later",
+    "project": "Smokin' Guns",
+    "provenance": "Source-derived data; original models and audio remain restricted and uncleared for distribution.",
+    "release": "v1.1",
+    "revision": "633725a6276cf2ab1be878d37fde0c953e79668a",
+    "verification": "sha256 matches trusted v1.1 source-file pin"
+  },
+  "weapons": [
+    {
+      "animations": {
+        "ALT_FIRE": {
+          "duration_ms": 920,
+          "first_frame": 42,
+          "flipflop": false,
+          "frame_lerp_ms": 40,
+          "initial_lerp_ms": 0,
+          "num_frames": 24,
+          "reversed": false
+        },
+        "CHANGE": {
+          "duration_ms": 360,
+          "first_frame": 30,
+          "flipflop": false,
+          "frame_lerp_ms": 40,
+          "initial_lerp_ms": 0,
+          "num_frames": 10,
+          "reversed": true
+        },
+        "DROP": {
+          "duration_ms": 360,
+          "first_frame": 30,
+          "flipflop": false,
+          "frame_lerp_ms": 40,
+          "initial_lerp_ms": 0,
+          "num_frames": 10,
+          "reversed": false
+        },
+        "FIRE": {
+          "duration_ms": 760,
+          "first_frame": 0,
+          "flipflop": true,
+          "frame_lerp_ms": 20,
+          "initial_lerp_ms": 0,
+          "num_frames": 20,
+          "reversed": false
+        },
+        "IDLE": {
+          "duration_ms": 720,
+          "first_frame": 20,
+          "flipflop": false,
+          "frame_lerp_ms": 80,
+          "initial_lerp_ms": 0,
+          "num_frames": 10,
+          "reversed": false
+        },
+        "RELOAD": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        },
+        "SPECIAL": {
+          "duration_ms": 780,
+          "first_frame": 66,
+          "flipflop": false,
+          "frame_lerp_ms": 60,
+          "initial_lerp_ms": 60,
+          "num_frames": 13,
+          "reversed": false
+        },
+        "SPECIAL2": {
+          "duration_ms": 780,
+          "first_frame": 66,
+          "flipflop": false,
+          "frame_lerp_ms": 60,
+          "initial_lerp_ms": 60,
+          "num_frames": 13,
+          "reversed": true
+        }
+      },
+      "display_name": "Bowie Knife",
+      "gameplay": {
+        "add_time": -140,
+        "clip": 0,
+        "clip_ammo": -1,
+        "count": 400,
+        "damage": 50,
+        "max_ammo": 10,
+        "range": 2000,
+        "snd_fire": "sound/weapons/knife_attack.wav",
+        "snd_reload": null,
+        "spread": 0,
+        "type": "WPS_MELEE"
+      },
+      "id": "wp_knife",
+      "source": {
+        "view_table": "code/game/bg_misc.c:wpinfo_t bg_weaponlist",
+        "world_item_table": "code/game/bg_misc.c:gitem_t bg_itemlist"
+      },
+      "source_enum": "WP_KNIFE",
+      "view_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/knife/v_knife.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/knife/v_knife.md3"
+      },
+      "world_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/knife/e_knife.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/knife/e_knife.md3"
+      }
+    },
+    {
+      "animations": {
+        "ALT_FIRE": {
+          "duration_ms": 266,
+          "first_frame": 231,
+          "flipflop": false,
+          "frame_lerp_ms": 14,
+          "initial_lerp_ms": 0,
+          "num_frames": 20,
+          "reversed": false
+        },
+        "CHANGE": {
+          "duration_ms": 720,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 20,
+          "initial_lerp_ms": 0,
+          "num_frames": 37,
+          "reversed": false
+        },
+        "DROP": {
+          "duration_ms": 360,
+          "first_frame": 251,
+          "flipflop": false,
+          "frame_lerp_ms": 40,
+          "initial_lerp_ms": 0,
+          "num_frames": 10,
+          "reversed": false
+        },
+        "FIRE": {
+          "duration_ms": 750,
+          "first_frame": 43,
+          "flipflop": false,
+          "frame_lerp_ms": 30,
+          "initial_lerp_ms": 0,
+          "num_frames": 26,
+          "reversed": false
+        },
+        "IDLE": {
+          "duration_ms": 1435,
+          "first_frame": 189,
+          "flipflop": false,
+          "frame_lerp_ms": 35,
+          "initial_lerp_ms": 0,
+          "num_frames": 42,
+          "reversed": false
+        },
+        "RELOAD": {
+          "duration_ms": 3570,
+          "first_frame": 69,
+          "flipflop": false,
+          "frame_lerp_ms": 30,
+          "initial_lerp_ms": 0,
+          "num_frames": 120,
+          "reversed": false
+        },
+        "SPECIAL": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        },
+        "SPECIAL2": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        }
+      },
+      "display_name": "Remington58",
+      "gameplay": {
+        "add_time": -180,
+        "clip": "WP_BULLETS_CLIP",
+        "clip_ammo": 6,
+        "count": 0,
+        "damage": 23,
+        "max_ammo": 24,
+        "range": 600,
+        "snd_fire": "sound/weapons/rem58_",
+        "snd_reload": "sound/weapons/rem58_reload.wav",
+        "spread": 300,
+        "type": "WPS_PISTOL"
+      },
+      "id": "wp_rem58",
+      "source": {
+        "view_table": "code/game/bg_misc.c:wpinfo_t bg_weaponlist",
+        "world_item_table": "code/game/bg_misc.c:gitem_t bg_itemlist"
+      },
+      "source_enum": "WP_REM58",
+      "view_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/remington58/v_remington58.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/remington58/v_remington58.md3"
+      },
+      "world_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/remington58/e_remington58.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/remington58/e_remington58.md3"
+      }
+    },
+    {
+      "animations": {
+        "ALT_FIRE": {
+          "duration_ms": 266,
+          "first_frame": 187,
+          "flipflop": false,
+          "frame_lerp_ms": 14,
+          "initial_lerp_ms": 0,
+          "num_frames": 20,
+          "reversed": false
+        },
+        "CHANGE": {
+          "duration_ms": 720,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 20,
+          "initial_lerp_ms": 0,
+          "num_frames": 37,
+          "reversed": false
+        },
+        "DROP": {
+          "duration_ms": 360,
+          "first_frame": 207,
+          "flipflop": false,
+          "frame_lerp_ms": 40,
+          "initial_lerp_ms": 0,
+          "num_frames": 10,
+          "reversed": false
+        },
+        "FIRE": {
+          "duration_ms": 750,
+          "first_frame": 43,
+          "flipflop": false,
+          "frame_lerp_ms": 30,
+          "initial_lerp_ms": 0,
+          "num_frames": 26,
+          "reversed": false
+        },
+        "IDLE": {
+          "duration_ms": 1435,
+          "first_frame": 144,
+          "flipflop": false,
+          "frame_lerp_ms": 35,
+          "initial_lerp_ms": 0,
+          "num_frames": 42,
+          "reversed": false
+        },
+        "RELOAD": {
+          "duration_ms": 3650,
+          "first_frame": 69,
+          "flipflop": false,
+          "frame_lerp_ms": 50,
+          "initial_lerp_ms": 0,
+          "num_frames": 74,
+          "reversed": false
+        },
+        "SPECIAL": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        },
+        "SPECIAL2": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        }
+      },
+      "display_name": "Smith&Wesson Schofield",
+      "gameplay": {
+        "add_time": -210,
+        "clip": "WP_BULLETS_CLIP",
+        "clip_ammo": 6,
+        "count": 0,
+        "damage": 30,
+        "max_ammo": 24,
+        "range": 600,
+        "snd_fire": "sound/weapons/schof_",
+        "snd_reload": "sound/weapons/schof_reload.wav",
+        "spread": 350,
+        "type": "WPS_PISTOL"
+      },
+      "id": "wp_schofield",
+      "source": {
+        "view_table": "code/game/bg_misc.c:wpinfo_t bg_weaponlist",
+        "world_item_table": "code/game/bg_misc.c:gitem_t bg_itemlist"
+      },
+      "source_enum": "WP_SCHOFIELD",
+      "view_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/schofield/v_schofield.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/schofield/v_schofield.md3"
+      },
+      "world_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/schofield/e_schofield.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/schofield/e_schofield.md3"
+      }
+    },
+    {
+      "animations": {
+        "ALT_FIRE": {
+          "duration_ms": 280,
+          "first_frame": 156,
+          "flipflop": false,
+          "frame_lerp_ms": 14,
+          "initial_lerp_ms": 0,
+          "num_frames": 21,
+          "reversed": false
+        },
+        "CHANGE": {
+          "duration_ms": 720,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 20,
+          "initial_lerp_ms": 0,
+          "num_frames": 37,
+          "reversed": false
+        },
+        "DROP": {
+          "duration_ms": 360,
+          "first_frame": 177,
+          "flipflop": false,
+          "frame_lerp_ms": 40,
+          "initial_lerp_ms": 0,
+          "num_frames": 10,
+          "reversed": false
+        },
+        "FIRE": {
+          "duration_ms": 750,
+          "first_frame": 43,
+          "flipflop": false,
+          "frame_lerp_ms": 30,
+          "initial_lerp_ms": 0,
+          "num_frames": 26,
+          "reversed": false
+        },
+        "IDLE": {
+          "duration_ms": 1295,
+          "first_frame": 118,
+          "flipflop": false,
+          "frame_lerp_ms": 35,
+          "initial_lerp_ms": 0,
+          "num_frames": 38,
+          "reversed": false
+        },
+        "RELOAD": {
+          "duration_ms": 2401,
+          "first_frame": 69,
+          "flipflop": false,
+          "frame_lerp_ms": 49,
+          "initial_lerp_ms": 0,
+          "num_frames": 50,
+          "reversed": false
+        },
+        "SPECIAL": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        },
+        "SPECIAL2": {
+          "duration_ms": 1764,
+          "first_frame": 83,
+          "flipflop": false,
+          "frame_lerp_ms": 49,
+          "initial_lerp_ms": 49,
+          "num_frames": 36,
+          "reversed": false
+        }
+      },
+      "display_name": "Colt Peacemaker",
+      "gameplay": {
+        "add_time": -180,
+        "clip": "WP_BULLETS_CLIP",
+        "clip_ammo": 6,
+        "count": 0,
+        "damage": 38,
+        "max_ammo": 24,
+        "range": 750,
+        "snd_fire": "sound/weapons/peacem_",
+        "snd_reload": "sound/weapons/peacem_reload1.wav",
+        "spread": 300,
+        "type": "WPS_PISTOL"
+      },
+      "id": "wp_peacemaker",
+      "source": {
+        "view_table": "code/game/bg_misc.c:wpinfo_t bg_weaponlist",
+        "world_item_table": "code/game/bg_misc.c:gitem_t bg_itemlist"
+      },
+      "source_enum": "WP_PEACEMAKER",
+      "view_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/peacemaker/v_peacemaker.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/peacemaker/v_peacemaker.md3"
+      },
+      "world_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/peacemaker/e_peacemaker.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/peacemaker/e_peacemaker.md3"
+      }
+    },
+    {
+      "animations": {
+        "ALT_FIRE": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        },
+        "CHANGE": {
+          "duration_ms": 720,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 20,
+          "initial_lerp_ms": 0,
+          "num_frames": 37,
+          "reversed": false
+        },
+        "DROP": {
+          "duration_ms": 270,
+          "first_frame": 106,
+          "flipflop": false,
+          "frame_lerp_ms": 30,
+          "initial_lerp_ms": 0,
+          "num_frames": 10,
+          "reversed": false
+        },
+        "FIRE": {
+          "duration_ms": 880,
+          "first_frame": 43,
+          "flipflop": false,
+          "frame_lerp_ms": 40,
+          "initial_lerp_ms": 40,
+          "num_frames": 22,
+          "reversed": false
+        },
+        "IDLE": {
+          "duration_ms": 630,
+          "first_frame": 94,
+          "flipflop": false,
+          "frame_lerp_ms": 70,
+          "initial_lerp_ms": 0,
+          "num_frames": 10,
+          "reversed": false
+        },
+        "RELOAD": {
+          "duration_ms": 1240,
+          "first_frame": 65,
+          "flipflop": false,
+          "frame_lerp_ms": 40,
+          "initial_lerp_ms": 40,
+          "num_frames": 31,
+          "reversed": false
+        },
+        "SPECIAL": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        },
+        "SPECIAL2": {
+          "duration_ms": 1080,
+          "first_frame": 69,
+          "flipflop": false,
+          "frame_lerp_ms": 40,
+          "initial_lerp_ms": 40,
+          "num_frames": 27,
+          "reversed": false
+        }
+      },
+      "display_name": "Winchester 1866",
+      "gameplay": {
+        "add_time": 0,
+        "clip": "WP_CART_CLIP",
+        "clip_ammo": 12,
+        "count": 0,
+        "damage": 44,
+        "max_ammo": 12,
+        "range": 1050,
+        "snd_fire": "sound/weapons/winch66_",
+        "snd_reload": "sound/weapons/rifle_reload1.wav",
+        "spread": 250,
+        "type": "WPS_GUN"
+      },
+      "id": "wp_winchester66",
+      "source": {
+        "view_table": "code/game/bg_misc.c:wpinfo_t bg_weaponlist",
+        "world_item_table": "code/game/bg_misc.c:gitem_t bg_itemlist"
+      },
+      "source_enum": "WP_WINCHESTER66",
+      "view_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/winch66/v_winchester66.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/winch66/v_winchester66.md3"
+      },
+      "world_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/winch66/e_winchester66.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/winch66/e_winchester66.md3"
+      }
+    },
+    {
+      "animations": {
+        "ALT_FIRE": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        },
+        "CHANGE": {
+          "duration_ms": 720,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 20,
+          "initial_lerp_ms": 0,
+          "num_frames": 37,
+          "reversed": false
+        },
+        "DROP": {
+          "duration_ms": 270,
+          "first_frame": 104,
+          "flipflop": false,
+          "frame_lerp_ms": 30,
+          "initial_lerp_ms": 0,
+          "num_frames": 10,
+          "reversed": false
+        },
+        "FIRE": {
+          "duration_ms": 675,
+          "first_frame": 43,
+          "flipflop": false,
+          "frame_lerp_ms": 35,
+          "initial_lerp_ms": 10,
+          "num_frames": 20,
+          "reversed": false
+        },
+        "IDLE": {
+          "duration_ms": 630,
+          "first_frame": 94,
+          "flipflop": false,
+          "frame_lerp_ms": 70,
+          "initial_lerp_ms": 0,
+          "num_frames": 10,
+          "reversed": false
+        },
+        "RELOAD": {
+          "duration_ms": 1240,
+          "first_frame": 63,
+          "flipflop": false,
+          "frame_lerp_ms": 40,
+          "initial_lerp_ms": 40,
+          "num_frames": 31,
+          "reversed": false
+        },
+        "SPECIAL": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        },
+        "SPECIAL2": {
+          "duration_ms": 1080,
+          "first_frame": 67,
+          "flipflop": false,
+          "frame_lerp_ms": 40,
+          "initial_lerp_ms": 40,
+          "num_frames": 27,
+          "reversed": false
+        }
+      },
+      "display_name": "Colt Lightning",
+      "gameplay": {
+        "add_time": 0,
+        "clip": "WP_CART_CLIP",
+        "clip_ammo": 12,
+        "count": 0,
+        "damage": 44,
+        "max_ammo": 12,
+        "range": 1050,
+        "snd_fire": "sound/weapons/lightning_",
+        "snd_reload": null,
+        "spread": 275,
+        "type": "WPS_GUN"
+      },
+      "id": "wp_lightning",
+      "source": {
+        "view_table": "code/game/bg_misc.c:wpinfo_t bg_weaponlist",
+        "world_item_table": "code/game/bg_misc.c:gitem_t bg_itemlist"
+      },
+      "source_enum": "WP_LIGHTNING",
+      "view_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/colt_light/v_lightning.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/colt_light/v_lightning.md3"
+      },
+      "world_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/colt_light/e_lightning.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/colt_light/e_lightning.md3"
+      }
+    },
+    {
+      "animations": {
+        "ALT_FIRE": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        },
+        "CHANGE": {
+          "duration_ms": 720,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 20,
+          "initial_lerp_ms": 0,
+          "num_frames": 37,
+          "reversed": false
+        },
+        "DROP": {
+          "duration_ms": 270,
+          "first_frame": 108,
+          "flipflop": false,
+          "frame_lerp_ms": 30,
+          "initial_lerp_ms": 0,
+          "num_frames": 10,
+          "reversed": false
+        },
+        "FIRE": {
+          "duration_ms": 440,
+          "first_frame": 43,
+          "flipflop": false,
+          "frame_lerp_ms": 40,
+          "initial_lerp_ms": 40,
+          "num_frames": 11,
+          "reversed": false
+        },
+        "IDLE": {
+          "duration_ms": 0,
+          "first_frame": 37,
+          "flipflop": false,
+          "frame_lerp_ms": 25,
+          "initial_lerp_ms": 0,
+          "num_frames": 1,
+          "reversed": false
+        },
+        "RELOAD": {
+          "duration_ms": 2160,
+          "first_frame": 53,
+          "flipflop": false,
+          "frame_lerp_ms": 40,
+          "initial_lerp_ms": 40,
+          "num_frames": 54,
+          "reversed": false
+        },
+        "SPECIAL": {
+          "duration_ms": 540,
+          "first_frame": 108,
+          "flipflop": false,
+          "frame_lerp_ms": 60,
+          "initial_lerp_ms": 0,
+          "num_frames": 10,
+          "reversed": false
+        },
+        "SPECIAL2": {
+          "duration_ms": 540,
+          "first_frame": 108,
+          "flipflop": false,
+          "frame_lerp_ms": 60,
+          "initial_lerp_ms": 0,
+          "num_frames": 10,
+          "reversed": true
+        }
+      },
+      "display_name": "Sharps Rifle",
+      "gameplay": {
+        "add_time": 0,
+        "clip": "WP_SHARPS_CLIP",
+        "clip_ammo": 1,
+        "count": 0,
+        "damage": 65,
+        "max_ammo": 12,
+        "range": 1500,
+        "snd_fire": "sound/weapons/sharps_",
+        "snd_reload": "sound/weapons/sharps_reload.wav",
+        "spread": 100,
+        "type": "WPS_GUN"
+      },
+      "id": "wp_sharps",
+      "source": {
+        "view_table": "code/game/bg_misc.c:wpinfo_t bg_weaponlist",
+        "world_item_table": "code/game/bg_misc.c:gitem_t bg_itemlist"
+      },
+      "source_enum": "WP_SHARPS",
+      "view_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/sharps/v_sharps.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/sharps/v_sharps.md3"
+      },
+      "world_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/sharps/e_sharps.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/sharps/e_sharps.md3"
+      }
+    },
+    {
+      "animations": {
+        "ALT_FIRE": {
+          "duration_ms": 385,
+          "first_frame": 73,
+          "flipflop": false,
+          "frame_lerp_ms": 35,
+          "initial_lerp_ms": 0,
+          "num_frames": 12,
+          "reversed": false
+        },
+        "CHANGE": {
+          "duration_ms": 1645,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 35,
+          "initial_lerp_ms": 0,
+          "num_frames": 48,
+          "reversed": false
+        },
+        "DROP": {
+          "duration_ms": 210,
+          "first_frame": 261,
+          "flipflop": false,
+          "frame_lerp_ms": 70,
+          "initial_lerp_ms": 0,
+          "num_frames": 4,
+          "reversed": false
+        },
+        "FIRE": {
+          "duration_ms": 385,
+          "first_frame": 49,
+          "flipflop": false,
+          "frame_lerp_ms": 35,
+          "initial_lerp_ms": 0,
+          "num_frames": 12,
+          "reversed": false
+        },
+        "IDLE": {
+          "duration_ms": 50,
+          "first_frame": 47,
+          "flipflop": false,
+          "frame_lerp_ms": 50,
+          "initial_lerp_ms": 50,
+          "num_frames": 1,
+          "reversed": false
+        },
+        "RELOAD": {
+          "duration_ms": 3255,
+          "first_frame": 86,
+          "flipflop": false,
+          "frame_lerp_ms": 35,
+          "initial_lerp_ms": 35,
+          "num_frames": 93,
+          "reversed": false
+        },
+        "SPECIAL": {
+          "duration_ms": 385,
+          "first_frame": 61,
+          "flipflop": false,
+          "frame_lerp_ms": 35,
+          "initial_lerp_ms": 0,
+          "num_frames": 12,
+          "reversed": false
+        },
+        "SPECIAL2": {
+          "duration_ms": 2870,
+          "first_frame": 179,
+          "flipflop": false,
+          "frame_lerp_ms": 35,
+          "initial_lerp_ms": 35,
+          "num_frames": 82,
+          "reversed": false
+        }
+      },
+      "display_name": "Remington 12 Gauge",
+      "gameplay": {
+        "add_time": 200,
+        "clip": "WP_SHELLS_CLIP",
+        "clip_ammo": 2,
+        "count": 6,
+        "damage": 17,
+        "max_ammo": 12,
+        "range": 800,
+        "snd_fire": "sound/weapons/shotgun_",
+        "snd_reload": null,
+        "spread": 450,
+        "type": "WPS_GUN"
+      },
+      "id": "wp_remington_gauge",
+      "source": {
+        "view_table": "code/game/bg_misc.c:wpinfo_t bg_weaponlist",
+        "world_item_table": "code/game/bg_misc.c:gitem_t bg_itemlist"
+      },
+      "source_enum": "WP_REMINGTON_GAUGE",
+      "view_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/remgauge/v_remgauge.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/remgauge/v_remgauge.md3"
+      },
+      "world_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/remgauge/e_remington.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/remgauge/e_remington.md3"
+      }
+    },
+    {
+      "animations": {
+        "ALT_FIRE": {
+          "duration_ms": 455,
+          "first_frame": 20,
+          "flipflop": false,
+          "frame_lerp_ms": 35,
+          "initial_lerp_ms": 0,
+          "num_frames": 14,
+          "reversed": false
+        },
+        "CHANGE": {
+          "duration_ms": 665,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 35,
+          "initial_lerp_ms": 0,
+          "num_frames": 20,
+          "reversed": false
+        },
+        "DROP": {
+          "duration_ms": 250,
+          "first_frame": 161,
+          "flipflop": false,
+          "frame_lerp_ms": 50,
+          "initial_lerp_ms": 0,
+          "num_frames": 6,
+          "reversed": false
+        },
+        "FIRE": {
+          "duration_ms": 455,
+          "first_frame": 20,
+          "flipflop": false,
+          "frame_lerp_ms": 35,
+          "initial_lerp_ms": 0,
+          "num_frames": 14,
+          "reversed": false
+        },
+        "IDLE": {
+          "duration_ms": 50,
+          "first_frame": 19,
+          "flipflop": false,
+          "frame_lerp_ms": 50,
+          "initial_lerp_ms": 50,
+          "num_frames": 1,
+          "reversed": false
+        },
+        "RELOAD": {
+          "duration_ms": 2310,
+          "first_frame": 34,
+          "flipflop": false,
+          "frame_lerp_ms": 35,
+          "initial_lerp_ms": 35,
+          "num_frames": 66,
+          "reversed": false
+        },
+        "SPECIAL": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        },
+        "SPECIAL2": {
+          "duration_ms": 2170,
+          "first_frame": 100,
+          "flipflop": false,
+          "frame_lerp_ms": 35,
+          "initial_lerp_ms": 35,
+          "num_frames": 62,
+          "reversed": false
+        }
+      },
+      "display_name": "Sawed Off Shotgun",
+      "gameplay": {
+        "add_time": 0,
+        "clip": "WP_SHELLS_CLIP",
+        "clip_ammo": 2,
+        "count": 14,
+        "damage": 15.3,
+        "max_ammo": 12,
+        "range": 600,
+        "snd_fire": "sound/weapons/shotgun_",
+        "snd_reload": null,
+        "spread": 1300,
+        "type": "WPS_GUN"
+      },
+      "id": "wp_sawedoff",
+      "source": {
+        "view_table": "code/game/bg_misc.c:wpinfo_t bg_weaponlist",
+        "world_item_table": "code/game/bg_misc.c:gitem_t bg_itemlist"
+      },
+      "source_enum": "WP_SAWEDOFF",
+      "view_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/sawedoff/v_sawedoff.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/sawedoff/v_sawedoff.md3"
+      },
+      "world_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/sawedoff/e_sawedoff.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/sawedoff/e_sawedoff.md3"
+      }
+    },
+    {
+      "animations": {
+        "ALT_FIRE": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        },
+        "CHANGE": {
+          "duration_ms": 972,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 27,
+          "initial_lerp_ms": 0,
+          "num_frames": 37,
+          "reversed": false
+        },
+        "DROP": {
+          "duration_ms": 270,
+          "first_frame": 104,
+          "flipflop": false,
+          "frame_lerp_ms": 30,
+          "initial_lerp_ms": 0,
+          "num_frames": 10,
+          "reversed": false
+        },
+        "FIRE": {
+          "duration_ms": 746,
+          "first_frame": 39,
+          "flipflop": false,
+          "frame_lerp_ms": 32,
+          "initial_lerp_ms": 10,
+          "num_frames": 24,
+          "reversed": false
+        },
+        "IDLE": {
+          "duration_ms": 900,
+          "first_frame": 94,
+          "flipflop": false,
+          "frame_lerp_ms": 100,
+          "initial_lerp_ms": 0,
+          "num_frames": 10,
+          "reversed": false
+        },
+        "RELOAD": {
+          "duration_ms": 1550,
+          "first_frame": 63,
+          "flipflop": false,
+          "frame_lerp_ms": 50,
+          "initial_lerp_ms": 50,
+          "num_frames": 31,
+          "reversed": false
+        },
+        "SPECIAL": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        },
+        "SPECIAL2": {
+          "duration_ms": 1200,
+          "first_frame": 70,
+          "flipflop": false,
+          "frame_lerp_ms": 50,
+          "initial_lerp_ms": 50,
+          "num_frames": 24,
+          "reversed": false
+        }
+      },
+      "display_name": "Winchester 1897",
+      "gameplay": {
+        "add_time": 0,
+        "clip": "WP_SHELLS_CLIP",
+        "clip_ammo": 5,
+        "count": 6,
+        "damage": 11.25,
+        "max_ammo": 12,
+        "range": 800,
+        "snd_fire": "sound/weapons/winch97_",
+        "snd_reload": "sound/weapons/winch97_reload1.wav",
+        "spread": 300,
+        "type": "WPS_GUN"
+      },
+      "id": "wp_winch97",
+      "source": {
+        "view_table": "code/game/bg_misc.c:wpinfo_t bg_weaponlist",
+        "world_item_table": "code/game/bg_misc.c:gitem_t bg_itemlist"
+      },
+      "source_enum": "WP_WINCH97",
+      "view_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/winch97/v_winch97.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/winch97/v_winch97.md3"
+      },
+      "world_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/winch97/e_winch97.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/winch97/e_winch97.md3"
+      }
+    },
+    {
+      "animations": {
+        "ALT_FIRE": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        },
+        "CHANGE": {
+          "duration_ms": 500,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 20,
+          "initial_lerp_ms": 0,
+          "num_frames": 26,
+          "reversed": true
+        },
+        "DROP": {
+          "duration_ms": 500,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 20,
+          "initial_lerp_ms": 0,
+          "num_frames": 26,
+          "reversed": false
+        },
+        "FIRE": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        },
+        "IDLE": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 10,
+          "initial_lerp_ms": 0,
+          "num_frames": 1,
+          "reversed": false
+        },
+        "RELOAD": {
+          "duration_ms": 2720,
+          "first_frame": 0,
+          "flipflop": true,
+          "frame_lerp_ms": 32,
+          "initial_lerp_ms": 32,
+          "num_frames": 43,
+          "reversed": false
+        },
+        "SPECIAL": {
+          "duration_ms": 10,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 10,
+          "initial_lerp_ms": 10,
+          "num_frames": 1,
+          "reversed": false
+        },
+        "SPECIAL2": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        }
+      },
+      "display_name": "Gatling Gun",
+      "gameplay": {
+        "add_time": 200,
+        "clip": "WP_GATLING_CLIP",
+        "clip_ammo": 25,
+        "count": 0,
+        "damage": 44,
+        "max_ammo": 2,
+        "range": 1350,
+        "snd_fire": "sound/weapons/gatling_",
+        "snd_reload": "sound/weapons/gatling_reload.wav",
+        "spread": 125,
+        "type": "WPS_GUN"
+      },
+      "id": "wp_gatling",
+      "source": {
+        "view_table": "code/game/bg_misc.c:wpinfo_t bg_weaponlist",
+        "world_item_table": "code/game/bg_misc.c:gitem_t bg_itemlist"
+      },
+      "source_enum": "WP_GATLING",
+      "view_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/gatling/v_gatling.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/gatling/v_gatling.md3"
+      },
+      "world_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/gatling/e_gatling.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/gatling/e_gatling.md3"
+      }
+    },
+    {
+      "animations": {
+        "ALT_FIRE": {
+          "duration_ms": 1375,
+          "first_frame": 80,
+          "flipflop": false,
+          "frame_lerp_ms": 55,
+          "initial_lerp_ms": 55,
+          "num_frames": 25,
+          "reversed": false
+        },
+        "CHANGE": {
+          "duration_ms": 570,
+          "first_frame": 5,
+          "flipflop": false,
+          "frame_lerp_ms": 30,
+          "initial_lerp_ms": 0,
+          "num_frames": 20,
+          "reversed": false
+        },
+        "DROP": {
+          "duration_ms": 570,
+          "first_frame": 5,
+          "flipflop": false,
+          "frame_lerp_ms": 30,
+          "initial_lerp_ms": 0,
+          "num_frames": 20,
+          "reversed": true
+        },
+        "FIRE": {
+          "duration_ms": 1100,
+          "first_frame": 25,
+          "flipflop": false,
+          "frame_lerp_ms": 20,
+          "initial_lerp_ms": 20,
+          "num_frames": 55,
+          "reversed": false
+        },
+        "IDLE": {
+          "duration_ms": 990,
+          "first_frame": 135,
+          "flipflop": false,
+          "frame_lerp_ms": 50,
+          "initial_lerp_ms": 40,
+          "num_frames": 20,
+          "reversed": false
+        },
+        "RELOAD": {
+          "duration_ms": 860,
+          "first_frame": 154,
+          "flipflop": false,
+          "frame_lerp_ms": 20,
+          "initial_lerp_ms": 20,
+          "num_frames": 43,
+          "reversed": false
+        },
+        "SPECIAL": {
+          "duration_ms": 4884,
+          "first_frame": 104,
+          "flipflop": false,
+          "frame_lerp_ms": 161,
+          "initial_lerp_ms": 54,
+          "num_frames": 31,
+          "reversed": false
+        },
+        "SPECIAL2": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        }
+      },
+      "display_name": "Dynamite",
+      "gameplay": {
+        "add_time": 0,
+        "clip": 0,
+        "clip_ammo": -1,
+        "count": 460,
+        "damage": 0,
+        "max_ammo": 10,
+        "range": 250,
+        "snd_fire": "sound/weapons/dyn_throw.wav",
+        "snd_reload": null,
+        "spread": 0,
+        "type": "WPS_OTHER"
+      },
+      "id": "wp_dynamite",
+      "source": {
+        "view_table": "code/game/bg_misc.c:wpinfo_t bg_weaponlist",
+        "world_item_table": "code/game/bg_misc.c:gitem_t bg_itemlist"
+      },
+      "source_enum": "WP_DYNAMITE",
+      "view_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/dyn/v_dynamite.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/dyn/v_dynamite.md3"
+      },
+      "world_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/dyn/e_dynamite.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/dyn/e_dynamite.md3"
+      }
+    },
+    {
+      "animations": {
+        "ALT_FIRE": {
+          "duration_ms": 1380,
+          "first_frame": 45,
+          "flipflop": false,
+          "frame_lerp_ms": 60,
+          "initial_lerp_ms": 60,
+          "num_frames": 23,
+          "reversed": false
+        },
+        "CHANGE": {
+          "duration_ms": 560,
+          "first_frame": 5,
+          "flipflop": false,
+          "frame_lerp_ms": 40,
+          "initial_lerp_ms": 0,
+          "num_frames": 15,
+          "reversed": false
+        },
+        "DROP": {
+          "duration_ms": 560,
+          "first_frame": 5,
+          "flipflop": false,
+          "frame_lerp_ms": 40,
+          "initial_lerp_ms": 0,
+          "num_frames": 15,
+          "reversed": true
+        },
+        "FIRE": {
+          "duration_ms": 1080,
+          "first_frame": 72,
+          "flipflop": false,
+          "frame_lerp_ms": 45,
+          "initial_lerp_ms": 45,
+          "num_frames": 24,
+          "reversed": false
+        },
+        "IDLE": {
+          "duration_ms": 2250,
+          "first_frame": 21,
+          "flipflop": false,
+          "frame_lerp_ms": 90,
+          "initial_lerp_ms": 90,
+          "num_frames": 25,
+          "reversed": false
+        },
+        "RELOAD": {
+          "duration_ms": 855,
+          "first_frame": 72,
+          "flipflop": false,
+          "frame_lerp_ms": 45,
+          "initial_lerp_ms": 45,
+          "num_frames": 19,
+          "reversed": false
+        },
+        "SPECIAL": {
+          "duration_ms": 1870,
+          "first_frame": 96,
+          "flipflop": false,
+          "frame_lerp_ms": 85,
+          "initial_lerp_ms": 85,
+          "num_frames": 22,
+          "reversed": false
+        },
+        "SPECIAL2": {
+          "duration_ms": 0,
+          "first_frame": 0,
+          "flipflop": false,
+          "frame_lerp_ms": 0,
+          "initial_lerp_ms": 0,
+          "num_frames": 0,
+          "reversed": false
+        }
+      },
+      "display_name": "Molotov Cocktail",
+      "gameplay": {
+        "add_time": 0,
+        "clip": 0,
+        "clip_ammo": -1,
+        "count": 405,
+        "damage": 0,
+        "max_ammo": 10,
+        "range": 250,
+        "snd_fire": "sound/weapons/dyn_throw.wav",
+        "snd_reload": null,
+        "spread": 0,
+        "type": "WPS_OTHER"
+      },
+      "id": "wp_molotov",
+      "source": {
+        "view_table": "code/game/bg_misc.c:wpinfo_t bg_weaponlist",
+        "world_item_table": "code/game/bg_misc.c:gitem_t bg_itemlist"
+      },
+      "source_enum": "WP_MOLOTOV",
+      "view_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/molotov/v_molotov.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/molotov/v_molotov.md3"
+      },
+      "world_model": {
+        "catalogue_status": "exported",
+        "path": "models/weapons2/molotov/e_molotov.md3",
+        "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/molotov/e_molotov.md3"
+      }
+    }
+  ]
+}

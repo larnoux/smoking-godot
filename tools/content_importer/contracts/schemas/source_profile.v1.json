@@ -1,0 +1,116 @@
+{
+  "type": "object",
+  "required": [
+    "schema",
+    "profile_id",
+    "profile_version",
+    "title",
+    "archives",
+    "precedence",
+    "precedence_evidence",
+    "limits",
+    "loose_files",
+    "unlisted_archives"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "sg.content.source_profile/1"
+    },
+    "profile_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "profile_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "title": {
+      "type": "string"
+    },
+    "archives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "size",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "format": "rel_path"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "precedence": {
+      "type": "string",
+      "enum": [
+        "first_listed_wins"
+      ]
+    },
+    "precedence_evidence": {
+      "type": "string"
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "max_members_per_archive",
+        "max_member_bytes",
+        "max_expanded_bytes_per_archive",
+        "max_compression_ratio"
+      ],
+      "properties": {
+        "max_members_per_archive": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "max_member_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "max_expanded_bytes_per_archive": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "max_compression_ratio": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false
+    },
+    "loose_files": {
+      "type": "string",
+      "enum": [
+        "ignored"
+      ]
+    },
+    "unlisted_archives": {
+      "type": "string",
+      "enum": [
+        "ignored_and_reported"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "sg.content.source_profile/1 (V1 contract section 2); the keyword subset is documented in contracts/records.py."
+}

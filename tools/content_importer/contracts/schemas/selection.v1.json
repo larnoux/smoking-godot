@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "required": [
+    "schema",
+    "generation_id",
+    "registration_sha256"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "sg.content.selection/1"
+    },
+    "generation_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "registration_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "additionalProperties": false,
+  "description": "sg.content.selection/1 (V1 contract section 2); the keyword subset is documented in contracts/records.py."
+}

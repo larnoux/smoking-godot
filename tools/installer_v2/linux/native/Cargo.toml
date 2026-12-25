@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+[package]
+name = "sg-linux-setup"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-2.0-or-later"
+
+[features]
+tabletop = []
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+flate2 = "1"
+rustix = { version = "1", features = ["fs", "process"] }
+x11rb = { version = "0.13", default-features = false }
+ab_glyph = "0.2"

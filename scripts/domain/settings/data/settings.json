@@ -1,0 +1,897 @@
+{
+  "schema_version": 1,
+  "_comment": [
+    "Every setting the menus expose, declared once. Read by scripts/domain/settings/settings_registry.gd.",
+    "The ids are stable: a screen row in scripts/domain/menu/data/screens.json names one, and so does",
+    "the runtime that consumes it. Renaming one means migrating every file that references it.",
+    "`scope` is `user` for what is written back to disk and `session` for what is seeded from a config",
+    "file and thrown away on quit.",
+    "These are the settings the port already has, taken from the code that owns them today:",
+    "graphics from scripts/adapters/graphics/graphics_settings.gd, audio and gameplay from the",
+    "screens in scripts/runtime/local_match_app.gd, bounds from",
+    "scripts/domain/aim/recoil_tuning.gd, scripts/domain/movement/lean_settings.gd and",
+    "scripts/domain/ai/bot_view_cone.gd. Nothing new is invented here; the point of slice 0 is that",
+    "the existing settings can be declared rather than coded.",
+    "An enum whose choices somebody else already declares names that list with `options_from` instead of",
+    "copying it into `options`; the adapter reading this file supplies the lists by name",
+    "(scripts/adapters/menu/menu_data_source.gd `option_sources`). `bodies` is every body a seat can",
+    "wear, as the admin panel offers them."
+  ],
+  "settings": [
+    {
+      "id": "player.name",
+      "type": "string",
+      "default": "Stranger",
+      "label": "Name",
+      "help": "What other players see.",
+      "scope": "user"
+    },
+    {
+      "id": "player.body",
+      "type": "enum",
+      "default": "wq_male1",
+      "label": "Body",
+      "help": "The body you wear in a match played on this machine, from the bodies the admin panel gives a seat. A server you join chooses yours.",
+      "scope": "user",
+      "options_from": "bodies"
+    },
+
+    {
+      "id": "network.host_port",
+      "type": "int",
+      "default": 27960,
+      "minimum": 1024,
+      "maximum": 65535,
+      "step": 1,
+      "label": "Port",
+      "help": "The port your server listens on. Whoever joins types your address and this, after a colon.",
+      "scope": "user"
+    },
+    {
+      "id": "network.host_gametype",
+      "type": "enum",
+      "default": "deathmatch",
+      "label": "Mode",
+      "help": "A du_ map always plays Duel and a br_ map always Bank Robbery, whatever is asked here: the map's prefix has the last word, as it does in the original. The screen says so before it starts anything. Bank Robbery is the one mode this row cannot actually choose: it is reachable on a br_ map and nowhere else, so asking for it on any other map asks for Deathmatch.",
+      "scope": "user",
+      "options": [
+        {"value": "deathmatch", "label": "Deathmatch"},
+        {"value": "team_deathmatch", "label": "Team Deathmatch"},
+        {"value": "round_deathmatch", "label": "Round Teamplay"},
+        {"value": "duel", "label": "Duel"},
+        {"value": "bank_robbery", "label": "Bank Robbery"}
+      ]
+    },
+
+    {
+      "id": "network.host_map",
+      "type": "string",
+      "default": "",
+      "label": "Map",
+      "help": "The map last picked on Create a server. Empty until one is; if this build cannot play it in the mode chosen, the default map is selected, or the first playable one where the mode lacks that too.",
+      "scope": "user"
+    },
+
+    {
+      "id": "network.host_bot_count",
+      "type": "int",
+      "default": 4,
+      "minimum": 0,
+      "maximum": 20,
+      "step": 1,
+      "label": "Bots",
+      "help": "Bots and people share the 21 places in a match, so this and the seats below cannot add up to more.",
+      "scope": "user"
+    },
+
+    {
+      "id": "network.host_slots",
+      "type": "int",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 21,
+      "step": 1,
+      "label": "Player seats",
+      "help": "How many people can be connected at once, yourself included.",
+      "scope": "user"
+    },
+
+    {
+      "id": "network.host_bot_difficulty",
+      "type": "enum",
+      "default": "easy",
+      "label": "Bot skill",
+      "help": "",
+      "scope": "user",
+      "options": [
+        {"value": "easy", "label": "Easy"},
+        {"value": "normal", "label": "Normal"},
+        {"value": "hard", "label": "Hard"}
+      ]
+    },
+
+    {
+      "id": "network.host_bot_explore",
+      "type": "enum",
+      "default": "explore",
+      "label": "Bots walk",
+      "help": "Explore: bots head for the parts of the map they have not been to lately, and in the team modes tell each other where they have looked. Classic: bots roam the map as they did before.",
+      "scope": "user",
+      "options": [
+        {"value": "explore", "label": "Explore"},
+        {"value": "classic", "label": "Classic"}
+      ]
+    },
+
+    {
+      "id": "network.host_bot_plans",
+      "type": "bool",
+      "default": true,
+      "label": "Bot plans",
+      "help": "On: a bot with nothing urgent to do draws a plan for a while -- explore, go to a noise, hold a spot near items, or (in Team Deathmatch) stay near a teammate. Off: it only explores. Bots walk set to Classic has no plans either way.",
+      "scope": "user"
+    },
+
+    {
+      "id": "network.host_friendly_fire",
+      "type": "bool",
+      "default": true,
+      "label": "Friendly fire",
+      "help": "Whether teammates can hurt each other. On is the original's own default. It applies to the team modes only -- Deathmatch and Duel have no teams -- and a man is always hurt by his own dynamite whichever way this is set.",
+      "scope": "user"
+    },
+    {
+      "id": "network.host_voting",
+      "type": "bool",
+      "default": true,
+      "label": "Players can call votes",
+      "help": "On: any player may put a change to a vote, and a majority of the people playing decides it: the map, the mode, a restart, the limits, the bots and the match options. The host can cancel a vote, or switch voting off during the match.",
+      "scope": "user"
+    },
+    {
+      "id": "network.host_br_teamrole",
+      "type": "enum",
+      "default": 0,
+      "label": "Team roles",
+      "help": "Bank Robbery only: which team robs the bank and which defends it. The teams themselves never swap, only these roles do. The original's default, `br_teamrole 0`, lets the winner of a round defend the next, so against bots that never rob the same side defends every round; the other choices are the server's `br_teamrole 1` to `4`.",
+      "scope": "user",
+      "options": [
+        {"value": 0, "label": "Winner defends (original default)"},
+        {"value": 1, "label": "Winner robs"},
+        {"value": 2, "label": "Lawmen always defend"},
+        {"value": 3, "label": "Outlaws always defend"},
+        {"value": 4, "label": "Swap every round"}
+      ]
+    },
+    {
+      "id": "network.host_br_respawns",
+      "type": "enum",
+      "default": "none",
+      "label": "Respawns",
+      "help": "Bank Robbery only. The default is the standard rules: one life a round. Waves is a variant this port invented, not the original's: the dead come back together every 20 s while their side has tickets. The server's --br-wave-seconds flag changes the interval; it has no row here.",
+      "scope": "user",
+      "options": [
+        {"value": "none", "label": "One life a round (the original)"},
+        {"value": "waves", "label": "Waves, with tickets"}
+      ]
+    },
+    {
+      "id": "network.host_br_tickets",
+      "type": "int",
+      "default": 6,
+      "minimum": 0,
+      "maximum": 30,
+      "step": 1,
+      "label": "Tickets per side",
+      "help": "Bank Robbery with waves only; ignored under the standard rules. Each side's respawns a round, part of a variant this port invented. 0 means no limit, and then only a robbery or the clock ends a round.",
+      "scope": "user"
+    },
+    {
+      "id": "network.host_frag_limit",
+      "type": "int",
+      "default": 20,
+      "minimum": 0,
+      "maximum": 100,
+      "step": 1,
+      "label": "Frag limit",
+      "help": "Deathmatch and Team Deathmatch: how many frags end the match (the original's `fraglimit`, default 20). Zero for no frag limit, in which case set a time limit or the match never ends.",
+      "scope": "user"
+    },
+    {
+      "id": "network.host_score_limit",
+      "type": "int",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 100,
+      "step": 1,
+      "label": "Score limit",
+      "help": "Round Teamplay and Bank Robbery: how many rounds a side must win (the original's `scorelimit`, default 10). Zero for no score limit, in which case set a time limit or the match never ends.",
+      "scope": "user"
+    },
+    {
+      "id": "network.host_duel_limit",
+      "type": "int",
+      "default": 3,
+      "minimum": 0,
+      "maximum": 100,
+      "step": 1,
+      "label": "Duel limit",
+      "help": "Duel: how many rounds a man must win (the original's `duellimit`, default 3). Zero for no duel limit, in which case set a time limit or the match never ends.",
+      "scope": "user"
+    },
+
+    {
+      "id": "network.host_time_limit_seconds",
+      "type": "int",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 1800,
+      "step": 30,
+      "label": "Time limit (seconds)",
+      "help": "Zero for no time limit.",
+      "scope": "user"
+    },
+    {
+      "id": "network.host_movement_model",
+      "type": "enum",
+      "default": "original",
+      "label": "Movement rules",
+      "help": "How every body on the server moves; a player who joins predicts their own by the server's rules, whatever their own game is set to. Smokin' Guns 1.1: the original game's movement code, ported line by line. Port approximation: the port's earlier hand-tuned movement, with no fall damage. Fixed when the match starts.",
+      "scope": "user",
+      "options": [
+        {"value": "original", "label": "Smokin' Guns 1.1"},
+        {"value": "legacy", "label": "Port approximation"}
+      ]
+    },
+    {
+      "id": "network.host_velocity_step_msec",
+      "type": "enum",
+      "default": 8,
+      "label": "Movement steps",
+      "help": "How every body on the server works out its movement; a player who joins predicts their own in the server's steps. Vanilla: in the original's 8 ms steps, two or three a tick, as Smokin' Guns 1.1 moves. Per tick: one 16 ms step a tick. It only matters under the Movement rules \"Smokin' Guns 1.1\"; the Port approximation moves alike with either. Fixed when the match starts.",
+      "scope": "user",
+      "options": [
+        {"value": 8, "label": "Vanilla (8 ms)"},
+        {"value": 16, "label": "Per tick (16 ms)"}
+      ]
+    },
+
+    {
+      "id": "network.join_address",
+      "type": "string",
+      "default": "",
+      "label": "Address",
+      "help": "The host to join, with an optional :port. Ask whoever is hosting.",
+      "scope": "user"
+    },
+    {
+      "id": "graphics.windowed_resolution",
+      "type": "enum",
+      "default": "1280x720",
+      "label": "Resolution",
+      "help": "Windowed size. Ignored while fullscreen.",
+      "scope": "user",
+      "options": [
+        {"value": "800x600", "label": "800 x 600"},
+        {"value": "1024x768", "label": "1024 x 768"},
+        {"value": "1280x720", "label": "1280 x 720"},
+        {"value": "1366x768", "label": "1366 x 768"},
+        {"value": "1600x900", "label": "1600 x 900"},
+        {"value": "1920x1080", "label": "1920 x 1080"},
+        {"value": "2560x1440", "label": "2560 x 1440"}
+      ]
+    },
+    {
+      "id": "graphics.fullscreen",
+      "short_help": "Use the whole active display. Turn this off to choose a window size.",
+      "type": "bool",
+      "default": true,
+      "label": "Fullscreen",
+      "help": "Follows the active display. Not exclusive fullscreen.",
+      "scope": "user"
+    },
+    {
+      "id": "graphics.msaa",
+      "type": "enum",
+      "default": 0,
+      "label": "Antialiasing",
+      "help": "Multisampling on the 3D viewport.",
+      "scope": "user",
+      "options": [
+        {"value": 0, "label": "Off"},
+        {"value": 1, "label": "2x"},
+        {"value": 2, "label": "4x"},
+        {"value": 3, "label": "8x"}
+      ]
+    },
+    {
+      "id": "graphics.vsync",
+      "short_help": "Match the display refresh rate to reduce screen tearing.",
+      "type": "bool",
+      "default": true,
+      "label": "Vertical sync",
+      "help": "",
+      "scope": "user"
+    },
+    {
+      "id": "graphics.weapon_lighting",
+      "type": "enum",
+      "default": "original",
+      "label": "Vanilla weapon lighting",
+      "help": "Use the original game's shading or live lighting on vanilla weapons and hands.",
+      "scope": "user",
+      "options": [
+        {"value": "original", "label": "Original"},
+        {"value": "enhanced", "label": "Enhanced"}
+      ]
+    },
+    {
+      "id": "graphics.gun_ambient_light",
+      "type": "int",
+      "default": 50,
+      "minimum": 0,
+      "maximum": 100,
+      "step": 5,
+      "label": "Ambient gun lighting",
+      "help": "Mix studio light into Enhanced lighting. At 0 the map supplies all light. At 100 the gun stays equally bright everywhere. Original uses the map grid whenever available.",
+      "scope": "user"
+    },
+    {
+      "id": "graphics.gunsmoke",
+      "type": "enum",
+      "default": "original",
+      "label": "Gun smoke",
+      "help": "Original: what the original game draws. Your own gun trails smoke from the muzzle after a shot, and another player's revolver or shotgun shot leaves a single puff. Simulated: every gun's shot makes a simulated cloud of smoke that leaves the muzzle and thins away; this departs from the original and costs some frame time and about 18 MB of video memory. Single puff: your own shot leaves only the puff other players see of it, as in the original with its gun smoke turned off. The choice takes effect when you apply it, in a match already running too.",
+      "scope": "user",
+      "options": [
+        {"value": "original", "label": "Original"},
+        {"value": "simulated", "label": "Simulated"},
+        {"value": "single_puff", "label": "Single puff"}
+      ]
+    },
+    {
+      "id": "graphics.enhanced_muzzle_light",
+      "type": "bool",
+      "default": true,
+      "label": "Enhanced muzzle light",
+      "help": "With it on, firing a gun throws a real light that brightens the walls, the people near you and the gun in your hands, and fades over a tenth of a second, so a shot is plainly visible in a dark place. This departs from the original, whose muzzle light is small and lasts only the 20 milliseconds of the flash; with it off you get that.",
+      "scope": "user"
+    },
+    {
+      "id": "graphics.sight_blur",
+      "type": "bool",
+      "default": false,
+      "label": "Sight blur",
+      "help": "While you aim down the sights, the parts of your own gun nearest your eye go soft and the front sight stays sharp. This departs from the original, which has no iron sights, and costs a little frame time while you aim. Off by default.",
+      "scope": "user"
+    },
+    {
+      "id": "graphics.gun_bob",
+      "type": "bool",
+      "default": true,
+      "label": "Gun bob",
+      "help": "The gun in your hands sways as you walk and run and drifts slightly while you stand still, as in the original. It is drawn only and never changes where a shot goes. On by default.",
+      "scope": "user"
+    },
+    {
+      "id": "graphics.lighting",
+      "type": "enum",
+      "default": "original",
+      "label": "Lighting",
+      "help": "Original: the map's own baked lighting, as the original game draws it. Raytraced: the map's light and shade come from a raytraced bake instead, and players, weapons and corpses are lit to match it; this departs from the original. A map without a raytraced bake keeps the original lighting. Live shadows over raytraced lighting are drawn from the bake's own sun shadows, and a bake that has none draws the blob instead. A change takes effect from the next map load.",
+      "scope": "user",
+      "options": [
+        {"value": "original", "label": "Original"},
+        {"value": "raytraced", "label": "Raytraced"}
+      ]
+    },
+    {
+      "id": "graphics.shadows",
+      "short_help": "Choose how the game draws shadows. Higher detail can reduce frame rate.",
+      "type": "enum",
+      "default": "live",
+      "label": "Shadows",
+      "help": "Original (blob): the round dark mark the original game puts under every player (its cg_shadows 1). Live: players, corpses and doors cast real sun shadows on the world, your own body included when you see through its eyes, and a closed door stops the sun it used to let through; this departs from the original. Live shadows are worked out the first time you load a supported map, in the background (about 20 seconds on a small map, up to about 5 minutes on the largest), then switch on and are remembered; until then, and on night, dusk and indoor maps where there is no sun to cast from, Live draws the blob. Original takes effect at once; Live from the next map load.",
+      "scope": "user",
+      "options": [
+        {"value": "original", "label": "Original (blob)"},
+        {"value": "live", "label": "Live"}
+      ]
+    },
+    {
+      "id": "graphics.smooth_other_players",
+      "type": "bool",
+      "default": false,
+      "label": "Smooth other players",
+      "help": "Draws other players between game ticks, so they move smoothly at any frame rate; they are shown up to one tick (17 ms) behind. Not in the original.",
+      "scope": "user"
+    },
+    {
+      "id": "graphics.bot_think_offthread",
+      "type": "bool",
+      "default": false,
+      "label": "Bots think in parallel",
+      "help": "The bots decide on another processor core, one game tick later, to steady the frame rate. Not in the original.",
+      "scope": "user"
+    },
+    {
+      "id": "graphics.aim_mode",
+      "type": "enum",
+      "default": "original",
+      "label": "Aiming mode",
+      "help": "How you aim when a match starts. Original: the original game's aiming, the shot leaving the middle of the screen. Free aim: the gun moves inside a box around the middle of the screen and the shot goes where it points. Dynamic aim: free aim with the gun's whole pose simulated, so the shot leaves the drawn barrel. A change takes effect at once in a local match; an online match takes it when you join.",
+      "scope": "user",
+      "options": [
+        {"value": "original", "label": "Original"},
+        {"value": "free_aim", "label": "Free aim"},
+        {"value": "dynamic", "label": "Dynamic aim"}
+      ]
+    },
+    {
+      "id": "graphics.show_performance_overlay",
+      "short_help": "Show performance statistics during play.",
+      "type": "bool",
+      "default": false,
+      "label": "Performance overlay",
+      "help": "",
+      "scope": "user"
+    },
+    {
+      "id": "graphics.show_collision_debug",
+      "type": "bool",
+      "default": false,
+      "label": "Collision shapes",
+      "help": "A diagnostic, not a display option: draws the shapes physics actually has.",
+      "scope": "user"
+    },
+    {
+      "id": "graphics.ragdoll_corpses",
+      "short_help": "Show simulated movement for fallen players. Enable this to reveal more options.",
+      "type": "bool",
+      "default": false,
+      "label": "Ragdoll corpses",
+      "help": "",
+      "scope": "user"
+    },
+    {
+      "id": "graphics.ragdoll_pieces",
+      "type": "enum",
+      "default": 0,
+      "label": "Corpse pieces",
+      "help": "Three is the model's ceiling: each original part is a single MD3 surface, so there is no elbow or knee to cut at.",
+      "scope": "user",
+      "options": [
+        {"value": 0, "label": "Whole"},
+        {"value": 1, "label": "1"},
+        {"value": 2, "label": "2"},
+        {"value": 3, "label": "3"}
+      ]
+    },
+    {
+      "id": "graphics.ragdoll_seconds",
+      "type": "enum",
+      "default": 3.0,
+      "label": "Corpse simulation",
+      "help": "How long a corpse may go on simulating.",
+      "scope": "user",
+      "options": [
+        {"value": 1.0, "label": "1 s"},
+        {"value": 2.0, "label": "2 s"},
+        {"value": 3.0, "label": "3 s"},
+        {"value": 5.0, "label": "5 s"},
+        {"value": 8.0, "label": "8 s"}
+      ]
+    },
+    {
+      "id": "graphics.ragdoll_wakes",
+      "short_help": "Allow resting bodies to move again after an impact.",
+      "type": "bool",
+      "default": false,
+      "label": "Corpses wake on impact",
+      "help": "",
+      "scope": "user"
+    },
+    {
+      "id": "graphics.decal_seconds",
+      "type": "enum",
+      "default": 5.0,
+      "label": "Bullet marks fade after",
+      "help": "Five seconds is the source's own duration. Blood marks and a blast's burn mark scale with this, keeping their relative lengths.",
+      "scope": "user",
+      "options": [
+        {"value": 2.0, "label": "2 s"},
+        {"value": 5.0, "label": "5 s (source)"},
+        {"value": 15.0, "label": "15 s"},
+        {"value": 60.0, "label": "60 s"},
+        {"value": 0.0, "label": "Until replaced"}
+      ]
+    },
+    {
+      "id": "graphics.decal_budget",
+      "type": "enum",
+      "default": 24,
+      "label": "Bullet marks kept",
+      "help": "How many bullet marks the world holds at once (blood marks have their own count). Each is geometry clipped to the surface, so a high count costs draw calls; unlimited is bounded by nothing, and with marks set never to fade it grows for as long as the match lasts.",
+      "scope": "user",
+      "options": [
+        {"value": 24, "label": "24 (default)"},
+        {"value": 64, "label": "64"},
+        {"value": 160, "label": "160"},
+        {"value": 512, "label": "512"},
+        {"value": 0, "label": "Unlimited"}
+      ]
+    },
+    {
+      "id": "graphics.blood_budget",
+      "type": "enum",
+      "default": 24,
+      "label": "Blood marks kept",
+      "help": "How many blood marks the world holds at once, counted apart from bullet marks, so blood never pushes a bullet hole off a wall; the original keeps one count for both. Unlimited is bounded by nothing, and with marks set never to fade it grows for as long as the match lasts.",
+      "scope": "user",
+      "options": [
+        {"value": 24, "label": "24 (default)"},
+        {"value": 64, "label": "64"},
+        {"value": 160, "label": "160"},
+        {"value": 512, "label": "512"},
+        {"value": 0, "label": "Unlimited"}
+      ]
+    },
+
+    {
+      "id": "audio.general_volume_db",
+      "short_help": "Adjust the overall sound level.",
+      "type": "float",
+      "default": 0.0,
+      "minimum": -40.0,
+      "maximum": 0.0,
+      "step": 1.0,
+      "label": "General volume",
+      "help": "",
+      "scope": "user"
+    },
+    {
+      "id": "audio.music_volume_db",
+      "short_help": "Adjust music independently of sound effects.",
+      "type": "float",
+      "default": 0.0,
+      "minimum": -40.0,
+      "maximum": 0.0,
+      "step": 1.0,
+      "label": "Music volume",
+      "help": "",
+      "scope": "user"
+    },
+    {
+      "id": "audio.effects_volume_db",
+      "short_help": "Adjust sound effects independently of music.",
+      "type": "float",
+      "default": 0.0,
+      "minimum": -40.0,
+      "maximum": 0.0,
+      "step": 1.0,
+      "label": "Effects volume",
+      "help": "",
+      "scope": "user"
+    },
+
+    {
+      "id": "gameplay.preset",
+      "short_help": "Vanilla keeps the original feel. Enhanced uses the port’s additional effects.",
+      "type": "enum",
+      "default": "custom",
+      "label": "Quick setup",
+      "help": "Vanilla puts eleven settings as the original game has them; Enhanced puts the same eleven at what the port adds. Custom is whatever matches neither: it is never chosen, the row reads it.",
+      "scope": "session",
+      "options": [
+        {"value": "vanilla", "label": "Vanilla"},
+        {"value": "enhanced", "label": "Enhanced"},
+        {"value": "custom", "label": "Custom"}
+      ]
+    },
+    {
+      "id": "gameplay.recoil_strength",
+      "type": "float",
+      "default": 1.0,
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "step": 0.1,
+      "label": "Recoil strength",
+      "help": "Scales the kick angle. 0 is none, 1 is the original animation. Networked play always uses 1.",
+      "scope": "session"
+    },
+    {
+      "id": "gameplay.recoil_recovery",
+      "type": "float",
+      "default": 1.0,
+      "minimum": 0.25,
+      "maximum": 2.0,
+      "step": 0.25,
+      "label": "Recoil recovery",
+      "help": "Speeds up or slows down everything after the kick's peak. Slower recovery moves a quick follow-up shot further.",
+      "scope": "session"
+    },
+    {
+      "id": "gameplay.lean_bend_degrees",
+      "type": "float",
+      "default": 20.0,
+      "minimum": 0.0,
+      "maximum": 40.0,
+      "step": 1.0,
+      "label": "Lean angle",
+      "help": "How far the upper body folds at a full lean.",
+      "scope": "session"
+    },
+
+    {
+      "id": "aim.debug_box",
+      "type": "bool",
+      "default": false,
+      "label": "Aim lead box",
+      "help": "Nothing here moves a shot.",
+      "scope": "session"
+    },
+    {
+      "id": "aim.debug_line",
+      "type": "bool",
+      "default": false,
+      "label": "Aim line from the muzzle",
+      "help": "Nothing here moves a shot.",
+      "scope": "session"
+    },
+    {
+      "id": "aim.debug_barrel",
+      "type": "bool",
+      "default": false,
+      "label": "Barrel and sight markers",
+      "help": "Nothing here moves a shot.",
+      "scope": "session"
+    },
+    {
+      "id": "aim.debug_overlay",
+      "type": "bool",
+      "default": false,
+      "label": "Free-aim overlay",
+      "help": "In a match the debug panel (F12) cycles these views and hides them all at once.",
+      "scope": "session"
+    },
+    {
+      "id": "developer.show_options",
+      "short_help": "Reveal additional diagnostics on this page.",
+      "type": "bool",
+      "default": false,
+      "label": "Show developer options",
+      "help": "Shows the diagnostics and the aim views at the bottom of Gameplay. Hiding them switches none of them off.",
+      "scope": "user"
+    },
+
+    {
+      "id": "match.gametype",
+      "type": "enum",
+      "default": "deathmatch",
+      "label": "Mode",
+      "help": "Which game the bots play with you. A du_ map always plays Duel and a br_ map always Bank Robbery whatever is asked here: the map's prefix has the last word, as it does in the original, and the screen says so before it starts anything. The same five modes the Create Server screen offers, from the same list.",
+      "scope": "user",
+      "options": [
+        {"value": "deathmatch", "label": "Deathmatch"},
+        {"value": "team_deathmatch", "label": "Team Deathmatch"},
+        {"value": "round_deathmatch", "label": "Round Teamplay"},
+        {"value": "duel", "label": "Duel"},
+        {"value": "bank_robbery", "label": "Bank Robbery"}
+      ]
+    },
+
+    {
+      "id": "match.map",
+      "type": "string",
+      "default": "",
+      "label": "Map",
+      "help": "The map last picked on the match setup. Empty until one is; if this build cannot play it in the mode chosen, the default map is selected, or the first playable one where the mode lacks that too.",
+      "scope": "user"
+    },
+
+    {
+      "id": "match.frag_limit",
+      "type": "int",
+      "default": 20,
+      "minimum": 0,
+      "maximum": 100,
+      "step": 1,
+      "label": "Frag limit",
+      "help": "Deathmatch and Team Deathmatch: how many frags end the match (the original's `fraglimit`, default 20). 0 for no limit.",
+      "scope": "user"
+    },
+    {
+      "id": "match.score_limit",
+      "type": "int",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 100,
+      "step": 1,
+      "label": "Score limit",
+      "help": "Round Teamplay and Bank Robbery: how many rounds a side must win (the original's `scorelimit`, default 10). 0 for no limit.",
+      "scope": "user"
+    },
+    {
+      "id": "match.duel_limit",
+      "type": "int",
+      "default": 3,
+      "minimum": 0,
+      "maximum": 100,
+      "step": 1,
+      "label": "Duel limit",
+      "help": "Duel: how many rounds a man must win (the original's `duellimit`, default 3). 0 for no limit.",
+      "scope": "user"
+    },
+    {
+      "id": "match.time_limit_seconds",
+      "type": "enum",
+      "default": 0,
+      "label": "Time limit",
+      "help": "",
+      "scope": "user",
+      "options": [
+        {"value": 0, "label": "No limit"},
+        {"value": 300, "label": "5 minutes"},
+        {"value": 600, "label": "10 minutes"},
+        {"value": 900, "label": "15 minutes"}
+      ]
+    },
+    {
+      "id": "match.bot_count",
+      "type": "int",
+      "default": 4,
+      "minimum": 1,
+      "maximum": 20,
+      "step": 1,
+      "label": "Bots",
+      "help": "",
+      "scope": "user"
+    },
+    {
+      "id": "match.bot_difficulty",
+      "type": "enum",
+      "default": "easy",
+      "label": "Skill",
+      "help": "",
+      "scope": "user",
+      "options": [
+        {"value": "easy", "label": "Easy"},
+        {"value": "normal", "label": "Normal"},
+        {"value": "hard", "label": "Hard"}
+      ]
+    },
+    {
+      "id": "match.bot_explore",
+      "type": "enum",
+      "default": "explore",
+      "label": "Bots walk",
+      "help": "Explore: bots head for the parts of the map they have not been to lately, and in the team modes tell each other where they have looked. Classic: bots roam the map as they did before.",
+      "scope": "user",
+      "options": [
+        {"value": "explore", "label": "Explore"},
+        {"value": "classic", "label": "Classic"}
+      ]
+    },
+    {
+      "id": "match.bot_plans",
+      "type": "bool",
+      "default": true,
+      "label": "Bot plans",
+      "help": "On: a bot with nothing urgent to do draws a plan for a while -- explore, go to a noise, hold a spot near items, or (in Team Deathmatch) stay near a teammate. Off: it only explores. Bots walk set to Classic has no plans either way.",
+      "scope": "user"
+    },
+    {
+      "id": "match.sight_cone_degrees",
+      "type": "enum",
+      "default": 100.0,
+      "label": "Bot sight cone",
+      "help": "Degrees either side of where a bot is looking; it sees nothing outside that arc. The player's own screen shows 54 either side. 180 either side is all round.",
+      "scope": "user",
+      "options": [
+        {"value": 53.75, "label": "54\u00b0 each side \u2014 108\u00b0 across  (what the screen shows)"},
+        {"value": 75.0, "label": "75\u00b0 each side \u2014 150\u00b0 across"},
+        {"value": 100.0, "label": "100\u00b0 each side \u2014 200\u00b0 across  (the original's own arc)"},
+        {"value": 135.0, "label": "135\u00b0 each side \u2014 270\u00b0 across"},
+        {"value": 180.0, "label": "All round (180\u00b0 each side)"}
+      ]
+    },
+    {
+      "id": "match.friendly_fire",
+      "type": "bool",
+      "default": true,
+      "label": "Friendly fire",
+      "help": "Whether teammates can hurt each other. On is the original's own default. It applies to the team modes only -- Deathmatch and Duel have no teams -- and a man is always hurt by his own dynamite whichever way this is set.",
+      "scope": "user"
+    },
+    {
+      "id": "match.br_teamrole",
+      "type": "enum",
+      "default": 0,
+      "label": "Team roles",
+      "help": "Bank Robbery only: which team robs the bank and which defends it. The teams themselves never swap, only these roles do. The original's default, `br_teamrole 0`, lets the winner of a round defend the next, so against bots that never rob the same side defends every round; the other choices are the server's `br_teamrole 1` to `4`.",
+      "scope": "user",
+      "options": [
+        {"value": 0, "label": "Winner defends (original default)"},
+        {"value": 1, "label": "Winner robs"},
+        {"value": 2, "label": "Lawmen always defend"},
+        {"value": 3, "label": "Outlaws always defend"},
+        {"value": 4, "label": "Swap every round"}
+      ]
+    },
+    {
+      "id": "match.br_respawns",
+      "type": "enum",
+      "default": "none",
+      "label": "Respawns",
+      "help": "Bank Robbery only. The default is the standard rules: one life a round. Waves is a variant this port invented, not the original's: the dead come back together every 20 s while their side has tickets. The interval has no row here.",
+      "scope": "user",
+      "options": [
+        {"value": "none", "label": "One life a round (the original)"},
+        {"value": "waves", "label": "Waves, with tickets"}
+      ]
+    },
+    {
+      "id": "match.br_tickets",
+      "type": "int",
+      "default": 6,
+      "minimum": 0,
+      "maximum": 30,
+      "step": 1,
+      "label": "Tickets per side",
+      "help": "Bank Robbery with waves only; ignored under the standard rules. Each side's respawns a round, part of a variant this port invented. 0 means no limit, and then only a robbery or the clock ends a round.",
+      "scope": "user"
+    },
+    {
+      "id": "match.loadout_profile",
+      "type": "enum",
+      "default": "source_dm_economy",
+      "label": "Loadout",
+      "help": "How players get their weapons: bought with money, or all of them from the start.",
+      "scope": "user",
+      "options": [
+        {"value": "source_dm_economy", "label": "Buy with money"},
+        {"value": "sandbox_all_weapons", "label": "Everything from the start"}
+      ]
+    },
+    {
+      "id": "match.movement_model",
+      "type": "enum",
+      "default": "original",
+      "label": "Movement rules",
+      "help": "How every body in the match moves, yours and the bots'. Smokin' Guns 1.1: the original game's movement code, ported line by line. Port approximation: the port's earlier hand-tuned movement, with no fall damage. Fixed when the match starts.",
+      "scope": "user",
+      "options": [
+        {"value": "original", "label": "Smokin' Guns 1.1"},
+        {"value": "legacy", "label": "Port approximation"}
+      ]
+    },
+    {
+      "id": "match.velocity_step_msec",
+      "type": "enum",
+      "default": 8,
+      "label": "Movement steps",
+      "help": "How every body in the match works out its movement. Vanilla: in the original's 8 ms steps, two or three a tick, as Smokin' Guns 1.1 moves. Per tick: one 16 ms step a tick. It only matters under the Movement rules \"Smokin' Guns 1.1\"; the Port approximation moves alike with either. Fixed when the match starts.",
+      "scope": "user",
+      "options": [
+        {"value": 8, "label": "Vanilla (8 ms)"},
+        {"value": 16, "label": "Per tick (16 ms)"}
+      ]
+    },
+    {
+      "id": "match.spawn_kinds",
+      "type": "enum",
+      "default": "mapper_own",
+      "label": "Spawn starts",
+      "help": "Choose which map starts players and bots may use. At least one proven start must remain.",
+      "scope": "user",
+      "options": [
+        {"value": "mapper_own", "label": "Mapper's own only, no derived (default)"},
+        {"value": "all", "label": "All available starts"},
+        {"value": "authored", "label": "Authored only"},
+        {"value": "authored_nobots", "label": "Authored, including nobots"},
+        {"value": "nobots", "label": "nobots starts only"},
+        {"value": "team", "label": "Team starts only"}
+      ]
+    }
+  ]
+}

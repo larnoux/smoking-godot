@@ -1,0 +1,69 @@
+Smokin' Guns: GNU GPL notice for the game logic ported from its source code
+
+What this build carries from Smokin' Guns
+  This build contains game logic (rules, numbers, timings and the order things
+  happen in) ported from the source code of Smokin' Guns 1.1. The port carries
+  logic, not source files: it is written in GDScript, Python and Rust, and no C
+  source file, QVM or executable of Smokin' Guns is in this build.
+
+The pinned source revision
+  Repository:  https://github.com/smokin-guns/SmokinGuns.git
+  Tag:         v1.1
+  Commit:      633725a6276cf2ab1be878d37fde0c953e79668a (2012-05-28)
+  Most port files that carry ported logic cite that commit.
+
+The licence
+  The Smokin' Guns game source files that the logic comes from carry a notice of
+  this form (quoted from code/game/bg_pmove.c at the commit above; the years differ
+  from file to file):
+
+    Copyright (C) 1999-2005 Id Software, Inc.
+    Copyright (C) 2000-2003 Iron Claw Interactive
+    Copyright (C) 2005-2010 Smokin' Guns
+
+    Smokin' Guns is free software; you can redistribute it
+    and/or modify it under the terms of the GNU General Public License as
+    published by the Free Software Foundation; either version 2 of the License,
+    or (at your option) any later version.
+
+    Smokin' Guns is distributed in the hope that it will be
+    useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+  Upstream files behind two smaller parts of the port carry further credits, under
+  the same version 2 or later terms:
+
+    Copyright (C) 2005 Stuart Dalton
+      code/client/snd_main.c and code/client/snd_openal.c (sound distance)
+    Based on Unlagged 2.01 code by Neil "haste" Toronto.
+      code/game/g_unlagged.c (shot rewind)
+
+  So the ported logic is under the GNU General Public License, version 2 or (at
+  your option) any later version (SPDX: GPL-2.0-or-later), with no warranty.
+
+  The full licence text is SMOKINGUNS-LICENSE.txt, beside this file in the licenses
+  folder: a byte copy of COPYING.txt at the commit above (GNU GPL version 2, June
+  1991; 15148 bytes, SHA-256
+  fac9da110d1433f4df0cb9f5dda9449e9aff6ee236ed240fa29e3e92926c363a).
+
+Which files, and how they were derived
+  Most port files that carry ported logic say so in their own header: an
+  "SPDX-License-Identifier: GPL-2.0-or-later" line and, usually, a comment naming
+  Smokin' Guns 1.1 and the upstream files, lines and functions they follow.
+  Port files that follow the upstream source without such a header are listed in
+  docs/PROVENANCE.md in the source archive, with the upstream files and functions
+  each one follows. The list may not be complete. The same licence and the
+  copyright notices of those upstream files apply to them.
+
+Where to get the source code
+  The game, importer and launcher sources travel with the build in
+  source\smoking-source-<commit>.zip beside version.json. The commit
+  identifies the release repository https://github.com/larnoux/smoking-godot.
+  The source_archive entry in version.json gives the full revision, size
+  and SHA-256. The archive includes .release-sync.json with file hashes
+  and the original development revision. Artwork is separate.
+
+This notice covers the logic ported from Smokin' Guns. It does not choose the
+licence of the rest of the port's own code or clear any game asset. See
+docs/PROVENANCE.md in the source archive for what is known about asset terms.

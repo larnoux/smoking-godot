@@ -1,0 +1,26 @@
+Smokin' Guns 1.1 — album photograph
+
+The green book on the menu table contains the original group portrait.
+The inset was cropped, mounted on a paper texture and rendered with the
+book. It appears in menu.zip and in table backgrounds showing that cover.
+This notice covers the inset only. Map loading photos are supplied separately
+from the player's game content.
+
+Original source
+  Smokin' Guns 1.1 / smokinguns / sg_pak0.pk3 / ui/wq3_assets/photo.tga
+  Archive SHA-256  49dbb50da958d910f62d34eba7abb52bbd5c75b7d2ed402a36be8237ed186100
+  Image SHA-256    af36628a285309dfafabe61686688fc79004f7e64c3fdf584d3be58278e55605
+
+Original distribution terms
+  Smokin' Guns LICENSE v1.0, supplied alongside this note as
+  SMOKIN_GUNS_LICENSE.txt, copied unchanged from the game's LICENSE.txt.
+  The original distribution credits Id Software, Iron Claw Interactive
+  and Smokin' Guns Productions. No individual photo credit was found.
+
+Photograph credit and license status
+  Original group portrait from Smokin' Guns 1.1.
+  GPL-2.0 is the port's working assumption for the photograph. We have
+  not verified that the copyright holders licensed it under GPL-2.0.
+  The game's LICENSE.txt distinguishes engine code from artwork. Note [2]
+  does not specify which images carry Creative Commons terms. The original
+  terms remain attached. This notice grants no additional rights.

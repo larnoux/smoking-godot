@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "archive": "smokinguns/sg_pak0.pk3",
+  "archive_sha256": "49dbb50da958d910f62d34eba7abb52bbd5c75b7d2ed402a36be8237ed186100",
+  "disposition": "restricted_private",
+  "entries": [
+    {
+      "source_path": "sound/weapons/change.wav",
+      "source_sha256": "c325475d232ea05de27d2b973a3b2feeb5432c9a2bdb7ba7d1f8ecbb88bf86e8"
+    },
+    {
+      "source_path": "sound/weapons/changeto_lightning.wav",
+      "source_sha256": "c7c21eabf7f7e540b38a749df4226900b5533a67035c3d94eb7ba4e31abb4966"
+    },
+    {
+      "source_path": "sound/weapons/changeto_pistol.wav",
+      "source_sha256": "d8784c864ab7a838658fec1e6a28ead7fe55c24f3336d8a8527dde3dc796fb31"
+    },
+    {
+      "source_path": "sound/weapons/changeto_sharps.wav",
+      "source_sha256": "e4a433115fbbbc3bd3284bfd3dfb631924e686e72f6d70124ba50932d343bb94"
+    },
+    {
+      "source_path": "sound/weapons/changeto_shotgun.wav",
+      "source_sha256": "bc048f1362998ee143417d8ceb5fa71bc30e000e07d437d1a42fd1efead064bc"
+    },
+    {
+      "source_path": "sound/weapons/changeto_winch66.wav",
+      "source_sha256": "6e1c675b5ddc7f40f75f0e4931da0a83bbe21cc8dc70c53292deaa67033d41ef"
+    },
+    {
+      "source_path": "sound/weapons/changeto_winch97.wav",
+      "source_sha256": "1a7622109f9a9df7e95d9b7a56ab77f64fc78bda270f016e464651a638454e58"
+    },
+    {
+      "source_path": "sound/weapons/dyn_burn.wav",
+      "source_sha256": "c1073c2c949675236df6e1a65ab04c3d160e07dae16a75a9309f996153c381ff"
+    },
+    {
+      "source_path": "sound/weapons/dyn_burn2.wav",
+      "source_sha256": "187d0dd1df6813c7f5edc392b162ded5344247a027df186716a268ebba704fb1"
+    },
+    {
+      "source_path": "sound/weapons/dyn_throw.wav",
+      "source_sha256": "97322e2dbbad0c91bbde3d8f24db9128ae77fc390aaf7f0e2be61ca1ce958091"
+    },
+    {
+      "source_path": "sound/weapons/exp_1.wav",
+      "source_sha256": "c949c67a3b0dc531f615f47b71031432f673be65bdb9dfb3afa0d54fd37723b6"
+    },
+    {
+      "source_path": "sound/weapons/gatling_1.wav",
+      "source_sha256": "cda4d605129cfe180642e6b64a4376062b5d2967c4ea11e9e4a0158119a96936"
+    },
+    {
+      "source_path": "sound/weapons/gatling_2.wav",
+      "source_sha256": "3c0673f2ccfa9690fb452c4acab1066ad845ead5d840708273bcceb15f14b4c6"
+    },
+    {
+      "source_path": "sound/weapons/gatling_3.wav",
+      "source_sha256": "f9b560842b5c67c6a8676bddf980f5438a49562401ac66f40222b318329cd8aa"
+    },
+    {
+      "source_path": "sound/weapons/gatling_4.wav",
+      "source_sha256": "af5778b0973d2a57a0b2ac9af4e526f6ef2806b40d9dd3d26f82d7e977a33f11"
+    },
+    {
+      "source_path": "sound/weapons/gatling_build.wav",
+      "source_sha256": "659c8b1aa94faeabfb52b25514420b577b22b6c238e5e50874a2c4b5e7a20b15"
+    },
+    {
+      "source_path": "sound/weapons/gatling_dism.wav",
+      "source_sha256": "d8f9088790cb7b598f11fe29b54baba8ed64c4a3a4a2cae8a9a99e8ded8f6df8"
+    },
+    {
+      "source_path": "sound/weapons/gatling_loop.wav",
+      "source_sha256": "99f43c33f0f7444a4a536a1b1c85241c7a6605860a1f841821df1c3e8274b3ff"
+    },
+    {
+      "source_path": "sound/weapons/gatling_reload.wav",
+      "source_sha256": "be07925e42d2fd4ced47dccb8fd648b75f49bc6b6dc591afe5f001c0d3c6908e"
+    },
+    {
+      "source_path": "sound/weapons/knifehit.wav",
+      "source_sha256": "7bfa13e6720e2c1d3a9a1087220d07e6bd819d74b28be7b8d570193777b8568d"
+    },
+    {
+      "source_path": "sound/weapons/knife_attack.wav",
+      "source_sha256": "c228da81e1a57e2139d8a10540436ef6bf22a63bd49e8f23bc3e02dd3b61dd81"
+    },
+    {
+      "source_path": "sound/weapons/knife_hitflesh.wav",
+      "source_sha256": "7bfa13e6720e2c1d3a9a1087220d07e6bd819d74b28be7b8d570193777b8568d"
+    },
+    {
+      "source_path": "sound/weapons/knife_hitwall.wav",
+      "source_sha256": "6dcee78b516f9f0037e838c9921ad23180a0e58074fefcd6b3caba4981fb8f63"
+    },
+    {
+      "source_path": "sound/weapons/lightning_1.wav",
+      "source_sha256": "ecaa821944d72909a5e7858c77f43eeced93ec4b24633b84cacd2bb850d0643d"
+    },
+    {
+      "source_path": "sound/weapons/lightning_2.wav",
+      "source_sha256": "dbed39719f5c09632b3e89a828c12bc7629980ed20375c342130d5d340b89b5a"
+    },
+    {
+      "source_path": "sound/weapons/lightning_3.wav",
+      "source_sha256": "1db93486e2764caca6cee41cb156dcd34859472f08164adbe2396aa6f1c19c97"
+    },
+    {
+      "source_path": "sound/weapons/machinegun/buletby1.wav",
+      "source_sha256": "135c44be0d2167fd746b3c61e929b712cb8b3467b795fa853193b9866077e843"
+    },
+    {
+      "source_path": "sound/weapons/noammo.wav",
+      "source_sha256": "a61ac123091c67b3bad512d83d35eb50c8920985b6fb24d1317f2b0714538054"
+    },
+    {
+      "source_path": "sound/weapons/peacem_1.wav",
+      "source_sha256": "0ca87970c99c8b7e265abcafcdaea09ba13a1282eb9ec08ec8747409a2d61ccd"
+    },
+    {
+      "source_path": "sound/weapons/peacem_2.wav",
+      "source_sha256": "d96fd9097c65ff50a550e16571863da44caecbcfdc35236b8957714f23fd5391"
+    },
+    {
+      "source_path": "sound/weapons/peacem_3.wav",
+      "source_sha256": "f971e89c718ffaf6e7a266a7fd3c0f21a9d557913ca211d402f07271e898a3d5"
+    },
+    {
+      "source_path": "sound/weapons/peacem_reload1.wav",
+      "source_sha256": "49771da6e3ed0823a35bca3827e7ee75aa9e3f2d0bef604000ce21e7608367ac"
+    },
+    {
+      "source_path": "sound/weapons/peacem_reload2.wav",
+      "source_sha256": "363aa7c3f09d8fe08ba9e635867cc9a7a7a9733e08f13c66a6426ef4e2cd5ee2"
+    },
+    {
+      "source_path": "sound/weapons/rem58_1.wav",
+      "source_sha256": "d1f779777700c50788071d54d43ae2bea1dfd6fbaa3463a1c0e4987308756526"
+    },
+    {
+      "source_path": "sound/weapons/rem58_2.wav",
+      "source_sha256": "3fa0937d12a6ccd1e267ebe46145411575a9305965f34f8dfa3574625c881efd"
+    },
+    {
+      "source_path": "sound/weapons/rem58_3.wav",
+      "source_sha256": "02eeb3ba0736e9cdf4ff1d19fad6ec2557495ee1e61502fe061e0ef193b00f48"
+    },
+    {
+      "source_path": "sound/weapons/rem58_reload.wav",
+      "source_sha256": "a7435f7d04cc9ca3810e8c0cf2f431d52e5a986c631c33ce8f86fdf6afdc08e1"
+    },
+    {
+      "source_path": "sound/weapons/ric1.wav",
+      "source_sha256": "710558cf195abb0a5fcf30699f55a17f1a021ff474d3f5ddac9b867022cdaf79"
+    },
+    {
+      "source_path": "sound/weapons/ric2.wav",
+      "source_sha256": "ed9d4c95e7c4f1090594ba975a0b9ad74f274fa671c2539038bc6f5582b89248"
+    },
+    {
+      "source_path": "sound/weapons/ric3.wav",
+      "source_sha256": "746dd0e3772fb4fb50174e7e7534a150958955d28b402c616c99e69483512482"
+    },
+    {
+      "source_path": "sound/weapons/ric4.wav",
+      "source_sha256": "48061ad775444214cab334e992ceaf319cfccefc2ab9fb4b5f313af074c46666"
+    },
+    {
+      "source_path": "sound/weapons/ric5.wav",
+      "source_sha256": "34e9df4cfadd3263f9c6c6cf1aff888de1b629098675907ea1892c7290675f00"
+    },
+    {
+      "source_path": "sound/weapons/ric6.wav",
+      "source_sha256": "062204836048f350f744c0b215e43944f133cdb1b0424c9a300baf70fd570518"
+    },
+    {
+      "source_path": "sound/weapons/ric_default1.wav",
+      "source_sha256": "65a15de19836dce1d021ae7bdc8fa1aadf5d755e7244d8508b9f135bc0f15ec6"
+    },
+    {
+      "source_path": "sound/weapons/ric_default2.wav",
+      "source_sha256": "7381592b4a254d3d9ecb10fa2c9617236257d94857f25bc70cecba98343eea5e"
+    },
+    {
+      "source_path": "sound/weapons/ric_default3.wav",
+      "source_sha256": "2107bb465a1865d3a97e90250121fc9b18e17df25c0e575a25855e26df0393c4"
+    },
+    {
+      "source_path": "sound/weapons/ric_glass1.wav",
+      "source_sha256": "862b85880dbc5e20de91eccaf44cc30507eb1c13fd375963776c6c5969e6d692"
+    },
+    {
+      "source_path": "sound/weapons/ric_glass2.wav",
+      "source_sha256": "c6cd6a24ee260095ba37186c0ef2516bb9058fa97a3724293f74b94cb3d9e8ac"
+    },
+    {
+      "source_path": "sound/weapons/ric_glass3.wav",
+      "source_sha256": "4cb0b6cb744e27ba6d04d0d3fe28d4d51e60032bd798f2c12e607410cc1d6f9b"
+    },
+    {
+      "source_path": "sound/weapons/ric_grass1.wav",
+      "source_sha256": "c684e161c5c7f89aac83215b93d355aefa4c41c860d4de7c6171f7b31f2d5335"
+    },
+    {
+      "source_path": "sound/weapons/ric_grass2.wav",
+      "source_sha256": "ec71d357ec504417281729977f677f9ffde185b460bd0d7c995a603ead3e837a"
+    },
+    {
+      "source_path": "sound/weapons/ric_grass3.wav",
+      "source_sha256": "034f99e1eed5b7d1289e9e25cd00a32443ec6763232ab0f49d103c7131337cb1"
+    },
+    {
+      "source_path": "sound/weapons/ric_metal1.wav",
+      "source_sha256": "0e70071e4c46500075cb2cc779222d644baf00a0373c08bde1ef59c5547ca2f0"
+    },
+    {
+      "source_path": "sound/weapons/ric_metal2.wav",
+      "source_sha256": "93427a119532a0c88cce585119ec5a40b8fc419ad2129fab64b66cc5d65709ff"
+    },
+    {
+      "source_path": "sound/weapons/ric_metal3.wav",
+      "source_sha256": "6d52372583b8559758c6f3ace14459e7955b6dec3044834b929a12159533234f"
+    },
+    {
+      "source_path": "sound/weapons/ric_sand1.wav",
+      "source_sha256": "e87fb337e1c01946a9eb95cd274d170ae4d31b97d364f87c26449a421f6fabe4"
+    },
+    {
+      "source_path": "sound/weapons/ric_sand2.wav",
+      "source_sha256": "29a5eeb004663a266477a310b472e6ef7cb4c1b95485c63f9f6b4baf1b40adb1"
+    },
+    {
+      "source_path": "sound/weapons/ric_sand3.wav",
+      "source_sha256": "aa05a4cbd7976da5fa4dfbe0ec07988bb24ee3136220ea8bacd77c95a2d91378"
+    },
+    {
+      "source_path": "sound/weapons/ric_stone1.wav",
+      "source_sha256": "03d717e54ed7d8cbdeb2b506ec7b2f24d7285d36550e292b1abb15e02e6ce04d"
+    },
+    {
+      "source_path": "sound/weapons/ric_stone2.wav",
+      "source_sha256": "b4140dfd4fd9a7092d27ea7fbbdaa8cd95504651936d6878da85814b8664c3ca"
+    },
+    {
+      "source_path": "sound/weapons/ric_stone3.wav",
+      "source_sha256": "bad76418cd3b171a7e0d10804b71115ab09b5b1d69039cf2a2e35ee5602cb193"
+    },
+    {
+      "source_path": "sound/weapons/ric_water1.wav",
+      "source_sha256": "706dcb0caf6610cac853f65bcacc625a1247366ea862ac12be46b45cae29a551"
+    },
+    {
+      "source_path": "sound/weapons/ric_water2.wav",
+      "source_sha256": "bf26d6a73d7577e83f3d9c89fea2992b36152cfdba24ce0ceeb8fb9b389ac1cd"
+    },
+    {
+      "source_path": "sound/weapons/ric_water3.wav",
+      "source_sha256": "bf26d6a73d7577e83f3d9c89fea2992b36152cfdba24ce0ceeb8fb9b389ac1cd"
+    },
+    {
+      "source_path": "sound/weapons/ric_wood1.wav",
+      "source_sha256": "081c991824cce512ae3d856305234420054360274c32c8f3ad4acb5ad139083d"
+    },
+    {
+      "source_path": "sound/weapons/ric_wood2.wav",
+      "source_sha256": "afe2431b1b68c4c2d0ea2bbd47fbf5074f9d09cbbb9225c6d2a774b543e638f8"
+    },
+    {
+      "source_path": "sound/weapons/ric_wood3.wav",
+      "source_sha256": "9d535bf4cc7196ff704001967cc222816596b7a9e0893d72cc04bbbdfcb8091a"
+    },
+    {
+      "source_path": "sound/weapons/rifle_reload1.wav",
+      "source_sha256": "c86dcf9f4e1a19fdb31301b7d0acbf3e5117496879b3ed9293ab29b8b69c930b"
+    },
+    {
+      "source_path": "sound/weapons/rifle_reload2.wav",
+      "source_sha256": "b4d6fb3762e4b2cc32a9f73d0e61a54ca06d12b0872db2c54da4bd941ee9b3dc"
+    },
+    {
+      "source_path": "sound/weapons/schof_1.wav",
+      "source_sha256": "f765320aa0060b0143e3b0c674596e408f5ad3b09cc6b440f65a4bc642738f4e"
+    },
+    {
+      "source_path": "sound/weapons/schof_2.wav",
+      "source_sha256": "ffebb9674ee90e8a8e4ed07b0004fa33f4ea2898a010514fab8af68435193a10"
+    },
+    {
+      "source_path": "sound/weapons/schof_3.wav",
+      "source_sha256": "092d3969ae17a28702daff8dc6430c7c55d3b3dfc99275c4e6179c4d187d69ec"
+    },
+    {
+      "source_path": "sound/weapons/schof_reload.wav",
+      "source_sha256": "8cc71a9c2d88c0ce29926a0d258bd9565657e4b8d23fc2d3a79d36e66faf39b5"
+    },
+    {
+      "source_path": "sound/weapons/scope.wav",
+      "source_sha256": "56a53e6ed74223f89ec4b97a306c4235618e1189de7e0140864645f58b3bef85"
+    },
+    {
+      "source_path": "sound/weapons/sharps_1.wav",
+      "source_sha256": "92e8ff8cb56b2eac5209fde5c5be04ee12c5507b9d3d30edc234679b0fe4e745"
+    },
+    {
+      "source_path": "sound/weapons/sharps_2.wav",
+      "source_sha256": "8a222a40d37b024f6c94bc07816886d43fd6d40d34ef2a7143dadf3a70087745"
+    },
+    {
+      "source_path": "sound/weapons/sharps_3.wav",
+      "source_sha256": "10389e18e2f87866823a79287b8bf7fa75ebb147ee8b6de50e785099beb4f96b"
+    },
+    {
+      "source_path": "sound/weapons/sharps_reload.wav",
+      "source_sha256": "4d04ddc6eb819728a93513ee5371b79b9970d160fc7641c4813bd4bf800845a1"
+    },
+    {
+      "source_path": "sound/weapons/shotgun_1.wav",
+      "source_sha256": "e3e8c6a5a43a6680cc83cb33239aa0cc4110e495b007645ca1327da209341a5f"
+    },
+    {
+      "source_path": "sound/weapons/shotgun_2.wav",
+      "source_sha256": "3c2a03b1137398a121830a90f26cd2d6ae6f2261003e62a3c044472b130dcf6b"
+    },
+    {
+      "source_path": "sound/weapons/shotgun_3.wav",
+      "source_sha256": "de7691ad6ffe6c9ad9c3b80cd1f5be072d67d148e00cd4bdee461bdb7f2470e3"
+    },
+    {
+      "source_path": "sound/weapons/shotgun_reload.wav",
+      "source_sha256": "454c0c79d2ad9edd426318f63fa56eb9a22632912a6b4e399e6390113a66297b"
+    },
+    {
+      "source_path": "sound/weapons/weapon_noammo.wav",
+      "source_sha256": "35f1c988859bf09745f353987bf536b7111e1cfb85738def0d94cc881433404c"
+    },
+    {
+      "source_path": "sound/weapons/winch66_1.wav",
+      "source_sha256": "5e37c2b0a572c470e6ee988042d759f8daa1ddee59380e578257563039671964"
+    },
+    {
+      "source_path": "sound/weapons/winch66_2.wav",
+      "source_sha256": "3fddc0834a027bbb2f95b43e88fa92d7ab2c21878734ee02dacc39c95cc708ba"
+    },
+    {
+      "source_path": "sound/weapons/winch66_3.wav",
+      "source_sha256": "62c6373a2dbf8c3cf3739693900fcf50a52dd351cd63f4fb456584025b4d45d8"
+    },
+    {
+      "source_path": "sound/weapons/winch97_1.wav",
+      "source_sha256": "cbbdb91c11584ce422dae493adb21db5380aa1d0c2ea9e3a3ec829f28a8b26c9"
+    },
+    {
+      "source_path": "sound/weapons/winch97_2.wav",
+      "source_sha256": "14d86f10190b3abc2b655fadca4d5bd4aa214ba0912cf083e3c4a1920d608742"
+    },
+    {
+      "source_path": "sound/weapons/winch97_3.wav",
+      "source_sha256": "db8ebe7dd769320fa2cdf4b2db9b16b72e567024d1bff232ea4faecd7febcad2"
+    },
+    {
+      "source_path": "sound/weapons/winch97_reload1.wav",
+      "source_sha256": "9df36711b336d5e8940bb8d7548a75d743e1c1dac52b0a78b7253aed31352298"
+    },
+    {
+      "source_path": "sound/weapons/winch97_reload2.wav",
+      "source_sha256": "387e21cbf7e0b5a88833ebf44883cc332ef6c556b620fc78802b59c22226f14f"
+    }
+  ]
+}

@@ -1,0 +1,1096 @@
+# Notice: parse_entities, add_entities, add_brush_meshes, add_patches, face_groups,
+# parse_lightmaps, read_bsp, parse_textures and material_from_texture below redefine functions
+# of the same names in tech3bsp's reader, and are adapted from it. tech3bsp:
+# https://github.com/daniel-abbott/tech3bsp at commit 7adf74b7821db7c7c944343c65ae526ceed764f7,
+# MIT licence, Copyright (c) 2025 Daniel Abbott. The licence text is in
+# tools/content_importer/modules/maps/vendor/tech3bsp/LICENSE and
+# tools/release/notices/TECH3BSP-LICENSE.txt.
+# The staged copy of this file is made by tools/maps/prepare_reference_maps.ps1. Regenerating
+# it after a change here re-keys every baked map bundle.
+extends Tech3BSPReader
+## Test bridge: retains upstream BSP geometry/UV/lightmap handling, reuses the
+## private SG material resolver instead of filename-only/random-color fallbacks.
+const Resolver = preload("res://bridge_materials.gd")
+const EntityParser = preload("res://scripts/adapters/maps/map_entity_parser.gd")
+const EntityBody = preload("res://scripts/adapters/maps/map_entity_body.gd")
+const TransparentStages = preload("res://scripts/presentation/maps/map_transparent_stages.gd")
+const MapVisibility = preload("res://scripts/presentation/maps/map_visibility.gd")
+const MapVisCuller = preload("res://scripts/presentation/maps/map_vis_culler.gd")
+const FarclipRules = preload("res://scripts/domain/maps/map_farclip_rules.gd")
+const BlendStages = preload("res://scripts/presentation/maps/map_blend_stages.gd")
+const LayeredStages = preload("res://scripts/presentation/maps/map_layered_stages.gd")
+const VertexLighting = preload("res://scripts/presentation/maps/map_vertex_lighting.gd")
+const DeformStages = preload("res://scripts/presentation/maps/map_deform_stages.gd")
+const GlowStages = preload("res://scripts/presentation/maps/map_glow_stages.gd")
+const MapFlares = preload("res://scripts/presentation/maps/map_flares.gd")
+const ByteOutput = preload("res://scripts/presentation/maps/map_byte_output.gd")
+const PatchGrid = preload("res://scripts/presentation/maps/map_patch_grid.gd")
+const PatchLod = preload("res://scripts/presentation/maps/map_patch_lod.gd")
+const BrushHulls = preload("res://scripts/presentation/maps/map_brush_hulls.gd")
+const FogStages = preload("res://scripts/presentation/maps/map_fog_stages.gd")
+var resolver := Resolver.new()
+var entity_records: Array[Dictionary] = []
+var entity_nodes: Array[Node3D] = []
+var entities_valid := false
+var flags_valid := false
+var shader_cache: Dictionary = {}
+var stage_material_cache: Dictionary = {}
+var surface_material_cache: Dictionary = {}
+## MAP-CULL-001. With `vis_culling` on, worldspawn geometry is built into one holder
+## per set of BSP clusters instead of one mesh per material, so a runtime node can
+## hide what the original's PVS never submits. Off by default: it changes the scene
+## tree every consumer of this bridge sees, so it is proven on the reference sweep
+## before gameplay scenes are asked to carry it.
+var visibility: MapVisibility = null
+var vis_culler: Node3D = null
+var vis_report: Dictionary = {"state": "disabled", "groups": 0, "reason": ""}
+var _group_of_face := PackedInt32Array()
+var _group_leaves: Array[PackedInt32Array] = []
+## Worldspawn face indices per group. Without it each of a map's ~2000 groups would
+## rescan every one of its ~20000 faces to find its own few.
+var _faces_by_group: Array[PackedInt32Array] = []
+var _group_holders: Array[Node3D] = []
+var _group_filter := -1
+## Brush entities waiting for the culler: [meshes, clusters, last_cluster, node, origin, box,
+## clip] each.
+var _pending_entities: Array[Array] = []
+## MAP-STAGES-001. An authored terrain blend fades between two textures using the
+## mesh's own vertex alpha, which upstream writes only when a surface has no lightmap
+## - so on exactly the surfaces that need it, it is thrown away. Those faces are held
+## back from upstream and built here instead, with the alpha kept.
+var _deferred_blends: Array[Array] = []
+var _blend_surface_cache: Dictionary = {}
+var material_roots: Array[String] = []
+var lighting_report := {"origin":"none", "files":[], "errors":[], "missing_indices":[]}
+var classless_entities := 0
+var raw_generated_flags: Array[String] = []
+## What the brush-hull repair did to the map this reader just built; see
+## map_brush_hulls.gd. Empty until `read_bsp` has run.
+var hull_repair: Dictionary = {}
+## MAP-STAGES-001 curves: the original's patch grids by face index, and the node that
+## picks their rows per view. Only with `original_patch_grids` (reference captures).
+var _patch_grids: Dictionary = {}
+var _patch_grids_ready := false
+var _patch_lod: PatchLod = null
+## VIS-SAMPLE-001. A face's shader decides its light and its fog, and the fog is per face, so one
+## texture and lightmap pair can span two materials. `_fog_filter` narrows `face_groups` to one
+## volume while upstream builds it and tells `material_from_texture` which: NO_FOG_FILTER on a
+## map with no fog lump, where every group stays what it was.
+const NO_FOG_FILTER := -2
+var _fog_filter := NO_FOG_FILTER
+var _fog_faces: Array[Array] = []
+var _fog_volumes: Dictionary = {}
+## Shader names the fog treatment does not model and so left unfogged; see `MapMaterials`.
+var fog_unmodelled: Array[String] = []
+var _ignores_index_cache: Dictionary = {}
+## Face ids the original's draw order never shows; `_find_covered_twins`, once per map.
+var _covered_twins: Dictionary = {}
+var _covered_twins_ready := false
+
+func parse_entities(lump) -> void:
+	classless_entities = 0
+	bsp_file.seek(lump.offset)
+	entity_records = EntityParser.parse(bsp_file.get_buffer(lump.length).get_string_from_ascii())
+	entities_valid = not entity_records.is_empty()
+	entities.clear()
+	for record: Dictionary in entity_records:
+		var raw: Dictionary = record.fields
+		if not raw.has("classname"):
+			classless_entities += 1
+			continue
+		var entity: Dictionary = raw.duplicate(true)
+		entity["classname"] = str(raw.classname).to_lower()
+		entity["_source_index"] = record.index
+		entity["_raw_fields"] = raw.duplicate(true)
+		if raw.has("origin"): entity.origin = tech3_to_gd(string_to_vector3(raw.origin))
+		if raw.has("gridsize"): entity.gridsize = string_to_vector3i(raw.gridsize)
+		if raw.has("angles"): entity.angles = string_to_vector3(raw.angles)
+		for key: String in ["angle", "speed"]:
+			if raw.has(key): entity[key] = float(raw[key])
+		for key: String in ["_color", "color"]:
+			if raw.has(key):
+				var components := str(raw[key]).split_floats(" ", false)
+				if components.size() >= 3: entity[key] = Color(components[0], components[1], components[2])
+		entities.append(entity)
+	if not entities.is_empty(): worldspawn = entities[0]
+
+func add_entities() -> void:
+	entity_nodes.clear()
+	var flares: Array[Dictionary] = []
+	# MAPS-PLAYABLE-S4 items C and D. `trigger_hurt` is a CONTENTS_TRIGGER brush like
+	# `trigger_multiple` (`InitTrigger`, g_trigger.c:404-411, and `SP_trigger_hurt`,
+	# :443-466), so it is built as hulls that are queried rather than as collision.
+	# `func_button` is an ordinary solid mover (`SP_func_button` -> `InitMover`,
+	# g_mover.c:1936-1981) and was in no list at all: its brush model was neither
+	# drawn nor solid, so twenty-three buttons on five maps were holes in the world.
+	# `trigger_escape` is Bank Robbery's way out (`SP_trigger_escape`, g_trigger.c:139-157).
+	# It is a trigger in every sense that matters here -- `InitTrigger` gives it the brush
+	# model and it is touched, not collided with -- but the source goes further and takes it
+	# *out* of the trigger contents entirely: `r.contents = 0` and `svFlags = 0` (`:150-151`),
+	# with `G_TouchTriggers` exempting `ET_ESCAPE` by name instead (`g_active.c:290-297`). So
+	# a port that filtered by contents would find it dead, and one that builds it as solid
+	# would wall off the door out. Hulls, queried explicitly, is both.
+	var built_classes: Array[String] = ["func_door", "func_door_rotating", "func_breakable", "func_plat", "func_train", "func_static", "func_button", "trigger_multiple", "trigger_hurt", "trigger_escape"]
+	var trigger_classes: Array[String] = ["trigger_multiple", "trigger_hurt", "trigger_escape"]
+	# MAP-STAGES-001. func_rotating / func_bobbing / func_pendulum, posed by level time
+	# (map_periodic_movers.gd) by the capture driver or the match. Off by default: a scene
+	# with nothing to pose them has only a static copy, which would collide at rest.
+	if bool(options.get("trajectory_movers", false)):
+		built_classes.append_array(["func_rotating", "func_bobbing", "func_pendulum"])
+	for entity: Dictionary in entities:
+		var classname := str(entity.classname)
+		if classname == "func_flare":
+			var flare := _add_flare_model(entity)
+			if not flare.is_empty():
+				flares.append(flare)
+			continue
+		if classname not in built_classes: continue
+		var model_name := str(entity.get("model", ""))
+		if not model_name.begins_with("*") or not model_name.substr(1).is_valid_int(): continue
+		var index := model_name.substr(1).to_int()
+		if index <= 0 or index >= models.size(): continue
+		var model: BSPModel = models[index]
+		var node := EntityBody.new()
+		node.name = "%s_%d" % [classname, int(entity._source_index)]
+		bsp_scene.add_child(node)
+		node.owner = bsp_scene
+		node.position = entity.get("origin", Vector3.ZERO)
+		if classname in trigger_classes:
+			# Trigger hulls stay non-solid and are queried against the player explicitly.
+			for brush_index in range(model.brush, model.brush + model.num_brushes):
+				var brush: BSPBrush = brushes[brush_index]
+				var hull_planes: Array[Plane] = []
+				for side in range(brush.brush_side, brush.brush_side + brush.num_brush_sides): hull_planes.append(planes[brush_sides[side].plane])
+				var shape := ConvexPolygonShape3D.new()
+				shape.points = Geometry3D.compute_convex_mesh_points(hull_planes)
+				if shape.points.size() >= 4: node.trigger_shapes.append(shape)
+		else:
+			add_brush_meshes(model, node)
+			add_brush_collisions(model, node)
+			add_patches(model, node)
+		node.configure(bsp_file.get_path().get_file().get_basename() + ":" + str(entity._source_index), entity._raw_fields, AABB(model.bounds_min, model.bounds_max - model.bounds_min))
+		entity_nodes.append(node)
+		if classname not in trigger_classes:
+			_link_entity_for_culling(node, index, entity._raw_fields)
+	_attach_flares(flares)
+
+## MAP-CULL-001. Link a brush entity into the PVS the way the original server does, so
+## the culler can hide it where the original client would never have received it.
+## `SV_LinkEntity` (sv_world.c) boxes it at origin + model bounds, widened by one
+## unit. Every mover built here spawns unrotated (`InitMover` copies `apos1`, which
+## is zero at spawn for these classes), so the unrotated box is the one it uses. A
+## pendulum or a spinner turns from its first frame on; the culler relinks it with
+## the rotated rule once it is placed (map_vis_culler.gd).
+func _link_entity_for_culling(node: Node3D, model_index: int, raw: Dictionary) -> void:
+	if visibility == null:
+		return
+	var box: Array[Vector3] = visibility.model_box(model_index)
+	if box.is_empty():
+		return
+	var origin := Vector3.ZERO
+	if raw.has("origin"):
+		origin = string_to_vector3(str(raw.origin))
+	var link := visibility.link_entity_box(origin + box[0] - Vector3.ONE, origin + box[1] + Vector3.ONE)
+	var meshes: Array[Node3D] = []
+	for child in node.get_children():
+		if child is GeometryInstance3D:
+			meshes.append(child as Node3D)
+	if meshes.is_empty():
+		return
+	# Only SP_func_static reads `farclip`, `closeclip` and `lod` (g_mover.c:2398-2493). The
+	# client tests them against `s.origin`, which is the `origin` key registered above.
+	var clip := PackedInt32Array()
+	if str(raw.get("classname", "")).to_lower() == "func_static":
+		clip = FarclipRules.parse(raw)
+	_pending_entities.append([meshes, link["clusters"], int(link["last_cluster"]), node, origin, box, clip])
+
+## MAP-STAGES-001 lamps. A `func_flare` is a lamp: SP_func_flare (g_mover.c) makes it
+## ET_FLARE with its brush model, and CG_Flare (cg_ents.c) draws that model like a
+## mover, then a glow sprite. Neither was built, so lamps such as br_farm's globes
+## were simply absent. Its contents are CONTENTS_DETAIL, which no player or shot mask
+## includes, so it is built as visuals only; the collision upstream gives patches is
+## removed. Its model is drawn where it was compiled: the entity never sets an origin
+## of its own, so the bmodel sits at the world origin as the BSP places it.
+func _add_flare_model(entity: Dictionary) -> Dictionary:
+	var model_name := str(entity.get("model", ""))
+	if not model_name.begins_with("*") or not model_name.substr(1).is_valid_int():
+		return {}
+	var index := model_name.substr(1).to_int()
+	if index <= 0 or index >= models.size():
+		return {}
+	var model: BSPModel = models[index]
+	var node := Node3D.new()
+	node.name = "func_flare_%d" % int(entity._source_index)
+	bsp_scene.add_child(node)
+	node.owner = bsp_scene
+	add_brush_meshes(model, node)
+	add_patches(model, node)
+	for child: Node in node.get_children():
+		if child is CollisionObject3D:
+			node.remove_child(child)
+			child.free()
+	# SP_func_flare centres s.origin on the linked bounds; CG_IsEntityVisible's sphere
+	# is half the model's bounding box diagonal (cg_sg_utils.c CG_EntityVectors).
+	var centre_source: Vector3 = (model.bounds_min + model.bounds_max) * 0.5
+	var half_diagonal: float = (model.bounds_max - model.bounds_min).length() * 0.5
+	return {
+		"centre": tech3_to_gd(centre_source),
+		"cull_radius": half_diagonal / float(options.unit_scale),
+		"fields": entity._raw_fields,
+	}
+
+func _attach_flares(flares: Array[Dictionary]) -> void:
+	if flares.is_empty() or not bool(options.get("flare_glows", true)):
+		return
+	if not resolver.has_method("texture_for_stage"):
+		return
+	var flares_node := MapFlares.new()
+	flares_node.name = "MapFlareGlows"
+	flares_node.unit_scale = float(options.unit_scale)
+	var chosen_filter: Variant = resolver.get("texture_filter")
+	if chosen_filter != null and not str(chosen_filter).is_empty():
+		flares_node.texture_filter = str(chosen_filter)
+	# cg_main.c registers it as trap_R_RegisterShader("wqfx/flare"); no script defines
+	# it, so the image itself is used, picmip-reduced like any other.
+	var lookup := "texture_for_stage_or_pak" if resolver.has_method("texture_for_stage_or_pak") else "texture_for_stage"
+	flares_node.flare_texture = resolver.call(lookup, "wqfx/flare") as Texture2D
+	var occluders: Array = []
+	var world: BSPModel = models[0]
+	for brush_index in range(world.brush, world.brush + world.num_brushes):
+		var brush: BSPBrush = brushes[brush_index]
+		if brush.texture_id < 0 or brush.texture_id >= textures.size():
+			continue
+		if (int(textures[brush.texture_id].content_flags) & MapFlares.MASK_SHOT) == 0:
+			continue
+		var brush_planes: Array[Plane] = []
+		for side in range(brush.brush_side, brush.brush_side + brush.num_brush_sides):
+			brush_planes.append(planes[brush_sides[side].plane])
+		occluders.append(brush_planes)
+	flares_node.set_occluders(occluders)
+	bsp_scene.add_child(flares_node)
+	flares_node.owner = bsp_scene
+	for flare: Dictionary in flares:
+		flares_node.add_flare(flare["centre"] as Vector3, float(flare["cull_radius"]), flare["fields"] as Dictionary)
+
+## Take the terrain-blend surfaces out of what upstream is about to build, and keep
+## them for `_build_blend_meshes`. Grouping is by texture, so a whole key moves at
+## once. Patches keep the old path: they are tessellated separately and none of the
+## flagged views is one.
+func _withhold_blends(groups: Dictionary, face_types: Array[FACE_TYPE]) -> Dictionary:
+	if not bool(options.get("composite_blend_stages", false)) or face_types.has(FACE_TYPE.PATCH):
+		return groups
+	var kept: Dictionary = {}
+	for key: Array in groups:
+		if _is_blend_surface(int(key[0])):
+			_deferred_blends.append([key, groups[key]])
+		else:
+			kept[key] = groups[key]
+	return kept
+
+
+func _is_blend_surface(texture_id: int) -> bool:
+	if not _blend_surface_cache.has(texture_id):
+		var stages: Array = resolver.stage_data_for(str(textures[texture_id].name))
+		_blend_surface_cache[texture_id] = BlendStages.is_vertex_blend(stages)
+	return bool(_blend_surface_cache[texture_id])
+
+
+## Build the withheld faces with their vertex alpha intact. Upstream's own loop is
+## reproduced apart from the one line it omits, `set_color`, and the material.
+func _build_blend_meshes(parent: Node) -> void:
+	var pending := _deferred_blends
+	_deferred_blends = []
+	for entry: Array in pending:
+		var key: Array = entry[0]
+		var texture_id: int = int(key[0])
+		var lightmap_id: int = int(key[1])
+		var surface_flags: SURFACE_FLAGS = textures[texture_id].flags
+		if surface_flags & (SURFACE_FLAGS.NODRAW | SURFACE_FLAGS.HINT | SURFACE_FLAGS.SKIP):
+			continue
+		if options.remove_skies and surface_flags & SURFACE_FLAGS.SKY:
+			continue
+		if textures[texture_id].content_flags & CONTENT_FLAGS.FOG:
+			continue
+		var lightmap: Texture2D = null
+		if lightmap_id >= 0 and lightmap_id < lightmaps.size():
+			lightmap = lightmaps[lightmap_id]
+		elif resolver.has_method("external_lightmap_for"):
+			lightmap = resolver.call("external_lightmap_for", str(textures[texture_id].name)) as Texture2D
+		# One material per texture and lightmap pair. A blended terrain spans hundreds
+		# of visibility groups and each would otherwise get its own.
+		var cache_key := [texture_id, lightmap_id, "blend", _fog_filter]
+		if not surface_material_cache.has(cache_key):
+			var stages: Array = resolver.stage_data_for(str(textures[texture_id].name))
+			var built: Material = BlendStages.build(resolver, stages, lightmap, str(textures[texture_id].name))
+			if built == null:
+				# Never drop a surface because its shader was not understood.
+				built = material_from_texture(texture_id, lightmap_id)
+			else:
+				built = _with_fog(built, texture_id)
+			surface_material_cache[cache_key] = built
+		var material: Material = surface_material_cache[cache_key]
+		var surface_tool := SurfaceTool.new()
+		surface_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+		surface_tool.set_material(material)
+		var offset := 0
+		for face: BSPFace in entry[1]:
+			for v in range(face.start_vert_index, face.start_vert_index + face.num_verts):
+				surface_tool.set_normal(vertices[v].normal)
+				surface_tool.set_uv(vertices[v].uv)
+				surface_tool.set_uv2(vertices[v].uv2)
+				surface_tool.set_color(vertices[v].color)
+				surface_tool.add_vertex(vertices[v].position)
+			for i in range(face.start_index, face.start_index + face.num_indices):
+				surface_tool.add_index(indices[i] + offset)
+			offset += face.num_verts
+		surface_tool.optimize_indices_for_cache()
+		var mesh_instance := MeshInstance3D.new()
+		mesh_instance.mesh = surface_tool.commit()
+		parent.add_child(mesh_instance, true)
+		mesh_instance.owner = bsp_scene
+
+
+## Build worldspawn once per leaf set instead of once for the whole model.
+## Upstream does the actual work both times; only the face set it is given changes.
+func add_brush_meshes(bsp_model: BSPModel, parent: Node) -> void:
+	if not _culls(bsp_model, parent):
+		_add_brush_meshes_per_fog(bsp_model, parent)
+		return
+	for group in range(_group_leaves.size()):
+		_group_filter = group
+		var holder := _holder_for(group, parent)
+		_add_brush_meshes_per_fog(bsp_model, holder)
+		_group_filter = -1
+
+
+func _add_brush_meshes_per_fog(bsp_model: BSPModel, parent: Node) -> void:
+	for fog: int in _fog_numbers(bsp_model):
+		_fog_filter = fog
+		super.add_brush_meshes(bsp_model, parent)
+		_build_blend_meshes(parent)
+		_build_fog_faces(parent)
+	_fog_filter = NO_FOG_FILTER
+
+
+## The fog numbers this face set carries, each of which upstream then builds on its own. Just
+## NO_FOG_FILTER without a fog lump, which leaves the build as it always was.
+func _fog_numbers(bsp_model: BSPModel) -> PackedInt32Array:
+	if effects.is_empty():
+		return PackedInt32Array([NO_FOG_FILTER])
+	var seen: Dictionary = {}
+	if _group_filter >= 0 and visibility != null:
+		for face_index: int in _faces_by_group[_group_filter]:
+			if face_index >= bsp_model.face and face_index < bsp_model.face + bsp_model.num_faces:
+				seen[(faces[face_index] as BSPFace).effect] = true
+	else:
+		for face_index in range(bsp_model.face, bsp_model.face + bsp_model.num_faces):
+			seen[(faces[face_index] as BSPFace).effect] = true
+	var numbers := PackedInt32Array()
+	for fog: int in seen:
+		numbers.append(fog)
+	numbers.sort()
+	return numbers
+
+
+## `surfaceparm fog` surfaces carrying a volume: upstream skips them, and here they are the
+## volume's face (map_fog_stages.gd). The one with fog number -1, the same plane the other way
+## up on br_coyotebluff, has no pass and no stages (tr_shade.c:1289), so it draws nothing.
+func _build_fog_faces(parent: Node) -> void:
+	var pending := _fog_faces
+	_fog_faces = []
+	for entry: Array in pending:
+		var key: Array = entry[0]
+		var texture_id: int = int(key[0])
+		var cache_key := [texture_id, -1, "fog_face", _fog_filter]
+		if not surface_material_cache.has(cache_key):
+			var cull := str(resolver.call("cull_for", str(textures[texture_id].name))) if resolver.has_method("cull_for") else "front"
+			surface_material_cache[cache_key] = FogStages.face_material(_fog_volume(_fog_filter), cull, _source_unit_scale())
+		var surface_tool := SurfaceTool.new()
+		surface_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+		surface_tool.set_material(surface_material_cache[cache_key])
+		var offset := 0
+		for face: BSPFace in entry[1]:
+			for v in range(face.start_vert_index, face.start_vert_index + face.num_verts):
+				surface_tool.set_normal(vertices[v].normal)
+				surface_tool.add_vertex(vertices[v].position)
+			for i in range(face.start_index, face.start_index + face.num_indices):
+				surface_tool.add_index(indices[i] + offset)
+			offset += face.num_verts
+		var mesh_instance := MeshInstance3D.new()
+		mesh_instance.mesh = surface_tool.commit()
+		mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		parent.add_child(mesh_instance, true)
+		mesh_instance.owner = bsp_scene
+
+
+## tr_bsp.c R_LoadFogs for one row of the lump, once. The pinned reader's plane is in Godot
+## units and axes, `tech3_to_gd` of the normal and dist over unit_scale; this takes it back.
+func _fog_volume(fog_number: int) -> Dictionary:
+	if not _fog_volumes.has(fog_number):
+		var effect: BSPEffect = effects[fog_number]
+		var plane: Variant = null
+		if effect.unknown != -1:
+			var brush: BSPBrush = brushes[effect.brush_num]
+			var side: BSPBrushSide = brush_sides[brush.brush_side + effect.unknown]
+			var gd_plane: Plane = planes[side.plane]
+			plane = Vector4(-gd_plane.normal.x, gd_plane.normal.z, gd_plane.normal.y, gd_plane.d * _source_unit_scale())
+		_fog_volumes[fog_number] = FogStages.volume(resolver.call("fog_parms_for", str(effect.name)) as Dictionary, plane)
+	return _fog_volumes[fog_number]
+
+
+## `material` as this face set's fog volume draws it. Only for a face set carrying a volume.
+func _with_fog(material: Material, texture_id: int) -> Material:
+	if _fog_filter < 0 or not resolver.has_method("fog_treatment_for"):
+		return material
+	var name := str(textures[texture_id].name)
+	var treatment := str(resolver.call("fog_treatment_for", name))
+	var result: Material = FogStages.fogged(material, _fog_volume(_fog_filter), treatment, _source_unit_scale())
+	if result != null:
+		return result
+	if not treatment.is_empty() and not fog_unmodelled.has(name):
+		fog_unmodelled.append(name)
+	return material
+
+## Under culling the holders get patch visuals only. Patch collision is built once over
+## the whole model, exactly as an unculled load builds it, because Jolt smooths edges
+## per shape: splitting a patch group's body per cluster set moved a player's path by
+## up to 2.5 m at du_highnoon's pit corners.
+func add_patches(bsp_model: BSPModel, parent: Node) -> void:
+	if not _culls(bsp_model, parent):
+		_add_patches_to(bsp_model, parent)
+		return
+	for group in range(_group_leaves.size()):
+		_group_filter = group
+		var holder := _holder_for(group, parent)
+		_add_patches_to(bsp_model, holder)
+		_free_collision_objects(holder)
+		_group_filter = -1
+	_add_whole_model_patch_collision(bsp_model, parent)
+
+## Upstream's liquid scenes are CollisionObject3D too, so this removes them as well.
+func _free_collision_objects(node: Node) -> void:
+	for child: Node in node.get_children():
+		if child is CollisionObject3D:
+			node.remove_child(child)
+			child.free()
+
+## The unculled call, into the same parent: keep the bodies it adds and free what it
+## drew. With the original's patch grids it also registers its meshes with a MapPatchLod;
+## a scratch one takes those and is freed with them, so the real one keeps only the
+## holders' meshes.
+func _add_whole_model_patch_collision(bsp_model: BSPModel, parent: Node) -> void:
+	var first_new := parent.get_child_count()
+	var kept_lod := _patch_lod
+	_patch_lod = null
+	_add_patches_to(bsp_model, parent)
+	var scratch_lod := _patch_lod
+	_patch_lod = kept_lod
+	var added: Array[Node] = parent.get_children().slice(first_new)
+	for child: Node in added:
+		if not child is CollisionObject3D:
+			parent.remove_child(child)
+			child.free()
+	if scratch_lod != null:
+		scratch_lod.free()
+
+func _add_patches_to(bsp_model: BSPModel, parent: Node) -> void:
+	for fog: int in _fog_numbers(bsp_model):
+		_fog_filter = fog
+		if bool(options.get("original_patch_grids", false)):
+			_add_original_patches(bsp_model, parent)
+		else:
+			super.add_patches(bsp_model, parent)
+	_fog_filter = NO_FOG_FILTER
+
+## MAP-STAGES-001 curves (map_patch_grid.gd). Every patch is subdivided once, as
+## tr_bsp.c ParseMesh does for the whole world at load, and the LOD errors of patches
+## sharing an edge are then synced (R_FixSharedVertexLodError); both need every grid,
+## so they run on the first call. Null for faces that are not drawn patches.
+func _prepare_patch_grids() -> void:
+	if _patch_grids_ready:
+		return
+	_patch_grids_ready = true
+	var unit := float(options.unit_scale)
+	var grids: Array = []
+	grids.resize(faces.size())
+	for face: BSPFace in faces:
+		if face.type != FACE_TYPE.PATCH or face.size[0] < 3 or face.size[1] < 3:
+			continue
+		if textures[face.texture_id].flags & SURFACE_FLAGS.NODRAW:
+			continue
+		var points: Array = []
+		for v in range(face.start_vert_index, face.start_vert_index + face.size[0] * face.size[1]):
+			var vertex: BSPVertex = vertices[v]
+			var p := vertex.position * unit
+			var c := vertex.color
+			points.append({
+				"xyz": Vector3(-p.x, p.z, p.y),
+				"st": vertex.uv,
+				"lm": vertex.uv2,
+				"color": PackedInt32Array([roundi(c.r * 255.0), roundi(c.g * 255.0), roundi(c.b * 255.0), roundi(c.a * 255.0)]),
+			})
+		var grid := PatchGrid.subdivide(face.size[0], face.size[1], points)
+		PatchGrid.set_lod_group(grid, face.lm_vecs[0], face.lm_vecs[1])
+		grids[face.face_id] = grid
+	PatchGrid.fix_shared_vertex_lod_error(grids)
+	for index in range(grids.size()):
+		if grids[index] != null:
+			_patch_grids[index] = grids[index]
+
+## Upstream's add_patches with the original's grids in place of its fixed 4x4 pieces:
+## one mesh per texture and lightmap pair, whose rows MapPatchLod picks per view, and
+## the same collision built from the full-detail triangles.
+func _add_original_patches(bsp_model: BSPModel, parent: Node) -> void:
+	_prepare_patch_grids()
+	if _patch_lod == null:
+		_patch_lod = PatchLod.new()
+		_patch_lod.name = "MapPatchLod"
+		_patch_lod.unit_scale = float(options.unit_scale)
+	var patch_faces := face_groups(bsp_model, [FACE_TYPE.PATCH])
+	for key: Array in patch_faces:
+		var texture_id: int = key[0]
+		var lightmap_id: int = key[1]
+		var surface_flags: SURFACE_FLAGS = textures[texture_id].flags
+		var content_flags: CONTENT_FLAGS = textures[texture_id].content_flags
+		if content_flags & CONTENT_FLAGS.FOG:
+			continue
+		var grids: Array[Dictionary] = []
+		for face: BSPFace in patch_faces[key]:
+			if _patch_grids.has(face.face_id):
+				grids.append(_patch_grids[face.face_id])
+		var collision_faces := PackedVector3Array()
+		var use_colors: bool = options.import_vertex_colors and (not options.import_lightmaps or lightmap_id < 0)
+		if not surface_flags & (SURFACE_FLAGS.NODRAW | SURFACE_FLAGS.HINT | SURFACE_FLAGS.SKIP):
+			if grids.is_empty():
+				continue
+			var mesh_instance := MeshInstance3D.new()
+			collision_faces = _patch_lod.add_patch_mesh(mesh_instance, grids, material_from_path(texture_id, lightmap_id), use_colors)
+			parent.add_child(mesh_instance, true)
+			mesh_instance.owner = bsp_scene
+		else:
+			# A nodraw patch still clips: tessellate it at full detail for its collision.
+			for face: BSPFace in patch_faces[key]:
+				if face.size[0] < 3 or face.size[1] < 3:
+					continue
+				var points: Array = []
+				for v in range(face.start_vert_index, face.start_vert_index + face.size[0] * face.size[1]):
+					var p: Vector3 = vertices[v].position * float(options.unit_scale)
+					points.append({"xyz": Vector3(-p.x, p.z, p.y), "st": Vector2.ZERO, "lm": Vector2.ZERO, "color": PackedInt32Array([0, 0, 0, 0])})
+				var grid := PatchGrid.subdivide(face.size[0], face.size[1], points)
+				var all_columns := PatchGrid.lod_rows(grid["width_lod_error"], int(grid["width"]), INF)
+				var all_rows := PatchGrid.lod_rows(grid["height_lod_error"], int(grid["height"]), INF)
+				var xyz: PackedVector3Array = grid["xyz"]
+				for index: int in PatchGrid.lod_indices(grid, all_columns, all_rows):
+					var q := xyz[index]
+					collision_faces.append(Vector3(-q.x, q.z, q.y) / float(options.unit_scale))
+		if collision_faces.is_empty():
+			continue
+		if surface_flags & SURFACE_FLAGS.NONSOLID and not content_flags & (CONTENT_FLAGS.WATER | CONTENT_FLAGS.SLIME | CONTENT_FLAGS.LAVA):
+			continue
+		var metadata := {"texture_name": textures[texture_id].name, "flags": surface_flags, "content_flags": content_flags}
+		var shape := ConcavePolygonShape3D.new()
+		shape.set_faces(collision_faces)
+		var collision_shape := CollisionShape3D.new()
+		collision_shape.shape = shape
+		var collision_parent: Node
+		if content_flags & CONTENT_FLAGS.WATER:
+			collision_parent = options.water_scene.instantiate()
+		elif content_flags & CONTENT_FLAGS.SLIME:
+			collision_parent = options.slime_scene.instantiate()
+		elif content_flags & CONTENT_FLAGS.LAVA:
+			collision_parent = options.lava_scene.instantiate()
+		elif parent is CollisionObject3D:
+			collision_parent = parent
+		else:
+			collision_parent = StaticBody3D.new()
+		if collision_parent != parent:
+			parent.add_child(collision_parent, true)
+		collision_parent.add_child(collision_shape, true)
+		collision_parent.owner = bsp_scene
+		collision_shape.owner = bsp_scene
+		collision_shape.set_meta("patch", metadata)
+
+## Worldspawn only, and only from the outermost call: brush entities are movers with
+## their own models, which the PVS does not govern, and the per-group calls above
+## must reach upstream unchanged.
+func _culls(bsp_model: BSPModel, parent: Node) -> bool:
+	return visibility != null and _group_filter < 0 and parent == bsp_scene \
+		and not models.is_empty() and bsp_model == models[0]
+
+func _holder_for(group: int, parent: Node) -> Node3D:
+	if _group_holders.size() < _group_leaves.size():
+		_group_holders.resize(_group_leaves.size())
+	if _group_holders[group] == null:
+		var holder := Node3D.new()
+		holder.name = "VisGroup%d" % group
+		parent.add_child(holder, true)
+		holder.owner = bsp_scene
+		_group_holders[group] = holder
+	return _group_holders[group]
+
+## Upstream groups faces by material across the whole model. While a group is being
+## built, restrict that to the faces of one leaf set; everything else about the
+## grouping, and so about the meshes upstream produces, is unchanged.
+func face_groups(model: BSPModel, face_types: Array[FACE_TYPE]) -> Dictionary:
+	if _group_filter < 0 or visibility == null:
+		return _withhold_blends(_withhold_fog_faces(_as_the_original_draws(super.face_groups(model, face_types)), face_types), face_types)
+	var model_faces := {}
+	for face_index: int in _faces_by_group[_group_filter]:
+		if face_index < model.face or face_index >= model.face + model.num_faces:
+			continue
+		var face: BSPFace = faces[face_index]
+		if not face_types.has(face.type):
+			continue
+		var key: Array = [face.texture_id, face.lightmap_id if options.import_lightmaps else -1]
+		if not model_faces.has(key):
+			model_faces[key] = []
+		model_faces[key].append(face)
+	return _withhold_blends(_withhold_fog_faces(_as_the_original_draws(model_faces), face_types), face_types)
+
+
+## The groups with what the original does to a face before it draws one. A shader with no
+## lightmap stage has its index dropped (MapMaterials.ignores_lightmap_index), so its faces join
+## the group with none, the path that keeps the mesh's colours (upstream's `set_color`, and
+## `use_colors` in `_add_original_patches`) and draws them. A face another face always covers goes (`_find_covered_twins`), and
+## while one fog volume is being built only its faces stay.
+func _as_the_original_draws(groups: Dictionary) -> Dictionary:
+	if not _covered_twins_ready:
+		_find_covered_twins()
+	var kept: Dictionary = {}
+	for key: Array in groups:
+		var texture_id := int(key[0])
+		var lightmap_id := int(key[1])
+		if lightmap_id >= 0 and _ignores_lightmap_index(texture_id):
+			lightmap_id = -1
+		var regrouped: Array = [texture_id, lightmap_id]
+		for face: BSPFace in groups[key]:
+			if _covered_twins.has(face.face_id) or (_fog_filter != NO_FOG_FILTER and face.effect != _fog_filter):
+				continue
+			if not kept.has(regrouped):
+				kept[regrouped] = []
+			kept[regrouped].append(face)
+	return kept
+
+
+func _ignores_lightmap_index(texture_id: int) -> bool:
+	if not _ignores_index_cache.has(texture_id):
+		_ignores_index_cache[texture_id] = resolver.has_method("ignores_lightmap_index") \
+			and bool(resolver.call("ignores_lightmap_index", str(textures[texture_id].name)))
+	return bool(_ignores_index_cache[texture_id])
+
+
+## MapMaterials.covered_twins over every shader that has both a by-vertex and a lit face. A
+## trisoup is by-vertex whatever its index says (ParseTriSurf, tr_bsp.c:453), and so is a face
+## with no index. Rows go in lump order, which is the order the original makes its shader_ts in.
+func _find_covered_twins() -> void:
+	_covered_twins_ready = true
+	_covered_twins = {}
+	if not resolver.has_method("covered_twins"):
+		return
+	var by_texture: Dictionary = {}
+	for face: BSPFace in faces:
+		if face.type != FACE_TYPE.POLYGON and face.type != FACE_TYPE.MESH:
+			continue
+		var row: Array = by_texture.get(face.texture_id, [false, false, []])
+		if face.type == FACE_TYPE.MESH or face.lightmap_id < 0:
+			row[0] = true
+		else:
+			row[1] = true
+		(row[2] as Array).append(face)
+		by_texture[face.texture_id] = row
+	for texture_id: int in by_texture:
+		var row: Array = by_texture[texture_id]
+		if not bool(row[0]) or not bool(row[1]):
+			continue
+		var rows: Array[Dictionary] = []
+		for face: BSPFace in row[2]:
+			var positions := PackedVector3Array()
+			var st := PackedVector2Array()
+			for i in range(face.start_index, face.start_index + face.num_indices):
+				var vertex: BSPVertex = vertices[face.start_vert_index + indices[i]]
+				positions.append(vertex.position)
+				st.append(vertex.uv)
+			rows.append({"id": face.face_id, "lightmap": -1 if face.type == FACE_TYPE.MESH else face.lightmap_id, "positions": positions, "st": st})
+		for id: int in resolver.call("covered_twins", str(textures[texture_id].name), rows):
+			_covered_twins[id] = true
+
+
+## Take the fog shader's own surfaces out of what upstream is about to skip, and keep them for
+## `_build_fog_faces`. Only while one fog volume is being built, so number -1 stays where it was.
+func _withhold_fog_faces(groups: Dictionary, face_types: Array[FACE_TYPE]) -> Dictionary:
+	if _fog_filter < 0 or face_types.has(FACE_TYPE.PATCH) or not resolver.has_method("fog_treatment_for"):
+		return groups
+	var kept: Dictionary = {}
+	for key: Array in groups:
+		if str(resolver.call("fog_treatment_for", str(textures[int(key[0])].name))) == FogStages.FACE:
+			_fog_faces.append([key, groups[key]])
+		else:
+			kept[key] = groups[key]
+	return kept
+
+func parse_lightmaps(lump) -> void:
+	if lump.length > 0:
+		lighting_report.origin = "internal"
+		super.parse_lightmaps(lump)
+		for index in range(lightmaps.size()):
+			var corrected := preload("res://scripts/presentation/maps/map_lighting.gd").windowed_lightmap(lightmaps[index].get_image())
+			lightmaps[index] = ImageTexture.create_from_image(corrected)
+		lighting_report["brightness_profile"] = "SG default windowed: mapOverBrightBits 2, gamma 1, intensity 1"
+		return
+	# Load raw external images directly: these private inputs are outside res://.
+	# Numeric filenames define indices; filesystem enumeration order does not.
+	var locations: Array[String] = [bsp_file.get_path().get_basename()]
+	for root in material_roots:
+		locations.append(root.path_join("maps").path_join(bsp_file.get_path().get_file().get_basename()))
+	for location in locations:
+		location = ProjectSettings.globalize_path(location)
+		if not DirAccess.dir_exists_absolute(location): continue
+		var names := DirAccess.get_files_at(location)
+		var indexed := {}
+		for name in names:
+			var normalized := name.to_lower()
+			if not normalized.begins_with("lm_") or not POSSIBLE_IMAGE_EXTENSIONS.has(normalized.get_extension()): continue
+			var suffix := normalized.get_basename().trim_prefix("lm_")
+			if not suffix.is_valid_int() or int(suffix) < 0 or indexed.has(int(suffix)):
+				lighting_report.errors.append("Invalid or duplicate external lightmap: " + name)
+				continue
+			indexed[int(suffix)] = name
+		if indexed.is_empty(): continue
+		lighting_report.origin = "external"
+		for index in range(indexed.size()):
+			if not indexed.has(index):
+				lighting_report.errors.append("Non-contiguous external lightmap indices")
+				return
+			var name: String = indexed[index]
+			var picture := Image.load_from_file(location.path_join(name))
+			if picture == null:
+				lighting_report.errors.append("Unreadable lightmap: " + name)
+				return
+			picture.generate_mipmaps()
+			lightmaps.append(ImageTexture.create_from_image(picture))
+			lighting_report.files.append(location.path_join(name))
+		if not lightmaps.is_empty(): return
+
+func read_bsp(source_file: String) -> Node3D:
+	_prepare_visibility(source_file)
+	_patch_grids = {}
+	_patch_grids_ready = false
+	_patch_lod = null
+	_fog_filter = NO_FOG_FILTER
+	_fog_faces = []
+	_fog_volumes = {}
+	_ignores_index_cache = {}
+	_covered_twins = {}
+	_covered_twins_ready = false
+	var result := super.read_bsp(source_file)
+	if not flags_valid or not entities_valid:
+		if result != null:
+			result.free()
+		return null
+	if result != null:
+		# Before anything reads the scene: the pinned reader gives a non-box brush
+		# one convex hull per brush, and Godot 4.7.2's body solver stops seeing
+		# some of those hulls, so the player falls through floors that every other
+		# query reports. Give each brush its own surface instead, which the solver
+		# does see (map_brush_hulls.gd).
+		# `repair_brush_hulls: false` leaves the pinned reader's own shapes in
+		# place, which is how a probe measures the defect.
+		if bool(options.get("repair_brush_hulls", true)):
+			hull_repair = BrushHulls.surface_scene(result)
+		_attach_culler(result)
+		if _patch_lod != null:
+			result.add_child(_patch_lod)
+			_patch_lod.owner = result
+	return result
+
+## Read the BSP's own visibility data before the scene is built, and work out which
+## faces share a set of leaves. A map without a usable PVS is left alone: the
+## original draws those whole, so the port must too.
+func _prepare_visibility(source_file: String) -> void:
+	visibility = null
+	vis_culler = null
+	_group_of_face = PackedInt32Array()
+	_group_leaves = []
+	_group_holders = []
+	_group_filter = -1
+	_pending_entities = []
+	vis_report = {"state": "disabled", "groups": 0, "reason": ""}
+	if not bool(options.get("vis_culling", false)):
+		return
+	var parsed := MapVisibility.new()
+	var reason := parsed.parse(source_file)
+	if not reason.is_empty():
+		vis_report = {"state": "unavailable", "groups": 0, "reason": reason}
+		push_warning("map_vis_culling %s: %s" % [source_file.get_file(), reason])
+		return
+	if not parsed.has_vis():
+		vis_report = {"state": "no_pvs", "groups": 0, "reason": "map carries no PVS"}
+		return
+	visibility = parsed
+	var grouped := parsed.face_groups_by_leaf()
+	_group_of_face = grouped["group_of_face"]
+	_group_leaves = grouped["leaves"]
+	_faces_by_group = []
+	_faces_by_group.resize(_group_leaves.size())
+	for slot in range(_group_of_face.size()):
+		var group := _group_of_face[slot]
+		var members: PackedInt32Array = _faces_by_group[group]
+		members.append(parsed.world_first_face + slot)
+		_faces_by_group[group] = members
+	vis_report = {"state": "active", "groups": _group_leaves.size(), "reason": ""}
+
+## Hand the holders to the runtime culler, dropping the ones no geometry landed in.
+func _attach_culler(scene: Node3D) -> void:
+	if visibility == null or _group_holders.is_empty():
+		return
+	var culler := MapVisCuller.new()
+	culler.name = "MapVisCulling"
+	scene.add_child(culler)
+	culler.owner = scene
+	culler.configure(visibility, scene, float(options.unit_scale))
+	var kept := 0
+	for group in range(_group_holders.size()):
+		var holder := _group_holders[group]
+		if holder == null:
+			continue
+		if holder.get_child_count() == 0:
+			# A group whose only patches were nodraw has nothing left once their collision
+			# moved out. Freed now, not queued, so a bake never sees it.
+			holder.get_parent().remove_child(holder)
+			holder.free()
+			_group_holders[group] = null
+			continue
+		culler.add_group(holder, _group_leaves[group])
+		kept += 1
+	var never_sent := 0
+	for pending: Array in _pending_entities:
+		var meshes: Array[Node3D] = []
+		meshes.assign(pending[0])
+		var clusters: PackedInt32Array = pending[1]
+		var model_box: Array[Vector3] = []
+		model_box.assign(pending[5])
+		culler.add_entity(meshes, clusters, int(pending[2]), pending[3] as Node3D, pending[4] as Vector3, model_box,
+			pending[6] as PackedInt32Array)
+		if clusters.is_empty():
+			never_sent += 1
+	_pending_entities = []
+	vis_report["groups"] = kept
+	vis_report["entities"] = culler.entity_count()
+	vis_report["entities_never_sent"] = never_sent
+	vis_culler = culler
+
+func parse_textures(tex_lump) -> void:
+	flags_valid = false
+	super.parse_textures(tex_lump)
+	# SG stores a TEXFILE row index in BSP surfaceFlags. Stock Q3 readers mistake
+	# those indices for bitmasks (e.g. sand index 7 becomes SKY), dropping geometry.
+	var path: String = bsp_file.get_path().get_basename() + ".tex"
+	var rows := FileAccess.get_file_as_string(path).split("\n", false)
+	if rows.size() < 2 or rows[0].strip_edges() != "TEXFILE" or not rows[1].strip_edges().is_valid_int() or int(rows[1]) <= 0:
+		push_error("Missing or incompatible SG TEXFILE sidecar")
+		return
+	var flags: Array[int] = []
+	for i in range(2, rows.size()):
+		var line := rows[i].strip_edges()
+		if line.is_empty():
+			continue
+		var words := line.replace("\t", " ").split(" ", false)
+		if words.size() != 4 or not words[0].is_valid_int():
+			push_error("Malformed SG TEXFILE row")
+			return
+		for channel in range(1, 4):
+			if not words[channel].is_valid_float():
+				push_error("Malformed SG TEXFILE color")
+				return
+		flags.append(int(words[0]))
+	# The sidecar table can differ in length from the BSP shader table. BSP flags
+	# index its rows; SG's parser validates the sidecar count independently.
+	if flags.size() != int(rows[1]):
+		push_error("Incomplete SG TEXFILE rows")
+		return
+	for texture in textures:
+		# Q3Map2 can append hashed, generated lightmap shaders after the SG
+		# TEXFILE table was produced. Those records retain raw surface bits,
+		# including zero; interpreting zero as TEXFILE row 0 can erase floors.
+		var shader_key := str(texture.name).to_lower().trim_prefix("textures/")
+		var generated_name := shader_key.get_file()
+		var generated_pattern := RegEx.new()
+		generated_pattern.compile("^[0-9a-f]{32}$")
+		if textures.find(texture) >= flags.size() and generated_pattern.search(generated_name) != null and not resolver._surface_for(shader_key).is_empty():
+			raw_generated_flags.append(str(texture.name))
+			continue
+		if int(texture.flags) < 0 or int(texture.flags) >= flags.size():
+			push_error("Invalid SG TEXFILE lookup index")
+			return
+		texture.flags = flags[int(texture.flags)]
+	flags_valid = true
+
+## One material per texture and lightmap pair, reused. Splitting worldspawn by
+## cluster asks for the same pair many times over, and the result depends on nothing
+## but the pair, so building it repeatedly only costs memory and draw-call batching.
+## The reader's source units per Godot unit, read off its own transform rather than
+## restated here: `tech3_to_gd` is `(-x, z, y) / unit_scale`, so the up axis of a unit
+## source Z gives it back. A deform is spread over the original's own coordinates.
+func _source_unit_scale() -> float:
+	var up: Variant = tech3_to_gd(Vector3(0.0, 0.0, 1.0))
+	if up is Vector3 and absf((up as Vector3).y) > 0.0:
+		return 1.0 / (up as Vector3).y
+	return 1.0
+
+
+func material_from_texture(texture_id: int, lightmap_id: int) -> Material:
+	var key := [texture_id, lightmap_id]
+	if not surface_material_cache.has(key):
+		surface_material_cache[key] = _build_surface_material(texture_id, lightmap_id)
+	if _fog_filter < 0:
+		return surface_material_cache[key]
+	var fogged_key := [texture_id, lightmap_id, _fog_filter]
+	if not surface_material_cache.has(fogged_key):
+		surface_material_cache[fogged_key] = _with_fog(surface_material_cache[key], texture_id)
+	return surface_material_cache[fogged_key]
+
+func _build_surface_material(texture_id: int, lightmap_id: int) -> Material:
+	if lightmap_id >= lightmaps.size() and lightmap_id >= 0 and not lighting_report.missing_indices.has(lightmap_id):
+		lighting_report.missing_indices.append(lightmap_id)
+	var base: StandardMaterial3D = resolver.material_for(textures[texture_id].name)
+	var key := str(textures[texture_id].name)
+	if TransparentStages.uses_lightmap(resolver, key):
+		# `sg_water/lake_water` and its siblings multiply by their own `$lightmap`, so
+		# one material per lightmap. A BSP whose lightmaps live outside it has
+		# `tr.numLightmaps == 0`, and R_FindShader then gives the face vertex lighting
+		# and its `$lightmap` stage `tr.whiteImage` (tr_shader.c); null is that white.
+		var lit_key := "%s#%d" % [key, lightmap_id]
+		if not stage_material_cache.has(lit_key):
+			var own_lightmap: Texture2D = null
+			if lighting_report.origin == "internal" and lightmap_id >= 0 and lightmap_id < lightmaps.size():
+				own_lightmap = lightmaps[lightmap_id]
+			stage_material_cache[lit_key] = TransparentStages.build(resolver, key, own_lightmap)
+		key = lit_key
+	elif not stage_material_cache.has(key): stage_material_cache[key] = TransparentStages.build(resolver, key)
+	if stage_material_cache[key] != null and not "--diagnostic" in OS.get_cmdline_user_args(): return stage_material_cache[key]
+	key = str(textures[texture_id].name)
+	# A Q3Map2 `-external` surface carries its lightmap as a stage image instead of a
+	# BSP index, so without this it falls to vertex lighting and loses its shadows.
+	var external_lightmap: Texture2D = null
+	if resolver.has_method("external_lightmap_for"):
+		external_lightmap = resolver.call("external_lightmap_for", key) as Texture2D
+	# A translucent shader whose stages blend in sequence (window glass): evaluated as
+	# the original blends them. Per texture and lightmap pair, since a `$lightmap`
+	# stage multiplies by this face's own lightmap.
+	if not "--diagnostic" in OS.get_cmdline_user_args():
+		var face_lightmap: Texture2D = external_lightmap
+		if face_lightmap == null and lightmap_id >= 0 and lightmap_id < lightmaps.size():
+			face_lightmap = lightmaps[lightmap_id]
+		var layered: Material = LayeredStages.build(resolver, key, face_lightmap)
+		if layered != null:
+			return layered
+	# MAP-STAGES-001 lamps: a lit base with an additive glow over it, or a lone stage
+	# the original draws without any lightmap. See map_glow_stages.gd for the sources.
+	var stages: Array = resolver.stage_data_for(key) if resolver.has_method("stage_data_for") else []
+	var lightmap_stage := bool(resolver.call("has_lightmap_stage", key)) if resolver.has_method("has_lightmap_stage") else true
+	var unlit := GlowStages.is_unlit(stages, lightmap_stage)
+	var overlays: Array[Texture2D] = []
+	if base.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED:
+		for map_name: String in GlowStages.overlay_maps(stages, lightmap_stage):
+			var overlay := resolver.call("texture_for_stage", map_name) as Texture2D
+			if overlay == null:
+				overlays.clear()
+				break
+			overlays.append(overlay)
+	var result := ShaderMaterial.new()
+	# An opaque surface is drawn with its shader's own cull type too (tr_shader.c
+	# ParseShader `cull`, tr_backend.c GL_Cull): alamo_2's wagon cover
+	# (`joekari_cloth/cloth_wagon_cover1a`, `cull none`) is a single sheet whose
+	# triangles face inward, and culled front-sided it vanished from outside.
+	var opaque_cull: String = str(resolver.call("cull_for", key)) if resolver.has_method("cull_for") else "front"
+	var code := "shader_type spatial; render_mode unshaded, %s;\n" % VertexLighting.cull_render_mode(opaque_cull)
+	if base.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR and overlays.is_empty():
+		# An alpha-tested surface is drawn with its shader's own cull type, front-sided
+		# unless it says otherwise (tr_shader.c ParseShader `cull`, tr_backend.c GL_Cull).
+		# Foliage relies on it: the compiler's reversed back-shader copy is meant to be
+		# seen only from behind.
+		var cull_mode: String = str(resolver.call("cull_for", key)) if resolver.has_method("cull_for") else "none"
+		code = "shader_type spatial; render_mode unshaded, %s;\n" % VertexLighting.cull_render_mode(cull_mode)
+	# A third sampler with back-face culling crashes the GLES3 driver (see the blend
+	# stages' work log), so a glowing surface takes the cull-free path the blend uses.
+	elif base.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED or not overlays.is_empty():
+		code = "shader_type spatial; render_mode unshaded, cull_disabled;\n"
+	# Nothing for players; the reference captures ask for the original's byte output.
+	code += ByteOutput.declarations()
+	# A vertex-lit surface whose stage says `rgbGen const` takes that colour, not its
+	# vertex colours (tr_shade.c ComputeColors CGEN_CONST).
+	var constant_light: Variant = null
+	if lightmap_id < 0 and external_lightmap == null:
+		constant_light = VertexLighting.constant_color(resolver, key)
+	# The resolver decides the filter: anisotropic for players, the original's plain
+	# trilinear when a reference capture asks to see past that known difference.
+	var chosen_filter: Variant = resolver.get("texture_filter")
+	var texture_filter := str(chosen_filter) if chosen_filter != null and not str(chosen_filter).is_empty() else "filter_linear_mipmap_anisotropic"
+	code += "uniform sampler2D albedo_texture : source_color, %s, repeat_enable;\n" % texture_filter
+	# The original filters an external lightmap like any world texture.
+	code += "uniform sampler2D lightmap_texture : hint_default_white, %s, repeat_enable;\n" % (texture_filter if external_lightmap != null else "filter_linear")
+	for index in range(overlays.size()):
+		code += "uniform sampler2D glow_texture_%d : source_color, %s, repeat_enable;\n" % [index, texture_filter]
+	code += "vec3 vertex_light(vec3 c){c*=4.0; return c/max(1.0,max(c.r,max(c.g,c.b)));}\n"
+	if constant_light != null:
+		code += "uniform vec3 constant_light = vec3(1.0);\n"
+	code += "void fragment(){ vec4 tex=texture(albedo_texture,UV); ALBEDO=tex.rgb*texture(lightmap_texture,UV2).rgb;"
+	# External Q3Map2 images use authored shader stages; retain the previous bounded
+	# fallback until those generated stages have a separate reference comparison.
+	if lighting_report.origin == "external":
+		code += "ALBEDO=tex.rgb*max(texture(lightmap_texture,UV2).rgb*2.0,vec3(0.25));"
+	if constant_light != null:
+		code += "ALBEDO=tex.rgb*constant_light;"
+	elif lightmap_id < 0 and external_lightmap == null:
+		code += "ALBEDO=tex.rgb*vertex_light(COLOR.rgb);"
+	if unlit:
+		code += "ALBEDO=tex.rgb*%.1f;" % GlowStages.IDENTITY_LIGHT
+	for index in range(overlays.size()):
+		code += "ALBEDO+=texture(glow_texture_%d,UV).rgb*%.1f;" % [index, GlowStages.IDENTITY_LIGHT]
+	if not resolver.is_visible(textures[texture_id].name):
+		code += "discard;"
+	if base.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
+		code += "if(tex.a<0.5){discard;}"
+	elif base.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA:
+		code += "ALPHA=tex.a;"
+	code += ByteOutput.fragment_tail()
+	code += "}"
+	# `deformVertexes wave`, the wind the original blows through foliage
+	# (map_deform_stages.gd, tr_shade_calc.c RB_CalcDeformVertexes). The surface keeps
+	# the vertices the compiler gave it and the shader slides each along its own
+	# normal, so one material still serves every face sharing the texture.
+	var deform_wave: Variant = DeformStages.wave_for(resolver, key)
+	if deform_wave != null:
+		code += "\n" + DeformStages.vertex_code(deform_wave, _source_unit_scale())
+	# R_ColorShiftLightingBytes works on each vertex (tr_bsp.c:352, 419, 485) and the rasteriser
+	# interpolates what it left. One that normalises a bright vertex stays dimmer across the
+	# triangle than the raw colours shifted per fragment would be. So the shift is taken here and
+	# handed on over 4, which the fragment's own `vertex_light(COLOR.rgb)` undoes exactly. Not
+	# spelt with `.rgb`: world_capsule_shadows.gd rewrites every use of that term by its text.
+	if lightmap_id < 0 and external_lightmap == null and constant_light == null:
+		var per_vertex := "COLOR.xyz=vertex_light(COLOR.xyz)*0.25;"
+		code = code.replace("void vertex(){", "void vertex(){" + per_vertex) if deform_wave != null else code + "\nvoid vertex(){" + per_vertex + "}"
+	if "--diagnostic" in OS.get_cmdline_user_args():
+		code = "shader_type spatial; render_mode unshaded,cull_disabled; uniform sampler2D albedo_texture : source_color,filter_linear_mipmap_anisotropic,repeat_enable; void fragment(){ALBEDO=texture(albedo_texture,UV).rgb;}"
+	if not shader_cache.has(code):
+		var shader := Shader.new()
+		shader.code = code
+		shader_cache[code] = shader
+	result.shader = shader_cache[code]
+	if deform_wave != null and not "--diagnostic" in OS.get_cmdline_user_args():
+		DeformStages.remember(result)
+	result.set_shader_parameter("albedo_texture", base.albedo_texture)
+	if constant_light != null and not "--diagnostic" in OS.get_cmdline_user_args():
+		var light_color: Color = constant_light
+		result.set_shader_parameter("constant_light", Vector3(light_color.r, light_color.g, light_color.b))
+	for index in range(overlays.size()):
+		result.set_shader_parameter("glow_texture_%d" % index, overlays[index])
+	if not overlays.is_empty():
+		result.set_meta("sg_recipe", "lightmapped_base_additive_glow")
+	elif unlit:
+		result.set_meta("sg_recipe", "unlit_identity")
+	if external_lightmap != null:
+		result.set_shader_parameter("lightmap_texture", external_lightmap)
+	elif lightmap_id >= 0 and lightmap_id < lightmaps.size():
+		result.set_shader_parameter("lightmap_texture", lightmaps[lightmap_id])
+	return result

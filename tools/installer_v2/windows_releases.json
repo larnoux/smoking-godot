@@ -1,0 +1,33 @@
+{
+  "candidate": "0.1.0.16",
+  "previous": {
+    "0.1.0.9": {
+      "inventory": "01a6542f5376127775552296943d2d92b483d598c03e258fce3a704c58d74ded",
+      "launcher": "51bbf7fb2bf7a2a11acaddad2b64717c7bfaca21cc5534dcb120e775027e25db"
+    },
+    "0.1.0.10": {
+      "inventory": "126ffddbacc4a02d0da31f9c032c1e6631440ab7edac63e7926e5daded516b44",
+      "launcher": "f962bae9fe991e5346d64492868a84a899a3c701d0815b2687f2d1516678b0c5"
+    },
+    "0.1.0.11": {
+      "inventory": "3dd50c7d95b17d071599ed34aa06098c0e90aa4f54f93fc715b6f5a2b0c4a5ae",
+      "launcher": "ca2dd82bb3f6947825d236dc253b01dec0a0a1f4cd8e52f662c287afed5f64ec"
+    },
+    "0.1.0.12": {
+      "inventory": "ee71e8d1c462cb1ee15db19e4860e23d12a20ca41953bfe30a9e673b41463242",
+      "launcher": "2ad6c5a370bbf5cc328b3c0857fdbc28f47e4ccd48f250df48d3a295a5baaffb"
+    },
+    "0.1.0.13": {
+      "inventory": "fbc078f8a7ab71515fb1fb497d015ac7d02fb5aca513a69396e19118ae2475af",
+      "launcher": "255b7aa6d0b3df4523542f9205da83d64871013a6fab58a12c46ef35d26e0f68"
+    },
+    "0.1.0.14": {
+      "inventory": "3c03bffdeafd4edb6529930d54717994fa470ee122af5a5ac15f6a3859537fc3",
+      "launcher": "bbdeb2ed466234c12587a25452267089f354c736b0a11fe094e40a37b85dc221"
+    },
+    "0.1.0.15": {
+      "inventory": "7145f3f8d59841c7aab34df31db08afdc71a068c4a4e38bc26ff420d380013d8",
+      "launcher": "09e7e72f91d631a5133c8244f78231bb86aea6e4c4315da489b38b4d88b2a3b7"
+    }
+  }
+}

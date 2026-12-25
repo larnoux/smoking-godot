@@ -1,0 +1,1135 @@
+{
+  "defaults": {
+    "fov_scale": 1.05
+  },
+  "notes": "Experimental. Smokin' Guns 1.1 has no general iron sight mode, so these records describe a new aimed pose rather than ported original behaviour. Vectors are source model units under M(x,y,z)=(x,z,-y): +X bore forward, +Y up, +Z right. eye_relief is the distance from the eye to the rear sight along the view axis; offset and rotation_degrees are manual refinements applied in view space.",
+  "schema_version": 1.0,
+  "source": {
+    "arsenal": "scripts/domain/weapons/data/arsenal.json",
+    "geometry": "private view-model GLB exports; measured, never committed",
+    "tool": "tools/weapons/measure_iron_sights.py"
+  },
+  "weapons": {
+    "wp_dynamite": {
+      "hold_frame": 135.0,
+      "notes": "",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "provenance": "unsupported",
+      "rotation_degrees": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "supported": false,
+      "unsupported_reason": "view model has no tag_flash bore tag"
+    },
+    "wp_gatling": {
+      "hold_frame": 0.0,
+      "notes": "",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "provenance": "unsupported",
+      "rotation_degrees": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "supported": false,
+      "unsupported_reason": "view model has no tag_flash bore tag"
+    },
+    "wp_knife": {
+      "hold_frame": 20.0,
+      "notes": "",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "provenance": "unsupported",
+      "rotation_degrees": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "supported": false,
+      "unsupported_reason": "view model has no tag_flash bore tag"
+    },
+    "wp_lightning": {
+      "bore": {
+        "forward": [
+          0.9959,
+          0.0076,
+          -0.0897
+        ],
+        "measured_forward": [
+          0.9937,
+          -0.0169,
+          -0.1106
+        ],
+        "origin": [
+          71.7421,
+          -6.5197,
+          9.5296
+        ],
+        "parallel_to_sight_line": true,
+        "right": [
+          0.1089,
+          -0.0783,
+          0.991
+        ],
+        "up": [
+          0.0254,
+          0.9968,
+          0.076
+        ]
+      },
+      "eye_relief": 30.63,
+      "front_sight": [
+        69.3369,
+        -5.0049,
+        9.8635
+      ],
+      "hold_frame": 94.0,
+      "manual_alignment": {
+        "eye_relief": 30.63,
+        "front_sight": [
+          69.3369,
+          -5.0049,
+          9.8635
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rear_sight": [
+          35.6044,
+          -5.2611,
+          12.9017
+        ],
+        "rotation_degrees": [
+          0.0,
+          0.0,
+          3.0088
+        ]
+      },
+      "measurement": {
+        "band": 1.8,
+        "front_above_bore": 1.476,
+        "front_along": -2.416,
+        "front_span": 0.06,
+        "gun_length": 74.188,
+        "rear_above_bore": 0.616,
+        "rear_along": -36.099,
+        "rear_notch_drop": 0.0,
+        "rear_span": [
+          0.62,
+          0.1
+        ],
+        "sight_line_pitch_degrees": 1.463
+      },
+      "near_clip": 0.25,
+      "notes": "",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original_alignment": {
+        "eye_relief": 30.85,
+        "front_sight": [
+          69.3789,
+          -5.0072,
+          9.9089
+        ],
+        "offset": [
+          0.69,
+          0.0,
+          0.0
+        ],
+        "rear_sight": [
+          35.8856,
+          -5.2957,
+          13.5682
+        ],
+        "rotation_degrees": [
+          0.0,
+          1.09,
+          3.0
+        ]
+      },
+      "provenance": "derived",
+      "rear_sight": [
+        35.6044,
+        -5.2611,
+        12.9017
+      ],
+      "rotation_degrees": [
+        0.0,
+        0.0,
+        3.0088
+      ],
+      "supported": true
+    },
+    "wp_molotov": {
+      "hold_frame": 21.0,
+      "notes": "",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "provenance": "unsupported",
+      "rotation_degrees": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "supported": false,
+      "unsupported_reason": "view model has no tag_flash bore tag"
+    },
+    "wp_peacemaker": {
+      "bore": {
+        "forward": [
+          0.9924,
+          -0.0008,
+          -0.123
+        ],
+        "measured_forward": [
+          0.9925,
+          0.0,
+          -0.1219
+        ],
+        "origin": [
+          39.0415,
+          -4.3518,
+          13.2801
+        ],
+        "parallel_to_sight_line": true,
+        "right": [
+          0.1219,
+          0.0,
+          0.9925
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "eye_relief": 23.53,
+      "front_sight": [
+        37.43,
+        -3.0586,
+        13.4648
+      ],
+      "hold_frame": 118.0,
+      "manual_alignment": {
+        "eye_relief": 23.53,
+        "front_sight": [
+          37.43,
+          -3.0586,
+          13.4648
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rear_sight": [
+          23.7229,
+          -3.0479,
+          15.1632
+        ],
+        "rotation_degrees": [
+          0.0,
+          0.0,
+          -0.002
+        ]
+      },
+      "measurement": {
+        "band": 1.8,
+        "front_above_bore": 1.274,
+        "front_along": -0.928,
+        "front_span": 0.06,
+        "gun_length": 22.059,
+        "rear_above_bore": 1.024,
+        "rear_along": -10.958,
+        "rear_notch_drop": 0.0,
+        "rear_span": [
+          0.62,
+          0.1
+        ],
+        "sight_line_pitch_degrees": 1.428
+      },
+      "near_clip": 6.35,
+      "notes": "",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original_alignment": {
+        "eye_relief": 28.0,
+        "front_sight": [
+          38.1201,
+          -3.0781,
+          13.3932
+        ],
+        "offset": [
+          0.0,
+          -0.04,
+          0.0
+        ],
+        "rear_sight": [
+          28.165,
+          -3.3281,
+          14.6155
+        ],
+        "rotation_degrees": [
+          0.02,
+          -0.08,
+          0.0
+        ]
+      },
+      "provenance": "derived",
+      "rear_sight": [
+        23.7229,
+        -3.0479,
+        15.1632
+      ],
+      "rotation_degrees": [
+        0.0,
+        0.0,
+        -0.002
+      ],
+      "supported": true
+    },
+    "wp_rem58": {
+      "bore": {
+        "forward": [
+          0.9892,
+          0.068,
+          -0.1295
+        ],
+        "measured_forward": [
+          0.9944,
+          0.0472,
+          -0.0943
+        ],
+        "origin": [
+          43.9511,
+          -2.2532,
+          13.5466
+        ],
+        "parallel_to_sight_line": true,
+        "right": [
+          0.0963,
+          -0.0415,
+          0.9945
+        ],
+        "up": [
+          -0.043,
+          0.998,
+          0.0458
+        ]
+      },
+      "eye_relief": 21.74,
+      "front_sight": [
+        42.2362,
+        -0.9091,
+        13.8722
+      ],
+      "hold_frame": 189.0,
+      "manual_alignment": {
+        "eye_relief": 21.74,
+        "front_sight": [
+          42.2362,
+          -0.9091,
+          13.8722
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rear_sight": [
+          23.6542,
+          -2.1857,
+          16.3055
+        ],
+        "rotation_degrees": [
+          0.0,
+          0.0,
+          1.7008
+        ]
+      },
+      "measurement": {
+        "band": 1.8,
+        "front_above_bore": 1.349,
+        "front_along": -1.038,
+        "front_span": 0.06,
+        "gun_length": 27.108,
+        "rear_above_bore": 0.606,
+        "rear_along": -14.18,
+        "rear_notch_drop": 0.0,
+        "rear_span": [
+          0.62,
+          0.1
+        ],
+        "sight_line_pitch_degrees": 3.235
+      },
+      "near_clip": 3.5,
+      "notes": "",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original_alignment": {
+        "eye_relief": 28.0,
+        "front_sight": [
+          42.8607,
+          -0.9559,
+          13.7063
+        ],
+        "offset": [
+          -0.55,
+          -0.21,
+          0.0
+        ],
+        "rear_sight": [
+          29.8241,
+          -2.3173,
+          14.9115
+        ],
+        "rotation_degrees": [
+          0.43,
+          -2.04,
+          1.9
+        ]
+      },
+      "provenance": "derived",
+      "rear_sight": [
+        23.6542,
+        -2.1857,
+        16.3055
+      ],
+      "rotation_degrees": [
+        0.0,
+        0.0,
+        1.7008
+      ],
+      "supported": true
+    },
+    "wp_remington_gauge": {
+      "bore": {
+        "forward": [
+          0.9933,
+          0.0505,
+          -0.1039
+        ],
+        "measured_forward": [
+          0.9921,
+          0.0698,
+          -0.1043
+        ],
+        "origin": [
+          63.9716,
+          -4.77,
+          10.0805
+        ],
+        "parallel_to_sight_line": true,
+        "right": [
+          0.1045,
+          0.0,
+          0.9945
+        ],
+        "up": [
+          -0.0694,
+          0.9976,
+          0.0073
+        ]
+      },
+      "eye_relief": 21.02,
+      "front_sight": [
+        63.9385,
+        -4.2337,
+        10.0354
+      ],
+      "hold_frame": 47.0,
+      "manual_alignment": {
+        "eye_relief": 21.02,
+        "front_sight": [
+          63.9385,
+          -4.2337,
+          10.0354
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rear_sight": [
+          23.5977,
+          -6.2836,
+          14.254
+        ],
+        "rotation_degrees": [
+          0.0,
+          0.0,
+          0.0015
+        ]
+      },
+      "measurement": {
+        "band": 1.8,
+        "front_above_bore": 0.57,
+        "front_along": -0.028,
+        "front_span": 0.06,
+        "gun_length": 73.841,
+        "rear_above_bore": 1.301,
+        "rear_along": -41.616,
+        "rear_notch_drop": 0.0,
+        "rear_span": [
+          0.62,
+          0.1
+        ],
+        "sight_line_pitch_degrees": -1.007
+      },
+      "near_clip": 0.25,
+      "notes": "",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original_alignment": {
+        "eye_relief": 20.0,
+        "front_sight": [
+          63.9041,
+          -4.2031,
+          10.0875
+        ],
+        "offset": [
+          0.07,
+          -0.04,
+          0.0
+        ],
+        "rear_sight": [
+          22.5938,
+          -6.375,
+          14.4294
+        ],
+        "rotation_degrees": [
+          0.1,
+          0.03,
+          0.0
+        ]
+      },
+      "provenance": "derived",
+      "rear_sight": [
+        23.5977,
+        -6.2836,
+        14.254
+      ],
+      "rotation_degrees": [
+        0.0,
+        0.0,
+        0.0015
+      ],
+      "supported": true
+    },
+    "wp_sawedoff": {
+      "bore": {
+        "forward": [
+          0.9944,
+          0.0448,
+          -0.0954
+        ],
+        "measured_forward": [
+          0.9932,
+          0.0338,
+          -0.1117
+        ],
+        "origin": [
+          41.8516,
+          -6.363,
+          12.8738
+        ],
+        "parallel_to_sight_line": true,
+        "right": [
+          0.1117,
+          0.0023,
+          0.9937
+        ],
+        "up": [
+          -0.0338,
+          0.9994,
+          0.0015
+        ]
+      },
+      "eye_relief": 18.97,
+      "front_sight": [
+        41.2115,
+        -5.428,
+        12.431
+      ],
+      "hold_frame": 19.0,
+      "manual_alignment": {
+        "eye_relief": 18.97,
+        "front_sight": [
+          41.2115,
+          -5.428,
+          12.431
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rear_sight": [
+          23.5756,
+          -6.2222,
+          14.1228
+        ],
+        "rotation_degrees": [
+          0.0,
+          0.0,
+          -0.1578
+        ]
+      },
+      "measurement": {
+        "band": 1.8,
+        "front_above_bore": 0.96,
+        "front_along": -0.575,
+        "front_span": 0.06,
+        "gun_length": 32.58,
+        "rear_above_bore": 0.652,
+        "rear_along": -18.268,
+        "rear_notch_drop": 0.0,
+        "rear_span": [
+          0.62,
+          0.1
+        ],
+        "sight_line_pitch_degrees": 0.998
+      },
+      "near_clip": 0.25,
+      "notes": "",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original_alignment": {
+        "eye_relief": 19.0,
+        "front_sight": [
+          41.2479,
+          -5.4229,
+          12.9395
+        ],
+        "offset": [
+          0.8,
+          -0.11,
+          0.0
+        ],
+        "rear_sight": [
+          23.6867,
+          -6.3285,
+          14.9161
+        ],
+        "rotation_degrees": [
+          0.37,
+          0.94,
+          -0.2
+        ]
+      },
+      "provenance": "derived",
+      "rear_sight": [
+        23.5756,
+        -6.2222,
+        14.1228
+      ],
+      "rotation_degrees": [
+        0.0,
+        0.0,
+        -0.1578
+      ],
+      "supported": true
+    },
+    "wp_schofield": {
+      "bore": {
+        "forward": [
+          0.9936,
+          -0.0159,
+          -0.1121
+        ],
+        "measured_forward": [
+          0.9877,
+          0.0,
+          -0.1564
+        ],
+        "origin": [
+          42.0147,
+          -5.4984,
+          13.1883
+        ],
+        "parallel_to_sight_line": true,
+        "right": [
+          0.1564,
+          0.0,
+          0.9877
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "eye_relief": 24.21,
+      "front_sight": [
+        41.6784,
+        -4.1074,
+        13.194
+      ],
+      "hold_frame": 144.0,
+      "manual_alignment": {
+        "eye_relief": 24.21,
+        "front_sight": [
+          41.6784,
+          -4.1074,
+          13.194
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rear_sight": [
+          24.2913,
+          -3.8298,
+          15.1564
+        ],
+        "rotation_degrees": [
+          0.0,
+          0.0,
+          -0.0407
+        ]
+      },
+      "measurement": {
+        "band": 1.8,
+        "front_above_bore": 1.389,
+        "front_along": -0.332,
+        "front_span": 0.06,
+        "gun_length": 25.138,
+        "rear_above_bore": 1.389,
+        "rear_along": -14.06,
+        "rear_notch_drop": 0.0,
+        "rear_span": [
+          0.62,
+          0.1
+        ],
+        "sight_line_pitch_degrees": 0.0
+      },
+      "near_clip": 5.45,
+      "notes": "",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original_alignment": {
+        "eye_relief": 28.0,
+        "front_sight": [
+          41.6869,
+          -4.1094,
+          13.2402
+        ],
+        "offset": [
+          0.66,
+          -0.22,
+          0.0
+        ],
+        "rear_sight": [
+          28.1275,
+          -4.1094,
+          15.3878
+        ],
+        "rotation_degrees": [
+          0.91,
+          2.56,
+          0.0
+        ]
+      },
+      "provenance": "derived",
+      "rear_sight": [
+        24.2913,
+        -3.8298,
+        15.1564
+      ],
+      "rotation_degrees": [
+        0.0,
+        0.0,
+        -0.0407
+      ],
+      "supported": true
+    },
+    "wp_sharps": {
+      "bore": {
+        "forward": [
+          0.9973,
+          0.0228,
+          -0.0693
+        ],
+        "measured_forward": [
+          0.9972,
+          0.017,
+          -0.0727
+        ],
+        "origin": [
+          82.0591,
+          -5.9117,
+          9.5287
+        ],
+        "parallel_to_sight_line": true,
+        "right": [
+          0.0737,
+          -0.0653,
+          0.9951
+        ],
+        "up": [
+          -0.0122,
+          0.9977,
+          0.0664
+        ]
+      },
+      "eye_relief": 29.96,
+      "front_sight": [
+        78.3752,
+        -3.6514,
+        9.6968
+      ],
+      "hold_frame": 37.0,
+      "manual_alignment": {
+        "eye_relief": 29.96,
+        "front_sight": [
+          78.3752,
+          -3.6514,
+          9.6968
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rear_sight": [
+          32.428,
+          -4.7018,
+          12.8916
+        ],
+        "rotation_degrees": [
+          0.0,
+          0.0,
+          0.0039
+        ]
+      },
+      "measurement": {
+        "band": 1.8,
+        "front_above_bore": 2.363,
+        "front_along": -1.025,
+        "front_span": 0.06,
+        "gun_length": 89.207,
+        "rear_above_bore": 2.081,
+        "rear_along": -49.678,
+        "rear_notch_drop": 0.0,
+        "rear_span": [
+          0.62,
+          0.1
+        ],
+        "sight_line_pitch_degrees": 0.332
+      },
+      "near_clip": 0.95,
+      "notes": "",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original_alignment": {
+        "eye_relief": 30.0,
+        "front_sight": [
+          81.0083,
+          -3.5716,
+          9.76
+        ],
+        "offset": [
+          0.39,
+          0.02,
+          0.0
+        ],
+        "rear_sight": [
+          32.4945,
+          -4.6809,
+          13.2779
+        ],
+        "rotation_degrees": [
+          0.0,
+          0.17,
+          0.0
+        ]
+      },
+      "provenance": "derived",
+      "rear_sight": [
+        32.428,
+        -4.7018,
+        12.8916
+      ],
+      "rotation_degrees": [
+        0.0,
+        0.0,
+        0.0039
+      ],
+      "supported": true
+    },
+    "wp_winch97": {
+      "bore": {
+        "forward": [
+          0.9948,
+          0.0136,
+          -0.101
+        ],
+        "measured_forward": [
+          0.9947,
+          0.0055,
+          -0.103
+        ],
+        "origin": [
+          73.4468,
+          -6.3204,
+          8.1191
+        ],
+        "parallel_to_sight_line": true,
+        "right": [
+          0.103,
+          0.0058,
+          0.9947
+        ],
+        "up": [
+          -0.0061,
+          1.0,
+          -0.0052
+        ]
+      },
+      "eye_relief": 18.38,
+      "front_sight": [
+        73.452,
+        -5.3319,
+        8.3156
+      ],
+      "hold_frame": 94.0,
+      "manual_alignment": {
+        "eye_relief": 18.38,
+        "front_sight": [
+          73.452,
+          -5.3319,
+          8.3156
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rear_sight": [
+          18.3069,
+          -6.0841,
+          13.9148
+        ],
+        "rotation_degrees": [
+          0.0,
+          0.0,
+          0.0016
+        ]
+      },
+      "measurement": {
+        "band": 1.8,
+        "front_above_bore": 1.07,
+        "front_along": -0.077,
+        "front_span": 0.06,
+        "gun_length": 87.361,
+        "rear_above_bore": 0.576,
+        "rear_along": -48.821,
+        "rear_notch_drop": 0.0,
+        "rear_span": [
+          0.62,
+          0.1
+        ],
+        "sight_line_pitch_degrees": 0.58
+      },
+      "near_clip": 0.95,
+      "notes": "",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original_alignment": {
+        "eye_relief": 25.0,
+        "front_sight": [
+          73.3633,
+          -5.2507,
+          8.1215
+        ],
+        "offset": [
+          -0.1,
+          -0.02,
+          0.0
+        ],
+        "rear_sight": [
+          24.8826,
+          -6.0143,
+          13.1466
+        ],
+        "rotation_degrees": [
+          0.12,
+          0.12,
+          0.0
+        ]
+      },
+      "provenance": "derived",
+      "rear_sight": [
+        18.3069,
+        -6.0841,
+        13.9148
+      ],
+      "rotation_degrees": [
+        0.0,
+        0.0,
+        0.0016
+      ],
+      "supported": true
+    },
+    "wp_winchester66": {
+      "bore": {
+        "forward": [
+          0.9948,
+          0.061,
+          -0.0819
+        ],
+        "measured_forward": [
+          0.9925,
+          0.0676,
+          -0.1017
+        ],
+        "origin": [
+          66.4859,
+          -3.8863,
+          9.7744
+        ],
+        "parallel_to_sight_line": true,
+        "right": [
+          0.0904,
+          0.1524,
+          0.9842
+        ],
+        "up": [
+          -0.082,
+          0.986,
+          -0.1452
+        ]
+      },
+      "eye_relief": 29.95,
+      "front_sight": [
+        64.8087,
+        -2.4859,
+        9.8575
+      ],
+      "hold_frame": 94.0,
+      "manual_alignment": {
+        "eye_relief": 29.95,
+        "front_sight": [
+          64.8087,
+          -2.4859,
+          9.8575
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rear_sight": [
+          32.6177,
+          -4.4595,
+          12.5064
+        ],
+        "rotation_degrees": [
+          0.0,
+          0.0,
+          -9.1868
+        ]
+      },
+      "measurement": {
+        "band": 1.8,
+        "front_above_bore": 1.522,
+        "front_along": -1.542,
+        "front_span": 0.06,
+        "gun_length": 72.514,
+        "rear_above_bore": 1.82,
+        "rear_along": -33.89,
+        "rear_notch_drop": 0.0,
+        "rear_span": [
+          0.62,
+          0.1
+        ],
+        "sight_line_pitch_degrees": -0.528
+      },
+      "near_clip": 0.5,
+      "notes": "",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "original_alignment": {
+        "eye_relief": 30.0,
+        "front_sight": [
+          64.8305,
+          -2.4901,
+          9.7103
+        ],
+        "offset": [
+          0.46,
+          0.0,
+          0.0
+        ],
+        "rear_sight": [
+          32.7002,
+          -4.3831,
+          12.9552
+        ],
+        "rotation_degrees": [
+          0.03,
+          1.07,
+          -9.25
+        ]
+      },
+      "provenance": "derived",
+      "rear_sight": [
+        32.6177,
+        -4.4595,
+        12.5064
+      ],
+      "rotation_degrees": [
+        0.0,
+        0.0,
+        -9.1868
+      ],
+      "supported": true
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "commit": "7adf74b7821db7c7c944343c65ae526ceed764f7",
+  "files": [
+    {
+      "git_blob": "4a7dafd067cedfb7621cecb4b9d896e94c48bacf",
+      "path": "LICENSE",
+      "sha256": "3943be7fbbe6a2c6c036b868ee865e1734148d4983106533a1fb527eb7224b35",
+      "size": 1070
+    },
+    {
+      "git_blob": "94b2c6d36778d705d1596d2d9ca900bfa0cb5771",
+      "path": "upstream/addons/tech3bsp/BSPScene.gd",
+      "sha256": "99699d4022efb6542e41292ba91b10380a8642b5664a0d3f5878b32c3e5ad8da",
+      "size": 1765
+    },
+    {
+      "git_blob": "6d5c0f357aaa56a45d1d90f4a9a4dfc2fbb3b81a",
+      "path": "upstream/addons/tech3bsp/examples/entities.cfg",
+      "sha256": "19c828e923843b64288bc78511d5ba24ef189acac4b622a6e6173db19ba82b47",
+      "size": 234
+    },
+    {
+      "git_blob": "cf9161109b2e40e0f7d34033aa7e19ed7d27694a",
+      "path": "upstream/addons/tech3bsp/examples/func_door.tscn",
+      "sha256": "cfb86a5d4307f4ff196677006c41843ff11883c2ae497cbc6a60b885b8435da3",
+      "size": 3395
+    },
+    {
+      "git_blob": "b8a8e892a11492c9711127fc9ced24940065d50e",
+      "path": "upstream/addons/tech3bsp/examples/func_static.tscn",
+      "sha256": "858eacf2351ec839f785d9854a0e6b322c464219cbb8f87c258efcf7536a1fe3",
+      "size": 93
+    },
+    {
+      "git_blob": "d2b90e31c4874d2cc45ba530056c525b1c407363",
+      "path": "upstream/addons/tech3bsp/examples/lava_example_template.tscn",
+      "sha256": "ac41c3b18d1a012a0a93974cc10c60fd68fe3ffc6a331518bff7357bdf36cc16",
+      "size": 241
+    },
+    {
+      "git_blob": "b9c61f84fc09e88dd294a280c7379203da69e0da",
+      "path": "upstream/addons/tech3bsp/examples/slime_example_template.tscn",
+      "sha256": "c7ecff91fc512accc73984a8bb3d944e2a42424d8f0daca6c600abb7c700bd3c",
+      "size": 242
+    },
+    {
+      "git_blob": "a476f31261da9fb403f0228d28a5dbf453b631c5",
+      "path": "upstream/addons/tech3bsp/examples/trigger_example.tscn",
+      "sha256": "2aaf7aa2abcb43245d385cae18363d3680cc29ba5c2101906e32fe8be0956b12",
+      "size": 610
+    },
+    {
+      "git_blob": "256daae6c6b9409d98fc3ddd5e621a1025c3f819",
+      "path": "upstream/addons/tech3bsp/examples/water_example_template.tscn",
+      "sha256": "dac80ae5b0684db4fc1254678a26fd6df889dbdb14153141616c713dfafe95a4",
+      "size": 242
+    },
+    {
+      "git_blob": "17ad1b570a852c8f9f9188fca61542410a81e001",
+      "path": "upstream/addons/tech3bsp/shaders/example_entity.gdshader",
+      "sha256": "9f78d486cf63cc1f1cfdbd505f60dd336b0ba76098d12425bfe6cf9a4cb66f43",
+      "size": 2426
+    },
+    {
+      "git_blob": "00982741535c70632b8fa5597b0e232ae1c01e61",
+      "path": "upstream/addons/tech3bsp/shaders/example_liquid.gdshader",
+      "sha256": "72bbad212bfe250678f5f4c3292f2f02076706e33fee73a9f5f2205eedce1db2",
+      "size": 1773
+    },
+    {
+      "git_blob": "8d2271349aed73ab25dacaa3c8d1019841425a29",
+      "path": "upstream/addons/tech3bsp/shaders/example_missing_texture.gdshader",
+      "sha256": "54649418fc46d21de35743511a95aed2899664f9bd66f4dc9fe4ece0e8eedf49",
+      "size": 1609
+    },
+    {
+      "git_blob": "e96edc83f862d1840dd0b4ae18340808c79eae88",
+      "path": "upstream/addons/tech3bsp/shaders/example_second_pass_lightmap.gdshader",
+      "sha256": "2226d692f5eb2882480fb1bf4dd94ff2b433618772a87727d61abcb58e8aca69",
+      "size": 414
+    },
+    {
+      "git_blob": "e9c91088ee02d0f8880a2929195f4f2df71ccedd",
+      "path": "upstream/addons/tech3bsp/shaders/example_sky.gdshader",
+      "sha256": "b2de5f37863a2f79caeaac41c40ecfc134163491d41dc313fe9de5f02e197bfb",
+      "size": 808
+    },
+    {
+      "git_blob": "7de1f88f89bedd4be41ceeece5617101f3c28156",
+      "path": "upstream/addons/tech3bsp/shaders/example_surface_solid.gdshader",
+      "sha256": "24908bec5273c56cd993ce978982f8fa22fb7e226fc53942702de666b1d4828c",
+      "size": 1827
+    },
+    {
+      "git_blob": "40e7b10be638107db075db5c7a51f63bf32a6b74",
+      "path": "upstream/addons/tech3bsp/shaders/example_surface_translucent.gdshader",
+      "sha256": "d36ab9ef9c434a65cbf50d3c003c882ab423b209b3764a949c4834a129db5c29",
+      "size": 1376
+    },
+    {
+      "git_blob": "6a28e7814a4179d7abac1e20b0684438d8c67717",
+      "path": "upstream/addons/tech3bsp/shaders/example_vertex_lighting.gdshader",
+      "sha256": "25db5212ee9e7acf0880e124ab8fc7b1a0d114319474f27043d964e9a6293f82",
+      "size": 825
+    },
+    {
+      "git_blob": "0435daa2ad1955c355e5982a0956655e720e003a",
+      "path": "upstream/addons/tech3bsp/tech3bsp_reader.gd",
+      "sha256": "db26dec093076b3465b4a6f1639a3467126d41df20b382ca51c0d6ee65201d9b",
+      "size": 69864
+    }
+  ],
+  "license": "MIT",
+  "upstream": "https://github.com/daniel-abbott/tech3bsp",
+  "vendored_on": "2026-10-09"
+}

@@ -1,0 +1,31 @@
+Smokin' Guns Godot port
+Weapon artwork by Valeriy Filippov
+https://wallerion.artstation.com/
+
+The menu renders and relief show the Colt Single Action Army (Peacemaker)
+and parts of that revolver. These terms cover the underlying artwork.
+
+The artist has authorized use of this artwork in the port. No permission
+is granted to redistribute, resell, sublicense or reuse these assets in
+other projects. Use of these models for AI training is prohibited.
+
+These assets are excluded from the GNU General Public License covering
+the game's source code. Nothing in this notice limits rights granted
+under the GPL or applicable law.
+
+For a separate license to the original artwork, contact Valeriy Filippov
+through his portfolio above.
+
+Modifications by larnoux
+Copyright (C) 2026 larnoux
+
+The original changes made by larnoux to this model are licensed
+under the GNU General Public License, version 3 or any later version
+(GPL-3.0-or-later). This grant covers those contributions even when they
+share a file with Filippov's artwork. It grants no rights to that artwork
+or permission to redistribute a complete model containing it.
+
+Filippov's restrictions, including the AI training prohibition, do not
+apply to the GPL contributions themselves. The port's original code
+changes by larnoux remain GPL-3.0-or-later unless otherwise marked.
+See LICENSE in the source repository for the full GPL text.

@@ -1,0 +1,20 @@
+OpenSSL - notice for the files shipped in this package
+
+Component: OpenSSL 3.0.19 27 Jan 2026 (the string ssl.OPENSSL_VERSION reports), the copy bundled with CPython 3.14.4 for Windows.
+Files in this package: runtime/python/DLLs/_hashlib.pyd and runtime/python/DLLs/libcrypto-3.dll.
+Not shipped: _ssl.pyd and libssl-3.dll. A package built with --without-openssl carries none of this.
+
+Copyright, as the OpenSSL 3.0.19 README.md states it:
+
+  Copyright (c) 1998-2026 The OpenSSL Project
+  Copyright (c) 1995-1998 Eric A. Young, Tim J. Hudson
+  All rights reserved.
+
+Licence: Apache License 2.0. The text is in OPENSSL-LICENSE.txt in this folder.
+Source of that text: https://raw.githubusercontent.com/openssl/openssl/openssl-3.0.19/LICENSE.txt
+Fetched: 2026-10-09
+SHA-256 of OPENSSL-LICENSE.txt: 7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a
+
+OpenSSL 3.0.19 has no NOTICE file at that tag (NOTICE, NOTICE.txt and NOTICE.md
+were each requested on 2026-10-09 and none exists). This file is written by this
+project; it is not an OpenSSL file.

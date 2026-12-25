@@ -1,0 +1,122 @@
+{
+  "schema": "smoking.release_art/2",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3057,
+      "sha256": "0bad4dd587ec48e4aab8eda5817fc0d03ee22eab1258f938979f789916f29351"
+    },
+    {
+      "path": "arrows/next-hover.png",
+      "install": "hd_menu/menu3d-nav-hover01/next.png",
+      "bytes": 1304282,
+      "sha256": "d3164a02c6b138d27ea060c708e88cbc319bc1a6bcb9e1bb361c43cf7138518c"
+    },
+    {
+      "path": "arrows/next.png",
+      "install": "hd_menu/menu3d-nav-approved03/E2/next.png",
+      "bytes": 1226961,
+      "sha256": "fcd860f61ab9579a880c016b9d2c17f120b70a3cf3490eee0171ae7487d798d9"
+    },
+    {
+      "path": "arrows/previous-hover.png",
+      "install": "hd_menu/menu3d-nav-hover01/previous.png",
+      "bytes": 1323568,
+      "sha256": "78ad63acd1f0ea31ed9e94ed05749b4bb7fec059ecf97970ba6aec359086f054"
+    },
+    {
+      "path": "arrows/previous.png",
+      "install": "hd_menu/menu3d-nav-approved03/E2/previous.png",
+      "bytes": 1242312,
+      "sha256": "c470530859cfafdccc0e02b98ecbbf70b8e27f5e2e0e5a21fc3f6de4eaee81cd"
+    },
+    {
+      "path": "fonts/anton-OFL.txt",
+      "install": "hd_menu/fonts/anton-OFL.txt",
+      "bytes": 4484,
+      "sha256": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4"
+    },
+    {
+      "path": "fonts/anton.ttf",
+      "install": "hd_menu/fonts/anton.ttf",
+      "bytes": 170812,
+      "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab"
+    },
+    {
+      "path": "fonts/oswald-OFL.txt",
+      "install": "hd_menu/fonts/oswald-OFL.txt",
+      "bytes": 4483,
+      "sha256": "0fd731a904b729a4e02eaf5e8ebd06783edd9abe400e8882760160230675b652"
+    },
+    {
+      "path": "fonts/oswald.ttf",
+      "install": "hd_menu/fonts/oswald.ttf",
+      "bytes": 172088,
+      "sha256": "5b38c246e255a12f5712d640d56bcced0472466fc68983d2d0410ec0457c2817"
+    },
+    {
+      "path": "home/menu.zip",
+      "install": "hd_menu/menu.zip",
+      "bytes": 14098341,
+      "sha256": "b8af510e8e1642b81fbe486101273380a75a697060749c8c999daedf483d092f"
+    },
+    {
+      "path": "licences/smokin-guns.txt",
+      "install": "hd_menu/SMOKIN_GUNS_LICENSE.txt",
+      "bytes": 2091,
+      "sha256": "3472ab5561835410ca48a20d5da1a57c08f5f478c4d2192abc20007cc27a1ca2"
+    },
+    {
+      "path": "loading/paper.webp",
+      "install": "hd_menu/loading-hd03/paper.webp",
+      "bytes": 99754,
+      "sha256": "2ba720e971c84f96a08d5b66043cd244f923fffaf5c67507f0f6ec2924b238cd"
+    },
+    {
+      "path": "loading/wood.avif",
+      "install": "hd_menu/loading-hd03/wood.avif",
+      "bytes": 850781,
+      "sha256": "36a9ca4fbfd76d732e089dbcfce6da8c2fe81d698e8fa866c8408e557fcb9f0c"
+    },
+    {
+      "path": "setup/icon.ico",
+      "bytes": 122760,
+      "sha256": "3a568615834594071c5e3ab1b8ee46c8a31a8cb90aef44384190e4eb7694e090"
+    },
+    {
+      "path": "setup/icon.png",
+      "bytes": 70347,
+      "sha256": "b9f9600fe0beeec2bd39d32ddf777becde1c397baae5ee35e196d152e07f5a5f"
+    },
+    {
+      "path": "submenus/connect.avif",
+      "install": "hd_menu/menu3d-submenus-approved02/connect-169.avif",
+      "bytes": 1461282,
+      "sha256": "1b57cabaeacfe83d23425d7e0b8a03ad5ce9cca253da43fcc1ea70c4a1e34b7c"
+    },
+    {
+      "path": "submenus/multiplayer.avif",
+      "install": "hd_menu/menu3d-submenus-approved02/multiplayer-169.avif",
+      "bytes": 1548573,
+      "sha256": "936c4973900be994f80081c6d44a23629f354075e26e56bde503cc67d43384fd"
+    },
+    {
+      "path": "submenus/settings.avif",
+      "install": "hd_menu/menu3d-submenus-approved02/settings-169.avif",
+      "bytes": 1024840,
+      "sha256": "c0625ba4044c087d5c02209a8fc995ca3313c31e77e99c9fd8d4d6ff097ab4be"
+    },
+    {
+      "path": "submenus/single-player.avif",
+      "install": "hd_menu/menu3d-submenus-approved02/singleplayer-169.avif",
+      "bytes": 1539032,
+      "sha256": "2a0927ba8780125f6d3c8f054e8c8d0c140c0aea2653adbcd96b9488d2c33051"
+    },
+    {
+      "path": "title/title.png",
+      "install": "hd_menu/menu3d-title-heritage-baseline03/Pinch.png",
+      "bytes": 2616396,
+      "sha256": "de1c3c8299ce2b031ebdc3d4ee82addf2ea7ba4795d32ab542f4a941084958c0"
+    }
+  ]
+}

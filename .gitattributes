@@ -1,0 +1,10 @@
+# Preserve the reviewed snapshot bytes on all checkout platforms.
+* -text
+# Hash-pinned Godot binary resources: never diffed or merged as text.
+*.res binary
+
+.github/readme export-ignore
+.github/readme/* binary
+
+release_art export-ignore
+release_art/** -text

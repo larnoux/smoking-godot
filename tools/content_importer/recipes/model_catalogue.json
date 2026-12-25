@@ -1,0 +1,22 @@
+{
+ "schema": "sg.content.recipe.model_catalogue/1",
+ "module_id": "models",
+ "fps": 20,
+ "whole_payloads": [
+  "models/items/bills.md3",
+  "models/items/coins.md3",
+  "models/items/moneybag.md3",
+  "models/powerups/ammo/dynammo.md3",
+  "models/powerups/ammo/pistolammo.md3",
+  "models/powerups/ammo/rifleammo.md3",
+  "models/powerups/ammo/shotgammo.md3",
+  "models/powerups/holdable/belt.md3",
+  "models/powerups/holdable/boiler.md3",
+  "models/weapons2/knife/e_knife.md3",
+  "models/weapons2/molotov/e_molotov.md3",
+  "models/weapons2/remgauge/e_remington.md3",
+  "models/weapons2/scope/scope.md3",
+  "models/weapons2/winch66/e_winchester66.md3"
+ ],
+ "provenance": "fps is the raw-frame presentation rate export_glb.py defaults to (--fps 20.0) and the one the developer lane's glb-index.json was built with (every entry records fps 20.0). whole_payloads are the source paths of the map item models whose geometry a shipped reader draws: tools/release/md3_payload_slimmer.gd item_model_sources(), derived from scripts/domain/maps/map_item_rules.gd (ITEMS, COINS_MODEL, BILLS_MODEL) on 2026-10-06; tests/content_runtime/payload_slim_cross_check_test.gd holds this list equal to what Godot computes from that file."
+}

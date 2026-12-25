@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "source": "planning/LIGHTING.md 11.7; tools/lighting_lab/sun_edge_table_tool.gd",
+  "maps": [
+    {
+      "bsp_sha256": "42499eee3ce6ce74538e9928bb0eb4d33070c11de7ccf0307fc68435a8a847b3",
+      "ids": ["br_alamo_2", "dm_alamo_2"],
+      "sun_index": 0,
+      "degrees": 210.0,
+      "elevation": 60.0,
+      "deviance": 2.0
+    },
+    {
+      "bsp_sha256": "9f586a72b14f0572bdccaffbddf9b6dc8e99407e33658c713bb7873f2ea6e8b1",
+      "ids": ["br_cobber"],
+      "sun_index": 0,
+      "degrees": 270.0,
+      "elevation": 22.0,
+      "deviance": 1.0
+    },
+    {
+      "bsp_sha256": "fac7104480f15d0b5d590d21b51db5708287530429d160e7dcdc2a95d18a8a47",
+      "ids": ["br_comanchecanyon"],
+      "sun_index": 0,
+      "degrees": 180.0,
+      "elevation": 85.0,
+      "deviance": 1.0
+    },
+    {
+      "bsp_sha256": "ca397241665c578a46669e2402594875d8ddccaf9c65c62d609bb28c04b03a89",
+      "ids": ["br_durango"],
+      "sun_index": 0,
+      "degrees": 271.0,
+      "elevation": 32.0,
+      "deviance": 1.0
+    },
+    {
+      "bsp_sha256": "fa2849f54452d940fab0f5acf2f8370b39f52b995d87b68419c06f9dfc2524e7",
+      "ids": ["br_elpaso"],
+      "sun_index": 0,
+      "degrees": 331.0,
+      "elevation": 31.0,
+      "deviance": 1.0
+    },
+    {
+      "bsp_sha256": "3730625ddf64c4d1e4fc56782c8abff109fcce04bbaf9af8dbda2d9282876c88",
+      "ids": ["br_farm"],
+      "sun_index": 0,
+      "degrees": 270.0,
+      "elevation": 22.0,
+      "deviance": 1.0
+    },
+    {
+      "bsp_sha256": "6b2ad6797a7703a224d99ad4311fe05ec8ed82a3c2e45aa73376432fdec10f6a",
+      "ids": ["br_hangemhigh"],
+      "sun_index": 0,
+      "degrees": 331.0,
+      "elevation": 31.0,
+      "deviance": 1.0
+    },
+    {
+      "bsp_sha256": "7300f300623815be069885ecf16aa547cec6de26d8ad1edc4420f29c2fbf97fc",
+      "ids": ["br_lake"],
+      "sun_index": 0,
+      "degrees": 220.0,
+      "elevation": 60.0,
+      "deviance": 3.0
+    },
+    {
+      "bsp_sha256": "b70d7124f0fbd3153f2e5c94a6b2292c727c817e4639a9a9a2fc8ab261cde077",
+      "ids": ["br_mexico"],
+      "sun_index": 0,
+      "degrees": -31.0,
+      "elevation": 37.5,
+      "deviance": 1.0
+    },
+    {
+      "bsp_sha256": "df8c9b2c512ad4bc0fccd2cfc85fb78ca003ed3370b308af4b10735477562ba7",
+      "ids": ["br_santacruz"],
+      "sun_index": 0,
+      "degrees": -31.0,
+      "elevation": 37.5,
+      "deviance": 1.0
+    },
+    {
+      "bsp_sha256": "c87ddf4de7fa03ce12e9e8d6e3979e0c65e6064a4c17f5ac42d384b1d6b7dfe8",
+      "ids": ["dm_canyon"],
+      "sun_index": 0,
+      "degrees": 30.0,
+      "elevation": 37.0,
+      "deviance": 1.0
+    },
+    {
+      "bsp_sha256": "cde80761aa5cca19708d1797795ddf8b2a96a70b37feaa415c6caefc1b0d0a3d",
+      "ids": ["dm_dry"],
+      "sun_index": 0,
+      "degrees": 255.0,
+      "elevation": 35.0,
+      "deviance": 1.0
+    },
+    {
+      "bsp_sha256": "8c2e72c06b2c702bbb7f6370ddebbac1de6aa6b78c71770f8a6380edbf802d21",
+      "ids": ["dm_fort"],
+      "sun_index": 0,
+      "degrees": 271.0,
+      "elevation": 32.0,
+      "deviance": 1.0
+    },
+    {
+      "bsp_sha256": "8555d915266da2ed727af914add5c0fc72a5238d3e31ae903ddd226dba7d23cc",
+      "ids": ["dm_hangemhigh"],
+      "sun_index": 0,
+      "degrees": 331.0,
+      "elevation": 31.0,
+      "deviance": 1.0
+    },
+    {
+      "bsp_sha256": "d365ce96c55c5044131c9cbdfc4bb4d060c7615d32fc622fdf779b7d90d58018",
+      "ids": ["dm_lake"],
+      "sun_index": 0,
+      "degrees": 40.0,
+      "elevation": 70.0,
+      "deviance": 3.0
+    },
+    {
+      "bsp_sha256": "23b31fb94d5a6c1a7fbe95831de9c853ea3027a84050728e53325b320caf8b50",
+      "ids": ["dm_mine"],
+      "sun_index": 0,
+      "degrees": 331.0,
+      "elevation": 31.0,
+      "deviance": 1.0
+    },
+    {
+      "bsp_sha256": "5a5a648e81e52beec5065372506571884a8deedccd6e6c76dce4e3210754a856",
+      "ids": ["dm_sancuchillo"],
+      "sun_index": 0,
+      "degrees": 30.0,
+      "elevation": 37.0,
+      "deviance": 1.0
+    },
+    {
+      "bsp_sha256": "65ad2e887293e5c2a28be30101ef18ca1c8b40763d3ba477780a0199785418ba",
+      "ids": ["dm_station"],
+      "sun_index": 0,
+      "degrees": 282.0,
+      "elevation": 16.0,
+      "deviance": 2.0
+    },
+    {
+      "bsp_sha256": "a7db210f5780a5e2b6eea1a6d08a8ba8be0b0a41e7b4242cde4c9beeb9c8315e",
+      "ids": ["dm_tillian"],
+      "sun_index": 0,
+      "degrees": 271.0,
+      "elevation": 32.0,
+      "deviance": 1.0
+    },
+    {
+      "bsp_sha256": "7a58fe91169fc648cc8b1bde1a8e02a3df8bf874a0515433ac1f89ff6d835ee0",
+      "ids": ["du_highnoon"],
+      "sun_index": 0,
+      "degrees": 200.0,
+      "elevation": 55.0,
+      "deviance": 2.0
+    },
+    {
+      "bsp_sha256": "16a03836ade06935047a9dfd25d05d4ee480876d9dd5dd0068bf913204f6f08f",
+      "ids": ["du_showdown"],
+      "sun_index": 0,
+      "degrees": 200.0,
+      "elevation": 55.0,
+      "deviance": 2.0
+    }
+  ]
+}

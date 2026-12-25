@@ -1,0 +1,6 @@
+{"schema": "sg.content.recipe.members/1", "module_id": "audio",
+ "provenance": "Mirrors the two `sound` tree entries of tools/release/demo_content.json (res://assets/_restricted_upstream/sg_pak0/sound and .../included_fanpak0/sound, extension wav, both required) as archive members. The `weapon_audio` and `music_audio` ogg trees of that file are developer derivatives and are not members; the original WAVs they were converted from are the weapon sounds under sg_pak0 `sound/weapons` (covered by the first selection) and the music tracks under sg_pak0 `music`, the directory tools/music/convert_private_music.py reads (SOURCE_DIRECTORY = assets/_restricted_upstream/sg_pak0/music, files `*.wav`), added as the third selection (plan 13.6: the WAVs are kept).",
+ "selections": [
+  {"archive": "smokinguns/sg_pak0.pk3", "root": "sound", "extensions": ["wav"], "required": true},
+  {"archive": "smokinguns/included_fanpak0.pk3", "root": "sound", "extensions": ["wav"], "required": true},
+  {"archive": "smokinguns/sg_pak0.pk3", "root": "music", "extensions": ["wav"], "required": true}]}

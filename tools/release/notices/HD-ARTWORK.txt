@@ -1,0 +1,48 @@
+Smokin' Guns Godot port
+HD artwork credits and licenses
+
+Menu renders, relief and materials
+Copyright (C) 2026 larnoux
+
+The menu pictures and relief are not covered as a whole by the code
+license. This project gives no permission to reuse them in other projects.
+The artists retain their rights in the work shown.
+
+Playing cards and green photo album on the menu table
+Copyright (C) 2026 larnoux
+
+Modelled and drawn for this project. No purchased model or texture is
+used for them. The king of clubs is redrawn after a 19th-century card by
+Samuel Hart. The photograph on the album comes from Smokin' Guns 1.1; see
+hd_menu/BOOK_PHOTO_SOURCE.txt for its source and terms.
+
+larnoux redrew the title lettering from the Smokin' Guns 1.1 logo.
+The original artist and typeface are unknown.
+
+Cartridge adaptations by larnoux
+
+For the table and navigation icons, larnoux reshaped the case and
+bullet, refined the bevels and created the brass finish, base markings
+and lead weathering. The underlying Schofield cartridge mesh and
+surface details retain their separate terms.
+
+Marketplace models
+
+The artists retain their rights in the models, including when their work
+appears in a render or a modified model. The game's GPL does not cover
+their artwork. This project grants no permission to redistribute, resell,
+sublicense or reuse these marketplace assets in other projects. For your
+own license, see the linked listing or contact the artist.
+
+The terms supplied with each download or purchase govern its use.
+The labels below identify the license shown on the listing or receipt.
+Nothing here limits rights under an independent license, the GPL or applicable law.
+
+CGTrader - Royalty Free License
+https://www.cgtrader.com/pages/terms-and-conditions
+
+Schofield revolver by pes, including the original cartridge model
+  https://www.cgtrader.com/3d-models/military/gun/schofield-revolver-af105841-5854-42ee-a750-b8237ba00c1f
+
+Wooden planks for the menu table by saivs
+  https://www.cgtrader.com/3d-models/architectural/other/wooden-planks-and-nails

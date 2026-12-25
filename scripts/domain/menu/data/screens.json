@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "_comment": [
+    "Every screen and every row, declared once. Read by scripts/domain/menu/menu_manifest.gd.",
+    "Row `setting` values are ids from scripts/domain/settings/data/settings.json; the loader refuses",
+    "a row that names one nobody declared, so the two files cannot drift apart.",
+    "`action` is either a bare verb or `open:<screen id>`, and the loader refuses a target that is",
+    "not declared below. The renderer emits the action and the router turns it into an intent; no row",
+    "here decides anything (ADR 0008).",
+    "Grouping follows the original's, so this is not a parity deviation: the settings screens share a",
+    "`group`, which is the original's `setup_menu` tab strip over control_menu / system_menu /",
+    "options_menu / player_menu. menu_router.gd reads it and draws that strip on every screen in the",
+    "family, so the order they are declared in below is the order their tabs appear in.",
+    "There is no screen listing the settings pages, for the same reason the original has none: the",
+    "strip is on every page, so a screen whose only content is the five names it already shows is a",
+    "stop on the way to somewhere. `Settings` on the main menu opens the first of them.",
+    "These are the screens slices 1 to 3 build: main menu, settings, play/host. The remaining menu",
+    "families named in planning/CORE_GAME_IMPLEMENTATION.md section 4 are added here as data, not code.",
+    "Rows several screens share are declared once under `row_sets` and taken with an `include` row:",
+    "`{\"kind\": \"include\", \"id\": ..., \"set\": ..., \"prefix\": ..., \"omit\": [row ids]}`. A set row names its",
+    "settings by suffix and the prefix completes them, so `setup` binds `match.bot_count` and the two",
+    "host screens `network.host_bot_count` from one row. The loader expands an include in place and",
+    "refuses a resolved setting nobody declared, so no screen ever holds an include row.",
+    "A screen in a `group` fills the window: a head (title and the family's tabs), a body, and a",
+    "`foot` -- a fixed bar along the bottom holding the rows the screen's `foot` names (its buttons and",
+    "the note or status line beside them), so moving between the family's tabs moves none of them. Every",
+    "other row is the body, laid out in the groups its separators make. Only a grouped screen may",
+    "declare a foot, and only `action` and `text` rows may go in one.",
+    "Every action bar -- a foot, or the match setup screens' bar -- is laid out by one rule",
+    "(menu_parts.gd `arrange_bar`): Back at the left end, the bar's text after it, the other buttons, and",
+    "the action the screen's `primary` names at the right end. So a foot lists its rows in that order too.",
+    "A screen drawn as one column (main, Multiplayer, Join, Quit) has no bar; its `primary` is its one accent",
+    "button and has focus when the screen opens (ADR 0025). The quit confirmation's is Stay, its way back,",
+    "because staying is the answer a stray Enter should give. Titles and subtitles are in sentence case.",
+    "A screen's head is its title and at most one context line: its `subtitle`, or, on the three match",
+    "setup screens, the sentence saying what is set up (match_setup.gd), which is why those declare none.",
+    "\"Back\" is the word for going back on every screen; the quit confirmation's \"Stay\" is the one",
+    "exception, and \"Start match\", \"Start and play\" and \"Start server\" differ on purpose."
+  ],
+  "row_sets": {
+    "match": {
+      "_comment": [
+        "The match rules, declared once for Single Player (`match.`), Create a server and the dedicated",
+        "console (both `network.host_`): planning/tasks/20261021-menu-structure-plan.md section 2.2 and",
+        "principle 4. A rule added here appears on all three screens, unless a screen omits it by id.",
+        "The host screens omit sight cone, spawn filters and loadout. A server plays the economy alone, the",
+        "all-weapons sandbox being single player only (owner, 2026-11-07, WPN-LIMIT-001). A row added",
+        "here whose `network.host_` setting nobody declares refuses the file until settings.json",
+        "declares it or the host includes omit it.",
+        "`widget: auto` on time_limit is on purpose: the offline limit is an enum (a cycle) and the host",
+        "one an int (a slider), and each gets its own type's widget.",
+        "`movement_rules` and `movement_steps` are fixed when the match starts, because a body reads them when",
+        "it is built, so the in-match admin panel has no row for them: a change there would split one match",
+        "between two rules."
+      ],
+      "rows": [
+        {"kind": "control", "id": "gametype", "setting": "gametype", "widget": "dropdown"},
+        {"kind": "list", "id": "map", "label": "Map", "source": "maps", "preview": true},
+        {"kind": "control", "id": "bots", "setting": "bot_count", "widget": "slider"},
+        {"kind": "control", "id": "difficulty", "setting": "bot_difficulty", "widget": "dropdown"},
+        {"kind": "control", "id": "bot_explore", "setting": "bot_explore"},
+        {"kind": "control", "id": "bot_plans", "setting": "bot_plans"},
+        {"kind": "control", "id": "sight_cone", "setting": "sight_cone_degrees"},
+        {"kind": "control", "id": "spawn_kinds", "setting": "spawn_kinds", "widget": "dropdown"},
+        {"kind": "separator", "id": "rules_gap"},
+        {"kind": "control", "id": "frag_limit", "setting": "frag_limit", "widget": "slider",
+          "visible_when": {"setting": "gametype", "values": ["deathmatch", "team_deathmatch"]}},
+        {"kind": "control", "id": "score_limit", "setting": "score_limit", "widget": "slider",
+          "visible_when": {"setting": "gametype", "values": ["round_deathmatch", "bank_robbery"]}},
+        {"kind": "control", "id": "duel_limit", "setting": "duel_limit", "widget": "slider",
+          "visible_when": {"setting": "gametype", "values": ["duel"]}},
+        {"kind": "control", "id": "time_limit", "setting": "time_limit_seconds"},
+        {"kind": "control", "id": "loadout", "setting": "loadout_profile"},
+        {"kind": "control", "id": "friendly_fire", "setting": "friendly_fire"},
+        {"kind": "control", "id": "voting", "setting": "voting"},
+        {"kind": "control", "id": "movement_rules", "setting": "movement_model"},
+        {"kind": "control", "id": "movement_steps", "setting": "velocity_step_msec"},
+        {"kind": "control", "id": "team_roles", "setting": "br_teamrole", "widget": "dropdown",
+          "visible_when": {"setting": "gametype", "values": ["bank_robbery"]}},
+        {"kind": "control", "id": "respawns", "setting": "br_respawns", "widget": "dropdown",
+          "visible_when": {"setting": "gametype", "values": ["bank_robbery"]}},
+        {"kind": "control", "id": "tickets", "setting": "br_tickets", "widget": "slider",
+          "visible_when": {"setting": "gametype", "values": ["bank_robbery"]}},
+        {"kind": "text", "id": "rules_note",
+          "label": "First to the limit wins. A timed tie goes to overtime."}
+      ]
+    }
+  },
+  "screens": [
+    {
+      "id": "main",
+      "title": "Smokin' Guns",
+      "subtitle": "Godot port · A short showdown in the Western yard.",
+      "primary": "play",
+      "rows": [
+        {"kind": "action", "id": "play", "label": "Single Player", "action": "open:setup"},
+        {"kind": "action", "id": "multiplayer", "label": "Multiplayer", "action": "open:multiplayer"},
+        {"kind": "action", "id": "settings", "label": "Settings", "action": "open:graphics"},
+        {"kind": "action", "id": "quit", "label": "Quit game", "action": "open:quit_confirm"},
+        {"kind": "separator", "id": "scale_gap"},
+        {"kind": "text", "id": "scale", "label": "1-20 opponents · Respawning combat"}
+      ]
+    },
+
+    {
+      "id": "setup",
+      "title": "Set up a match",
+      "primary": "start",
+      "rows": [
+        {"kind": "include", "id": "match_rows", "set": "match", "prefix": "match.", "omit": ["voting"]},
+        {"kind": "separator", "id": "actions_gap"},
+        {"kind": "text", "id": "keys_note", "label": "Keys: Settings > Controls"},
+        {"kind": "text", "id": "status", "starts_empty": true},
+        {"kind": "action", "id": "start", "label": "Start match", "action": "start_match"},
+        {"kind": "action", "id": "back", "label": "Back", "action": "back"}
+      ]
+    },
+
+    {
+      "id": "multiplayer",
+      "title": "Multiplayer",
+      "subtitle": "Play with somebody else",
+      "primary": "join",
+      "rows": [
+        {"kind": "action", "id": "join", "label": "Join a game", "action": "open:join"},
+        {"kind": "action", "id": "create", "label": "Create a server", "action": "open:create_server"},
+        {"kind": "separator", "id": "actions_gap"},
+        {"kind": "action", "id": "back", "label": "Back", "action": "back"}
+      ]
+    },
+
+    {
+      "id": "create_server",
+      "title": "Create a server",
+      "primary": "host",
+      "rows": [
+        {"kind": "text", "id": "explains",
+          "label": "Starts a dedicated server with these settings and joins it as an ordinary player. Anyone who can reach this port can join. Only you can change the match directly; the others can call a vote. Host on a trusted LAN or VPN only."},
+        {"kind": "list", "id": "address", "label": "Your address", "source": "addresses"},
+        {"kind": "control", "id": "port", "setting": "network.host_port", "widget": "editfield"},
+        {"kind": "text", "id": "advertised", "starts_empty": true},
+        {"kind": "action", "id": "copy", "label": "Copy address", "action": "copy_address"},
+        {"kind": "separator", "id": "game_gap"},
+        {"kind": "include", "id": "match_rows", "set": "match", "prefix": "network.host_",
+          "omit": ["sight_cone", "spawn_kinds", "loadout"]},
+        {"kind": "control", "id": "slots", "setting": "network.host_slots", "widget": "slider"},
+        {"kind": "separator", "id": "actions_gap"},
+        {"kind": "text", "id": "outlives",
+          "label": "The server stops when you go back to the menu. If you close the game instead, it keeps running until you end its process."},
+        {"kind": "text", "id": "status", "label": "", "starts_empty": true},
+        {"kind": "action", "id": "host", "label": "Start and play", "action": "host_server"},
+        {"kind": "action", "id": "back", "label": "Back", "action": "back"}
+      ]
+    },
+
+    {
+      "id": "server_console",
+      "title": "Dedicated server",
+      "primary": "start",
+      "rows": [
+        {"kind": "text", "id": "explains",
+          "label": "Nobody plays on this machine. Set the game up, start it, and give the address out. Anyone who can reach this port can join; the players can change the match by vote, if voting is on. Host on a trusted LAN or VPN only."},
+        {"kind": "list", "id": "address", "label": "Server address", "source": "addresses"},
+        {"kind": "control", "id": "port", "setting": "network.host_port", "widget": "editfield"},
+        {"kind": "text", "id": "advertised", "starts_empty": true},
+        {"kind": "action", "id": "copy", "label": "Copy address", "action": "copy_address"},
+        {"kind": "separator", "id": "game_gap"},
+        {"kind": "include", "id": "match_rows", "set": "match", "prefix": "network.host_",
+          "omit": ["sight_cone", "spawn_kinds", "loadout"]},
+        {"kind": "control", "id": "slots", "setting": "network.host_slots", "widget": "slider"},
+        {"kind": "separator", "id": "actions_gap"},
+        {"kind": "text", "id": "status", "starts_empty": true},
+        {"kind": "text", "id": "players", "starts_empty": true},
+        {"kind": "action", "id": "start", "label": "Start server", "action": "start_server"},
+        {"kind": "action", "id": "stop", "label": "Stop server", "action": "stop_server"},
+        {"kind": "action", "id": "quit", "label": "Quit", "action": "quit"}
+      ]
+    },
+
+    {
+      "id": "join",
+      "title": "Join a game",
+      "subtitle": "Connect to somebody hosting",
+      "primary": "connect",
+      "rows": [
+        {"kind": "control", "id": "address", "setting": "network.join_address", "widget": "editfield"},
+        {"kind": "control", "id": "player_name", "setting": "player.name", "widget": "editfield"},
+        {"kind": "action", "id": "connect", "label": "Connect", "action": "join_server"},
+        {"kind": "text", "id": "status", "label": "", "starts_empty": true},
+        {"kind": "separator", "id": "browser_gap"},
+        {"kind": "list", "id": "servers", "source": "servers", "label": "Servers",
+          "unavailable": "LAN and internet server lists are not built yet. Type an address above."},
+        {"kind": "separator", "id": "actions_gap"},
+        {"kind": "action", "id": "back", "label": "Back", "action": "back"}
+      ]
+    },
+
+    {
+      "id": "graphics",
+      "column_titles": ["Display & lighting", "Effects & motion"],
+      "title": "Graphics",
+      "subtitle": "",
+      "group": "settings",
+      "_comment": [
+        "Two groups, Display then Effects (planning/tasks/20261021-menu-structure-plan.md slice 3). The renderer",
+        "splits a body's groups into two columns where the columns come out nearest in height, never inside a",
+        "group, hidden rows counted (menu_renderer.gd `_split_point`), so the only separator here is the one",
+        "that ends Display: one inside Effects would give the split a place to move the corpses into the left column.",
+        "Four graphics settings are not on this page: the aiming mode heads Gameplay, and the bots' parallel thinks,",
+        "the performance overlay and the collision shapes are developer options at the bottom of it. They take effect",
+        "when touched (local_match_app.gd `IMMEDIATE_GRAPHICS`), not through this page's Apply, and its Defaults leaves",
+        "them as they are in force. Gameplay's quick setup also sets ten of this page's rows at once; a change pending",
+        "here on any other row stays pending."
+      ],
+      "rows": [
+        {"kind": "control", "id": "fullscreen", "setting": "graphics.fullscreen"},
+        {
+          "kind": "control",
+          "id": "resolution",
+          "setting": "graphics.windowed_resolution",
+          "widget": "dropdown",
+          "visible_when": {"setting": "graphics.fullscreen", "values": [false]}
+        },
+        {"kind": "control", "id": "vsync", "setting": "graphics.vsync"},
+        {"kind": "control", "id": "msaa", "setting": "graphics.msaa", "widget": "dropdown"},
+        {"kind": "control", "id": "lighting", "setting": "graphics.lighting", "widget": "dropdown"},
+        {"kind": "control", "id": "shadows", "setting": "graphics.shadows", "widget": "dropdown"},
+        {"kind": "control", "id": "weapon_lighting", "setting": "graphics.weapon_lighting", "widget": "dropdown"},
+        {"kind": "control", "id": "gun_ambient_light", "setting": "graphics.gun_ambient_light", "widget": "slider"},
+        {"kind": "separator", "id": "effects_gap"},
+        {"kind": "control", "id": "ragdoll_corpses", "setting": "graphics.ragdoll_corpses"},
+        {
+          "kind": "control",
+          "id": "ragdoll_pieces",
+          "setting": "graphics.ragdoll_pieces",
+          "widget": "dropdown",
+          "visible_when": {"setting": "graphics.ragdoll_corpses", "values": [true]}
+        },
+        {
+          "kind": "control",
+          "id": "ragdoll_seconds",
+          "setting": "graphics.ragdoll_seconds",
+          "widget": "dropdown",
+          "visible_when": {"setting": "graphics.ragdoll_corpses", "values": [true]}
+        },
+        {
+          "kind": "control",
+          "id": "ragdoll_wakes",
+          "setting": "graphics.ragdoll_wakes",
+          "visible_when": {"setting": "graphics.ragdoll_corpses", "values": [true]}
+        },
+        {"kind": "control", "id": "decal_seconds", "setting": "graphics.decal_seconds", "widget": "dropdown"},
+        {"kind": "control", "id": "decal_budget", "setting": "graphics.decal_budget", "widget": "dropdown"},
+        {"kind": "control", "id": "blood_budget", "setting": "graphics.blood_budget", "widget": "dropdown"},
+        {"kind": "control", "id": "gunsmoke", "setting": "graphics.gunsmoke", "widget": "dropdown"},
+        {"kind": "control", "id": "enhanced_muzzle_light", "setting": "graphics.enhanced_muzzle_light"},
+        {"kind": "control", "id": "sight_blur", "setting": "graphics.sight_blur"},
+        {"kind": "control", "id": "gun_bob", "setting": "graphics.gun_bob"},
+        {"kind": "control", "id": "smooth_other_players", "setting": "graphics.smooth_other_players"},
+        {
+          "kind": "text",
+          "id": "preview_note",
+          "label": "A change to the window is previewed first and kept only if you say so."
+        },
+        {"kind": "action", "id": "apply", "label": "Apply", "action": "apply"},
+        {"kind": "action", "id": "defaults", "label": "Defaults", "action": "defaults"},
+        {"kind": "action", "id": "back", "label": "Back", "action": "back"}
+      ],
+      "foot": ["back", "preview_note", "defaults", "apply"],
+      "primary": "apply"
+    },
+
+    {
+      "id": "gameplay",
+      "column_titles": ["Player preferences", "Performance & diagnostics"],
+      "title": "Gameplay",
+      "subtitle": "",
+      "group": "settings",
+      "_comment": [
+        "The developer options are one group at the bottom, behind one switch and hidden until it is on",
+        "(planning/tasks/20261021-menu-structure-plan.md section 2.3 and principle 3): the bots' parallel thinks,",
+        "the collision shapes and the aim views. The performance overlay heads the group, above the switch and",
+        "never hidden: it is on by default (cae4db18), so its row must be there to turn it off. No separator inside",
+        "the group, so the column split keeps it whole. Every row under the switch names it in its `visible_when`;",
+        "an aim view also names its own master switch, in the list form, where both must hold.",
+        "The quick setup heads the page (MENU-PRESET-001): `Quick setup` puts the eleven settings of",
+        "scripts/domain/settings/settings_presets.gd at Vanilla's or Enhanced's values, saved and in force at once, and",
+        "reads Custom whenever the settings in force match neither (local_match_app.gd `_choose_preset`, `_derive_preset`).",
+        "The aiming mode is a saved graphics setting, the one way to change it now no key cycles it. It and the three",
+        "developer graphics settings here take effect when touched, alone (local_match_app.gd `IMMEDIATE_GRAPHICS`),",
+        "as every row on this page does, and never through Graphics' Apply."
+      ],
+      "rows": [
+        {"kind": "control", "id": "preset", "setting": "gameplay.preset", "widget": "dropdown"},
+        {"kind": "control", "id": "aim_mode", "setting": "graphics.aim_mode", "widget": "dropdown"},
+        {
+          "kind": "text",
+          "id": "preset_note",
+          "compact_label": "Each preset changes eleven settings, including aiming mode.",
+          "label": "Vanilla is the original game's look and aiming; Enhanced turns on what the port adds. Each sets eleven choices at once, the aiming mode among them, and leaves every other setting as it is."
+        },
+        {"kind": "separator", "id": "recoil_gap"},
+        {"kind": "control", "id": "recoil_strength", "setting": "gameplay.recoil_strength"},
+        {"kind": "control", "id": "recoil_recovery", "setting": "gameplay.recoil_recovery"},
+        {
+          "kind": "text",
+          "id": "recoil_note",
+          "compact_label": "Local changes apply immediately. Online matches use 1.0.",
+          "label": "The gun fires where it points, so recoil also moves a quick follow-up shot. Takes effect at once in a local match; online matches always use 1.0."
+        },
+        {"kind": "separator", "id": "lean_gap"},
+        {"kind": "control", "id": "lean_bend", "setting": "gameplay.lean_bend_degrees", "widget": "slider"},
+        {
+          "kind": "text",
+          "id": "lean_note",
+          "compact_label": "A larger angle also exposes more of your character.",
+          "label": "A deeper fold reaches further past a corner, and puts that much more of you where everyone else can shoot it."
+        },
+        {"kind": "separator", "id": "developer_gap"},
+        {"kind": "control", "id": "performance_overlay", "setting": "graphics.show_performance_overlay"},
+        {"kind": "control", "id": "developer", "setting": "developer.show_options"},
+        {
+          "kind": "control",
+          "id": "bot_think_offthread",
+          "setting": "graphics.bot_think_offthread",
+          "visible_when": {"setting": "developer.show_options", "values": [true]}
+        },
+        {
+          "kind": "control",
+          "id": "collision_debug",
+          "setting": "graphics.show_collision_debug",
+          "visible_when": {"setting": "developer.show_options", "values": [true]}
+        },
+        {
+          "kind": "control",
+          "id": "aim_overlay",
+          "setting": "aim.debug_overlay",
+          "visible_when": {"setting": "developer.show_options", "values": [true]}
+        },
+        {
+          "kind": "control",
+          "id": "aim_box",
+          "setting": "aim.debug_box",
+          "visible_when": [
+            {"setting": "developer.show_options", "values": [true]},
+            {"setting": "aim.debug_overlay", "values": [true]}
+          ]
+        },
+        {
+          "kind": "control",
+          "id": "aim_line",
+          "setting": "aim.debug_line",
+          "visible_when": [
+            {"setting": "developer.show_options", "values": [true]},
+            {"setting": "aim.debug_overlay", "values": [true]}
+          ]
+        },
+        {
+          "kind": "control",
+          "id": "aim_barrel",
+          "setting": "aim.debug_barrel",
+          "visible_when": [
+            {"setting": "developer.show_options", "values": [true]},
+            {"setting": "aim.debug_overlay", "values": [true]}
+          ]
+        },
+        {
+          "kind": "text",
+          "id": "aim_note",
+          "label": "Nothing here moves a shot. In a match the debug panel (F12) cycles these views and hides them all at once.",
+          "visible_when": {"setting": "developer.show_options", "values": [true]}
+        },
+        {"kind": "action", "id": "back", "label": "Back", "action": "back"}
+      ],
+      "foot": ["back"]
+    },
+
+    {
+      "id": "audio",
+      "title": "Audio",
+      "subtitle": "",
+      "group": "settings",
+      "rows": [
+        {"kind": "control", "id": "general", "setting": "audio.general_volume_db"},
+        {"kind": "control", "id": "music", "setting": "audio.music_volume_db"},
+        {"kind": "control", "id": "effects", "setting": "audio.effects_volume_db"},
+        {"kind": "action", "id": "back", "label": "Back", "action": "back"}
+      ],
+      "foot": ["back"]
+    },
+
+    {
+      "id": "controls",
+      "title": "Controls",
+      "subtitle": "",
+      "group": "settings",
+      "_comment": [
+        "Drawn by scripts/presentation/menu/controls_screen.gd (local_match_app.gd's renderers table):",
+        "the bindings, the mouse options and the fixed keys come from scripts/domain/input/data/controls.json",
+        "through control_bindings.gd, not from rows here. These two rows are the component's status line",
+        "and its Back, and its foot like every other settings page's; Reset all is the component's own",
+        "button, which it puts between them, so a plain renderer never offers it."
+      ],
+      "rows": [
+        {"kind": "text", "id": "status", "starts_empty": true},
+        {"kind": "action", "id": "back", "label": "Back", "action": "back"}
+      ],
+      "foot": ["back", "status"]
+    },
+
+    {
+      "id": "player",
+      "title": "Player",
+      "subtitle": "",
+      "group": "settings",
+      "rows": [
+        {"kind": "control", "id": "name", "setting": "player.name"},
+        {"kind": "control", "id": "body", "setting": "player.body", "widget": "dropdown"},
+        {"kind": "action", "id": "back", "label": "Back", "action": "back"}
+      ],
+      "foot": ["back"]
+    },
+
+    {
+      "id": "quit_confirm",
+      "title": "Quit",
+      "subtitle": "Leave the game?",
+      "primary": "back",
+      "rows": [
+        {"kind": "action", "id": "quit", "label": "Quit", "action": "quit"},
+        {"kind": "action", "id": "back", "label": "Stay", "action": "back"}
+      ]
+    }
+  ]
+}

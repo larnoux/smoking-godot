@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "revision": "physical-recoil-fit-v2",
+  "notes": "Fitted to the original view-model FIRE/ALT_FIRE clips by experiments/recoil_lab/fit_all_weapons.py; wp_rem58 keeps its committed springs and bumps with least-squares yaw coupling and a bore-0 pivot; optional yaw_bumps/roll_bumps carry handling roll; pivot in calibrated bore-0 metres (+X right, +Y up, +Z back); left hands mirror the right profile; planning/research/20260921-all-weapons-recoil-fit.md",
+  "profiles": {
+    "wp_lightning": {
+      "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/colt_light/v_lightning.md3",
+      "hold_frame": 94,
+      "pivot_bore_m": [0.015, -0.292, 2.062],
+      "angle_limit_rad": [0.2, 0.6, 0.75],
+      "actions": {
+        "primary": {"duration_ms": 675, "fade_ms": 140, "spring": [377.35, 0.7225, 2.6916, 0.1164], "bumps": [[-45.985, 0.3747, 0.3438], [-9.818, 0.2463, 0.0731]], "coupling": [-0.0984, -0.4892], "yaw_bumps": [[-4.09, 0.3424, 0.0567], [6.786, 0.1584, 0.1706], [-6.512, 0.5086, 0.2645]], "roll_bumps": [[-34.346, 0.675, 0.3169], [-29.04, 0.3493, 0.0864], [27.19, 0.162, 0.248]], "fit": {"pitch_rms_deg": 0.82, "muzzle_rms_pct_l": 2.1}}
+      }
+    },
+    "wp_peacemaker": {
+      "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/peacemaker/v_peacemaker.md3",
+      "hold_frame": 118,
+      "pivot_bore_m": [-0.001, -0.261, 0.86],
+      "angle_limit_rad": [0.1, 1.1, 0.25],
+      "actions": {
+        "primary": {"duration_ms": 750, "fade_ms": 150, "spring": [594.39, 0.6463, 5.0613, 0.0645], "bumps": [[-24.754, 0.2917, 0.1189]], "coupling": [0.0062, -0.0023], "roll_bumps": [[-7.828, 0.6941, 0.1242]], "fit": {"pitch_rms_deg": 1.55, "muzzle_rms_pct_l": 2.3}},
+        "alternate": {"duration_ms": 280, "fade_ms": 30, "spring": [378.97, 0.3812, 13.1265, -0.0246], "bumps": [], "coupling": [0.0041, -0.1492], "fit": {"pitch_rms_deg": 0.49, "muzzle_rms_pct_l": 4.1}}
+      }
+    },
+    "wp_rem58": {
+      "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/remington58/v_remington58.md3",
+      "hold_frame": 189,
+      "pivot_bore_m": [-0.049, -0.243, 1.045],
+      "angle_limit_rad": [0.1, 1.1, 0.25],
+      "actions": {
+        "primary": {"duration_ms": 750, "fade_ms": 150, "spring": [720.04, 0.3778, 8.3905, 0.0509], "bumps": [[36.247, 0.4795, 0.1658]], "coupling": [-0.0087, -0.0485], "roll_bumps": [[3.543, 0.75, 0.2169]], "fit": {"pitch_rms_deg": 1.88, "muzzle_rms_pct_l": 4.3}},
+        "alternate": {"duration_ms": 266, "fade_ms": 60, "spring": [370.25, 0.2162, 12.3918, 0.0], "bumps": [], "coupling": [-0.0371, -0.3386], "fit": {"pitch_rms_deg": 1.21, "muzzle_rms_pct_l": 4.5}}
+      }
+    },
+    "wp_remington_gauge": {
+      "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/remgauge/v_remgauge.md3",
+      "hold_frame": 47,
+      "pivot_bore_m": [0.031, -0.217, 1.851],
+      "angle_limit_rad": [0.1, 0.55, 0.25],
+      "actions": {
+        "primary": {"duration_ms": 385, "fade_ms": 80, "spring": [175.51, 0.05, 5.5026, 0.0242], "bumps": [[-20.226, 0.3379, 0.0939]], "coupling": [0.0292, 0.1121], "fit": {"pitch_rms_deg": 0.18, "muzzle_rms_pct_l": 0.7}},
+        "alternate": {"duration_ms": 385, "fade_ms": 80, "spring": [131.82, 0.98, 9.8481, -0.0156], "bumps": [[22.051, 0.1959, 0.123]], "coupling": [0.0243, 0.1122], "fit": {"pitch_rms_deg": 0.38, "muzzle_rms_pct_l": 0.9}}
+      }
+    },
+    "wp_sawedoff": {
+      "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/sawedoff/v_sawedoff.md3",
+      "hold_frame": 19,
+      "pivot_bore_m": [0.065, -0.21, 1.136],
+      "angle_limit_rad": [0.1, 0.6, 0.25],
+      "actions": {
+        "primary": {"duration_ms": 455, "fade_ms": 90, "spring": [172.7, 0.1499, 8.0036, -0.0118], "bumps": [[10.168, 0.2521, 0.1181]], "coupling": [0.0247, 0.119], "fit": {"pitch_rms_deg": 0.21, "muzzle_rms_pct_l": 1.3}}
+      }
+    },
+    "wp_schofield": {
+      "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/schofield/v_schofield.md3",
+      "hold_frame": 144,
+      "pivot_bore_m": [0.044, -0.227, 0.946],
+      "angle_limit_rad": [0.1, 1.1, 0.25],
+      "actions": {
+        "primary": {"duration_ms": 750, "fade_ms": 150, "spring": [649.23, 0.7483, 5.1759, 0.0611], "bumps": [[-22.802, 0.2924, 0.1141]], "coupling": [0.0213, 0.0433], "fit": {"pitch_rms_deg": 1.42, "muzzle_rms_pct_l": 2.3}},
+        "alternate": {"duration_ms": 266, "fade_ms": 50, "spring": [154.84, 0.98, 13.4061, -0.0031], "bumps": [[3.891, 0.0691, 0.0278]], "coupling": [0.5011, 0.752], "roll_bumps": [[-2.547, 0.2266, 0.0671]], "fit": {"pitch_rms_deg": 0.44, "muzzle_rms_pct_l": 5.8}}
+      }
+    },
+    "wp_sharps": {
+      "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/sharps/v_sharps.md3",
+      "hold_frame": 37,
+      "pivot_bore_m": [0.004, -0.102, 2.331],
+      "angle_limit_rad": [0.1, 0.75, 0.25],
+      "actions": {
+        "primary": {"duration_ms": 440, "fade_ms": 90, "spring": [115.97, 0.05, 8.6569, 0.2222], "bumps": [[39.695, 0.2107, 0.1666]], "coupling": [0.1065, 0.1782], "roll_bumps": [[3.274, 0.0545, 0.1237]], "fit": {"pitch_rms_deg": 0.24, "muzzle_rms_pct_l": 0.7}}
+      }
+    },
+    "wp_winch97": {
+      "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/winch97/v_winch97.md3",
+      "hold_frame": 94,
+      "pivot_bore_m": [0.002, -0.244, 2.124],
+      "angle_limit_rad": [0.1, 0.55, 0.45],
+      "actions": {
+        "primary": {"duration_ms": 746, "fade_ms": 150, "spring": [317.26, 0.3164, 8.1933, 0.117], "bumps": [[-4.724, 0.1387, 0.1163], [14.571, 0.4138, 0.2133]], "coupling": [-0.1332, -0.6202], "yaw_bumps": [[6.805, 0.0206, 0.0853], [-2.869, 0.1192, 0.3016]], "roll_bumps": [[-14.666, 0.2578, 0.2501], [25.013, 0.0307, 0.0985]], "fit": {"pitch_rms_deg": 0.85, "muzzle_rms_pct_l": 1.1}}
+      }
+    },
+    "wp_winchester66": {
+      "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/winch66/v_winchester66.md3",
+      "hold_frame": 94,
+      "pivot_bore_m": [0.063, -0.205, 1.92],
+      "angle_limit_rad": [0.15, 0.65, 0.45],
+      "actions": {
+        "primary": {"duration_ms": 880, "fade_ms": 180, "spring": [204.13, 0.05, 6.5039, 0.0854], "bumps": [[42.939, 0.6136, 0.1946], [3.286, 0.4188, 0.0396]], "coupling": [0.032, 0.2435], "yaw_bumps": [[-7.397, 0.5966, 0.1489]], "roll_bumps": [[-10.639, 0.4852, 0.0496], [-24.418, 0.6275, 0.1673], [-29.592, 0.8355, 0.0702]], "fit": {"pitch_rms_deg": 0.91, "muzzle_rms_pct_l": 1.3}}
+      }
+    }
+  }
+}

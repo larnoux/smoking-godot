@@ -1,0 +1,17 @@
+{"schema": "sg.content.recipe.members/1", "module_id": "images",
+ "provenance": "Mirrors every `tree` entry of tools/release/demo_content.json whose root is under res://assets/_restricted_upstream/sg_pak0 or res://assets/_restricted_upstream/included_fanpak0, except the two `sound` trees (module audio): same root, same extension list, same `required`, with `hit` removed from the sg_pak0 `models` entry (module actor_facts). The dm_xmas_source and asset_catalogue/textures entries are not archive members and are not listed. A test in the developer checkout recomputes this mirror from demo_content.json.",
+ "selections": [
+  {"archive": "smokinguns/sg_pak0.pk3", "root": "textures", "extensions": ["tga", "jpg", "jpeg", "png", "pcx", "bmp", "shader", "skin"], "required": true},
+  {"archive": "smokinguns/sg_pak0.pk3", "root": "env", "extensions": ["tga", "jpg", "jpeg", "png", "pcx", "bmp", "shader", "skin"], "required": true},
+  {"archive": "smokinguns/sg_pak0.pk3", "root": "scripts", "extensions": ["shader", "skin", "txt", "cfg"], "required": false},
+  {"archive": "smokinguns/sg_pak0.pk3", "root": "hud", "extensions": ["tga", "jpg", "jpeg", "png", "pcx", "bmp", "shader", "skin"], "required": false},
+  {"archive": "smokinguns/sg_pak0.pk3", "root": "gfx", "extensions": ["tga", "jpg", "jpeg", "png", "pcx", "bmp", "shader", "skin"], "required": false},
+  {"archive": "smokinguns/sg_pak0.pk3", "root": "wqfx", "extensions": ["tga", "jpg", "jpeg", "png", "pcx", "bmp", "shader", "skin"], "required": false},
+  {"archive": "smokinguns/sg_pak0.pk3", "root": "ui", "extensions": ["tga", "jpg", "jpeg", "png", "pcx", "bmp", "shader", "skin"], "required": false},
+  {"archive": "smokinguns/sg_pak0.pk3", "root": "menu", "extensions": ["tga", "jpg", "jpeg", "png", "pcx", "bmp", "shader", "skin"], "required": false},
+  {"archive": "smokinguns/sg_pak0.pk3", "root": "levelshots", "extensions": ["tga", "jpg", "jpeg", "png", "pcx", "bmp", "shader", "skin"], "required": false},
+  {"archive": "smokinguns/sg_pak0.pk3", "root": "fonts", "extensions": ["tga", "jpg", "jpeg", "png", "pcx", "bmp", "shader", "skin", "dat"], "required": false},
+  {"archive": "smokinguns/sg_pak0.pk3", "root": "sprites", "extensions": ["tga", "jpg", "jpeg", "png", "pcx", "bmp", "shader", "skin"], "required": false},
+  {"archive": "smokinguns/sg_pak0.pk3", "root": "particles", "extensions": ["tga", "jpg", "jpeg", "png", "pcx", "bmp", "shader", "skin"], "required": false},
+  {"archive": "smokinguns/sg_pak0.pk3", "root": "models", "extensions": ["tga", "jpg", "jpeg", "png", "pcx", "bmp", "shader", "skin"], "required": false},
+  {"archive": "smokinguns/included_fanpak0.pk3", "root": "", "extensions": ["tga", "jpg", "jpeg", "png", "pcx", "bmp", "shader", "skin"], "required": false}]}

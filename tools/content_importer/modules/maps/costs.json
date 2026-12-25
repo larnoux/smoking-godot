@@ -1,0 +1,1339 @@
+{
+ "measured": "2026-11-07, 16 logical cores (Ryzen 7 5800X3D, 8 physical), 32 GB RAM; survey and survey_union rows 2026-11-08 (IMPORT-UNITS-4 wiring: per-map surveyall 16 wide, peak_bytes the old whole-lane survey's)",
+ "units": {
+  "actor_facts": {
+   "*": {
+    "peak_bytes": 39342080,
+    "seconds": 0.05
+   }
+  },
+  "audio": {
+   "*": {
+    "peak_bytes": 42446848,
+    "seconds": 2.17
+   }
+  },
+  "check": {
+   "br_alamo_2": {
+    "peak_bytes": 445329408,
+    "seconds": 42.56
+   },
+   "br_backwater": {
+    "peak_bytes": 357048320,
+    "seconds": 50.01
+   },
+   "br_cobber": {
+    "peak_bytes": 222691328,
+    "seconds": 22.94
+   },
+   "br_comanchecanyon": {
+    "peak_bytes": 297664512,
+    "seconds": 22.94
+   },
+   "br_coyotebluff": {
+    "peak_bytes": 366510080,
+    "seconds": 39.1
+   },
+   "br_dawnfort": {
+    "peak_bytes": 353038336,
+    "seconds": 42.55
+   },
+   "br_durango": {
+    "peak_bytes": 272437248,
+    "seconds": 30.57
+   },
+   "br_elpaso": {
+    "peak_bytes": 349511680,
+    "seconds": 80.02
+   },
+   "br_farm": {
+    "peak_bytes": 276582400,
+    "seconds": 49.04
+   },
+   "br_ghosttown": {
+    "peak_bytes": 411099136,
+    "seconds": 53.83
+   },
+   "br_hangemhigh": {
+    "peak_bytes": 319152128,
+    "seconds": 28.69
+   },
+   "br_lago": {
+    "peak_bytes": 324014080,
+    "seconds": 32.1
+   },
+   "br_lake": {
+    "peak_bytes": 280342528,
+    "seconds": 49.8
+   },
+   "br_mexico": {
+    "peak_bytes": 234168320,
+    "seconds": 27.72
+   },
+   "br_newtown": {
+    "peak_bytes": 344653824,
+    "seconds": 51.25
+   },
+   "br_nonamecity": {
+    "peak_bytes": 359600128,
+    "seconds": 56.83
+   },
+   "br_santacruz": {
+    "peak_bytes": 311529472,
+    "seconds": 45.28
+   },
+   "br_train": {
+    "peak_bytes": 304996352,
+    "seconds": 83.73
+   },
+   "dm_alamo_2": {
+    "peak_bytes": 445431808,
+    "seconds": 40.76
+   },
+   "dm_backwater": {
+    "peak_bytes": 358969344,
+    "seconds": 48.08
+   },
+   "dm_canyon": {
+    "peak_bytes": 250642432,
+    "seconds": 40.08
+   },
+   "dm_coyotebluff": {
+    "peak_bytes": 352419840,
+    "seconds": 36.37
+   },
+   "dm_dawnfort": {
+    "peak_bytes": 353878016,
+    "seconds": 41.18
+   },
+   "dm_dry": {
+    "peak_bytes": 239968256,
+    "seconds": 35.56
+   },
+   "dm_fort": {
+    "peak_bytes": 263630848,
+    "seconds": 49.12
+   },
+   "dm_ghosttown": {
+    "peak_bytes": 408489984,
+    "seconds": 50.16
+   },
+   "dm_hangemhigh": {
+    "peak_bytes": 315518976,
+    "seconds": 27.34
+   },
+   "dm_lago": {
+    "peak_bytes": 339107840,
+    "seconds": 31.86
+   },
+   "dm_lake": {
+    "peak_bytes": 284463104,
+    "seconds": 47.76
+   },
+   "dm_mine": {
+    "peak_bytes": 232374272,
+    "seconds": 32.45
+   },
+   "dm_newtown": {
+    "peak_bytes": 344227840,
+    "seconds": 47.25
+   },
+   "dm_nonamecity": {
+    "peak_bytes": 359825408,
+    "seconds": 50.76
+   },
+   "dm_sancuchillo": {
+    "peak_bytes": 274305024,
+    "seconds": 43.95
+   },
+   "dm_station": {
+    "peak_bytes": 518107136,
+    "seconds": 45.19
+   },
+   "dm_steamboat": {
+    "peak_bytes": 321351680,
+    "seconds": 32.78
+   },
+   "dm_tillian": {
+    "peak_bytes": 267804672,
+    "seconds": 54.18
+   },
+   "dm_train": {
+    "peak_bytes": 305627136,
+    "seconds": 68.7
+   },
+   "du_highnoon": {
+    "peak_bytes": 368066560,
+    "seconds": 57.05
+   },
+   "du_showdown": {
+    "peak_bytes": 286154752,
+    "seconds": 39.12
+   }
+  },
+  "collision": {
+   "br_alamo_2": {
+    "peak_bytes": 349593600,
+    "seconds": 7.22
+   },
+   "br_backwater": {
+    "peak_bytes": 284180480,
+    "seconds": 7.21
+   },
+   "br_cobber": {
+    "peak_bytes": 176390144,
+    "seconds": 3.26
+   },
+   "br_comanchecanyon": {
+    "peak_bytes": 284205056,
+    "seconds": 9.65
+   },
+   "br_coyotebluff": {
+    "peak_bytes": 313520128,
+    "seconds": 8.54
+   },
+   "br_dawnfort": {
+    "peak_bytes": 274984960,
+    "seconds": 6.44
+   },
+   "br_durango": {
+    "peak_bytes": 198733824,
+    "seconds": 3.35
+   },
+   "br_elpaso": {
+    "peak_bytes": 234070016,
+    "seconds": 4.43
+   },
+   "br_farm": {
+    "peak_bytes": 204558336,
+    "seconds": 4.43
+   },
+   "br_ghosttown": {
+    "peak_bytes": 310181888,
+    "seconds": 7.21
+   },
+   "br_hangemhigh": {
+    "peak_bytes": 249569280,
+    "seconds": 4.52
+   },
+   "br_lago": {
+    "peak_bytes": 279134208,
+    "seconds": 7.74
+   },
+   "br_lake": {
+    "peak_bytes": 235642880,
+    "seconds": 5.11
+   },
+   "br_mexico": {
+    "peak_bytes": 185122816,
+    "seconds": 3.19
+   },
+   "br_newtown": {
+    "peak_bytes": 254504960,
+    "seconds": 5.25
+   },
+   "br_nonamecity": {
+    "peak_bytes": 266162176,
+    "seconds": 4.92
+   },
+   "br_santacruz": {
+    "peak_bytes": 229306368,
+    "seconds": 4.74
+   },
+   "br_train": {
+    "peak_bytes": 196907008,
+    "seconds": 3.43
+   },
+   "dm_alamo_2": {
+    "peak_bytes": 351461376,
+    "seconds": 7.27
+   },
+   "dm_backwater": {
+    "peak_bytes": 285995008,
+    "seconds": 7.15
+   },
+   "dm_canyon": {
+    "peak_bytes": 184770560,
+    "seconds": 3.1
+   },
+   "dm_coyotebluff": {
+    "peak_bytes": 303255552,
+    "seconds": 8.03
+   },
+   "dm_dawnfort": {
+    "peak_bytes": 277278720,
+    "seconds": 6.32
+   },
+   "dm_dry": {
+    "peak_bytes": 178630656,
+    "seconds": 3.15
+   },
+   "dm_fort": {
+    "peak_bytes": 189149184,
+    "seconds": 3.6
+   },
+   "dm_ghosttown": {
+    "peak_bytes": 309088256,
+    "seconds": 7.18
+   },
+   "dm_hangemhigh": {
+    "peak_bytes": 250654720,
+    "seconds": 4.48
+   },
+   "dm_lago": {
+    "peak_bytes": 291340288,
+    "seconds": 7.69
+   },
+   "dm_lake": {
+    "peak_bytes": 240447488,
+    "seconds": 5.1
+   },
+   "dm_mine": {
+    "peak_bytes": 181723136,
+    "seconds": 3.84
+   },
+   "dm_newtown": {
+    "peak_bytes": 256741376,
+    "seconds": 5.07
+   },
+   "dm_nonamecity": {
+    "peak_bytes": 264241152,
+    "seconds": 4.86
+   },
+   "dm_sancuchillo": {
+    "peak_bytes": 262373376,
+    "seconds": 5.61
+   },
+   "dm_station": {
+    "peak_bytes": 434106368,
+    "seconds": 9.48
+   },
+   "dm_steamboat": {
+    "peak_bytes": 257892352,
+    "seconds": 5.16
+   },
+   "dm_tillian": {
+    "peak_bytes": 194076672,
+    "seconds": 3.94
+   },
+   "dm_train": {
+    "peak_bytes": 197505024,
+    "seconds": 3.01
+   },
+   "du_highnoon": {
+    "peak_bytes": 283725824,
+    "seconds": 5.82
+   },
+   "du_showdown": {
+    "peak_bytes": 244326400,
+    "seconds": 4.28
+   }
+  },
+  "images": {
+   "*": {
+    "peak_bytes": 54480896,
+    "seconds": 6.87
+   }
+  },
+  "light_grid": {
+   "*": {
+    "peak_bytes": 76103680,
+    "seconds": 1.38
+   },
+   "br_alamo_2": {
+    "peak_bytes": 72548352,
+    "seconds": 0.16
+   },
+   "br_backwater": {
+    "peak_bytes": 73535488,
+    "seconds": 0.26
+   },
+   "br_cobber": {
+    "peak_bytes": 72413184,
+    "seconds": 0.16
+   },
+   "br_comanchecanyon": {
+    "peak_bytes": 72400896,
+    "seconds": 0.16
+   },
+   "br_coyotebluff": {
+    "peak_bytes": 73035776,
+    "seconds": 0.25
+   },
+   "br_dawnfort": {
+    "peak_bytes": 72671232,
+    "seconds": 0.16
+   },
+   "br_durango": {
+    "peak_bytes": 72871936,
+    "seconds": 0.16
+   },
+   "br_elpaso": {
+    "peak_bytes": 73539584,
+    "seconds": 0.26
+   },
+   "br_farm": {
+    "peak_bytes": 72552448,
+    "seconds": 0.26
+   },
+   "br_ghosttown": {
+    "peak_bytes": 72462336,
+    "seconds": 0.16
+   },
+   "br_hangemhigh": {
+    "peak_bytes": 72785920,
+    "seconds": 0.16
+   },
+   "br_lago": {
+    "peak_bytes": 72953856,
+    "seconds": 0.16
+   },
+   "br_lake": {
+    "peak_bytes": 73355264,
+    "seconds": 0.26
+   },
+   "br_mexico": {
+    "peak_bytes": 72232960,
+    "seconds": 0.16
+   },
+   "br_newtown": {
+    "peak_bytes": 72638464,
+    "seconds": 0.16
+   },
+   "br_nonamecity": {
+    "peak_bytes": 72454144,
+    "seconds": 0.16
+   },
+   "br_santacruz": {
+    "peak_bytes": 72581120,
+    "seconds": 0.16
+   },
+   "br_train": {
+    "peak_bytes": 73330688,
+    "seconds": 0.26
+   },
+   "dm_alamo_2": {
+    "peak_bytes": 72704000,
+    "seconds": 0.16
+   },
+   "dm_backwater": {
+    "peak_bytes": 73326592,
+    "seconds": 0.26
+   },
+   "dm_canyon": {
+    "peak_bytes": 72577024,
+    "seconds": 0.16
+   },
+   "dm_coyotebluff": {
+    "peak_bytes": 72663040,
+    "seconds": 0.16
+   },
+   "dm_dawnfort": {
+    "peak_bytes": 72536064,
+    "seconds": 0.16
+   },
+   "dm_dry": {
+    "peak_bytes": 72728576,
+    "seconds": 0.16
+   },
+   "dm_fort": {
+    "peak_bytes": 72462336,
+    "seconds": 0.17
+   },
+   "dm_ghosttown": {
+    "peak_bytes": 72716288,
+    "seconds": 0.17
+   },
+   "dm_hangemhigh": {
+    "peak_bytes": 72085504,
+    "seconds": 0.17
+   },
+   "dm_lago": {
+    "peak_bytes": 72699904,
+    "seconds": 0.16
+   },
+   "dm_lake": {
+    "peak_bytes": 73465856,
+    "seconds": 0.26
+   },
+   "dm_mine": {
+    "peak_bytes": 72716288,
+    "seconds": 0.16
+   },
+   "dm_newtown": {
+    "peak_bytes": 72781824,
+    "seconds": 0.16
+   },
+   "dm_nonamecity": {
+    "peak_bytes": 72830976,
+    "seconds": 0.16
+   },
+   "dm_sancuchillo": {
+    "peak_bytes": 72208384,
+    "seconds": 0.16
+   },
+   "dm_station": {
+    "peak_bytes": 72388608,
+    "seconds": 0.17
+   },
+   "dm_steamboat": {
+    "peak_bytes": 75649024,
+    "seconds": 0.26
+   },
+   "dm_tillian": {
+    "peak_bytes": 72814592,
+    "seconds": 0.17
+   },
+   "dm_train": {
+    "peak_bytes": 73662464,
+    "seconds": 0.26
+   },
+   "du_highnoon": {
+    "peak_bytes": 73334784,
+    "seconds": 0.26
+   },
+   "du_showdown": {
+    "peak_bytes": 72888320,
+    "seconds": 0.16
+   }
+  },
+  "load": {
+   "*": {
+    "peak_bytes": 378322944,
+    "seconds": 27.71
+   }
+  },
+  "models": {
+   "*": {
+    "peak_bytes": 912097280,
+    "seconds": 49.68
+   }
+  },
+  "pack": {
+   "*": {
+    "peak_bytes": 92872704,
+    "seconds": 5.47
+   }
+  },
+  "play": {
+   "br_alamo_2": {
+    "peak_bytes": 527966208,
+    "seconds": 13.81
+   },
+   "br_backwater": {
+    "peak_bytes": 392769536,
+    "seconds": 12.54
+   },
+   "br_cobber": {
+    "peak_bytes": 231424000,
+    "seconds": 4.13
+   },
+   "br_comanchecanyon": {
+    "peak_bytes": 335712256,
+    "seconds": 7.54
+   },
+   "br_coyotebluff": {
+    "peak_bytes": 421453824,
+    "seconds": 8.47
+   },
+   "br_dawnfort": {
+    "peak_bytes": 386535424,
+    "seconds": 12.0
+   },
+   "br_durango": {
+    "peak_bytes": 322293760,
+    "seconds": 7.5
+   },
+   "br_elpaso": {
+    "peak_bytes": 353779712,
+    "seconds": 9.71
+   },
+   "br_farm": {
+    "peak_bytes": 251531264,
+    "seconds": 4.83
+   },
+   "br_ghosttown": {
+    "peak_bytes": 531017728,
+    "seconds": 10.06
+   },
+   "br_hangemhigh": {
+    "peak_bytes": 370925568,
+    "seconds": 7.46
+   },
+   "br_lago": {
+    "peak_bytes": 381845504,
+    "seconds": 7.96
+   },
+   "br_lake": {
+    "peak_bytes": 317448192,
+    "seconds": 5.29
+   },
+   "br_mexico": {
+    "peak_bytes": 226213888,
+    "seconds": 3.16
+   },
+   "br_newtown": {
+    "peak_bytes": 355794944,
+    "seconds": 9.11
+   },
+   "br_nonamecity": {
+    "peak_bytes": 353861632,
+    "seconds": 6.13
+   },
+   "br_santacruz": {
+    "peak_bytes": 333340672,
+    "seconds": 7.66
+   },
+   "br_train": {
+    "peak_bytes": 236728320,
+    "seconds": 3.81
+   },
+   "dm_alamo_2": {
+    "peak_bytes": 529108992,
+    "seconds": 12.42
+   },
+   "dm_backwater": {
+    "peak_bytes": 392527872,
+    "seconds": 10.93
+   },
+   "dm_canyon": {
+    "peak_bytes": 232812544,
+    "seconds": 3.81
+   },
+   "dm_coyotebluff": {
+    "peak_bytes": 405803008,
+    "seconds": 7.88
+   },
+   "dm_dawnfort": {
+    "peak_bytes": 386535424,
+    "seconds": 10.65
+   },
+   "dm_dry": {
+    "peak_bytes": 225452032,
+    "seconds": 3.54
+   },
+   "dm_fort": {
+    "peak_bytes": 228368384,
+    "seconds": 3.67
+   },
+   "dm_ghosttown": {
+    "peak_bytes": 530640896,
+    "seconds": 9.46
+   },
+   "dm_hangemhigh": {
+    "peak_bytes": 368254976,
+    "seconds": 7.05
+   },
+   "dm_lago": {
+    "peak_bytes": 401092608,
+    "seconds": 8.52
+   },
+   "dm_lake": {
+    "peak_bytes": 322490368,
+    "seconds": 5.61
+   },
+   "dm_mine": {
+    "peak_bytes": 224280576,
+    "seconds": 4.32
+   },
+   "dm_newtown": {
+    "peak_bytes": 355835904,
+    "seconds": 8.44
+   },
+   "dm_nonamecity": {
+    "peak_bytes": 353988608,
+    "seconds": 6.12
+   },
+   "dm_sancuchillo": {
+    "peak_bytes": 270888960,
+    "seconds": 6.41
+   },
+   "dm_station": {
+    "peak_bytes": 602517504,
+    "seconds": 11.14
+   },
+   "dm_steamboat": {
+    "peak_bytes": 370520064,
+    "seconds": 6.68
+   },
+   "dm_tillian": {
+    "peak_bytes": 254423040,
+    "seconds": 5.28
+   },
+   "dm_train": {
+    "peak_bytes": 235864064,
+    "seconds": 3.62
+   },
+   "du_highnoon": {
+    "peak_bytes": 397336576,
+    "seconds": 9.82
+   },
+   "du_showdown": {
+    "peak_bytes": 290557952,
+    "seconds": 6.58
+   }
+  },
+  "prune": {
+   "br_alamo_2": {
+    "peak_bytes": 130703360,
+    "seconds": 1.37
+   },
+   "br_backwater": {
+    "peak_bytes": 127340544,
+    "seconds": 1.47
+   },
+   "br_cobber": {
+    "peak_bytes": 97218560,
+    "seconds": 1.0
+   },
+   "br_comanchecanyon": {
+    "peak_bytes": 49332224,
+    "seconds": 0.56
+   },
+   "br_coyotebluff": {
+    "peak_bytes": 101879808,
+    "seconds": 1.37
+   },
+   "br_dawnfort": {
+    "peak_bytes": 118366208,
+    "seconds": 1.62
+   },
+   "br_durango": {
+    "peak_bytes": 115683328,
+    "seconds": 1.54
+   },
+   "br_elpaso": {
+    "peak_bytes": 230264832,
+    "seconds": 3.44
+   },
+   "br_farm": {
+    "peak_bytes": 185933824,
+    "seconds": 2.64
+   },
+   "br_ghosttown": {
+    "peak_bytes": 134574080,
+    "seconds": 1.38
+   },
+   "br_hangemhigh": {
+    "peak_bytes": 101728256,
+    "seconds": 1.23
+   },
+   "br_lago": {
+    "peak_bytes": 75468800,
+    "seconds": 0.98
+   },
+   "br_lake": {
+    "peak_bytes": 117948416,
+    "seconds": 1.25
+   },
+   "br_mexico": {
+    "peak_bytes": 118587392,
+    "seconds": 1.18
+   },
+   "br_newtown": {
+    "peak_bytes": 173142016,
+    "seconds": 1.9
+   },
+   "br_nonamecity": {
+    "peak_bytes": 194117632,
+    "seconds": 2.81
+   },
+   "br_santacruz": {
+    "peak_bytes": 163766272,
+    "seconds": 2.23
+   },
+   "br_train": {
+    "peak_bytes": 273764352,
+    "seconds": 1.66
+   },
+   "dm_alamo_2": {
+    "peak_bytes": 130338816,
+    "seconds": 1.35
+   },
+   "dm_backwater": {
+    "peak_bytes": 127176704,
+    "seconds": 1.28
+   },
+   "dm_canyon": {
+    "peak_bytes": 161660928,
+    "seconds": 1.79
+   },
+   "dm_coyotebluff": {
+    "peak_bytes": 99291136,
+    "seconds": 1.32
+   },
+   "dm_dawnfort": {
+    "peak_bytes": 118423552,
+    "seconds": 1.62
+   },
+   "dm_dry": {
+    "peak_bytes": 143384576,
+    "seconds": 2.04
+   },
+   "dm_fort": {
+    "peak_bytes": 190713856,
+    "seconds": 1.68
+   },
+   "dm_ghosttown": {
+    "peak_bytes": 134832128,
+    "seconds": 0.83
+   },
+   "dm_hangemhigh": {
+    "peak_bytes": 102256640,
+    "seconds": 1.27
+   },
+   "dm_lago": {
+    "peak_bytes": 75522048,
+    "seconds": 0.94
+   },
+   "dm_lake": {
+    "peak_bytes": 118136832,
+    "seconds": 0.78
+   },
+   "dm_mine": {
+    "peak_bytes": 127918080,
+    "seconds": 1.04
+   },
+   "dm_newtown": {
+    "peak_bytes": 173064192,
+    "seconds": 1.09
+   },
+   "dm_nonamecity": {
+    "peak_bytes": 194445312,
+    "seconds": 1.56
+   },
+   "dm_sancuchillo": {
+    "peak_bytes": 153948160,
+    "seconds": 0.87
+   },
+   "dm_station": {
+    "peak_bytes": 168427520,
+    "seconds": 1.55
+   },
+   "dm_steamboat": {
+    "peak_bytes": 115462144,
+    "seconds": 0.69
+   },
+   "dm_tillian": {
+    "peak_bytes": 171794432,
+    "seconds": 0.94
+   },
+   "dm_train": {
+    "peak_bytes": 274591744,
+    "seconds": 1.57
+   },
+   "du_highnoon": {
+    "peak_bytes": 179736576,
+    "seconds": 0.97
+   },
+   "du_showdown": {
+    "peak_bytes": 131620864,
+    "seconds": 0.75
+   }
+  },
+  "record": {
+   "*": {
+    "peak_bytes": 0,
+    "seconds": 0.12
+   }
+  },
+  "spawn_survey": {
+   "*": {
+    "peak_bytes": 278712320,
+    "seconds": 13.87
+   }
+  },
+  "stage": {
+   "*": {
+    "peak_bytes": 0,
+    "seconds": 12.6
+   }
+  },
+  "survey": {
+   "br_alamo_2": {
+    "peak_bytes": 774385664,
+    "seconds": 13.11
+   },
+   "br_backwater": {
+    "peak_bytes": 774385664,
+    "seconds": 12.0
+   },
+   "br_cobber": {
+    "peak_bytes": 774385664,
+    "seconds": 4.48
+   },
+   "br_comanchecanyon": {
+    "peak_bytes": 774385664,
+    "seconds": 9.29
+   },
+   "br_coyotebluff": {
+    "peak_bytes": 774385664,
+    "seconds": 9.75
+   },
+   "br_dawnfort": {
+    "peak_bytes": 774385664,
+    "seconds": 11.98
+   },
+   "br_durango": {
+    "peak_bytes": 774385664,
+    "seconds": 7.81
+   },
+   "br_elpaso": {
+    "peak_bytes": 774385664,
+    "seconds": 10.41
+   },
+   "br_farm": {
+    "peak_bytes": 774385664,
+    "seconds": 5.95
+   },
+   "br_ghosttown": {
+    "peak_bytes": 774385664,
+    "seconds": 10.3
+   },
+   "br_hangemhigh": {
+    "peak_bytes": 774385664,
+    "seconds": 6.96
+   },
+   "br_lago": {
+    "peak_bytes": 774385664,
+    "seconds": 8.08
+   },
+   "br_lake": {
+    "peak_bytes": 774385664,
+    "seconds": 4.82
+   },
+   "br_mexico": {
+    "peak_bytes": 774385664,
+    "seconds": 2.97
+   },
+   "br_newtown": {
+    "peak_bytes": 774385664,
+    "seconds": 9.01
+   },
+   "br_nonamecity": {
+    "peak_bytes": 774385664,
+    "seconds": 6.78
+   },
+   "br_santacruz": {
+    "peak_bytes": 774385664,
+    "seconds": 8.26
+   },
+   "br_train": {
+    "peak_bytes": 774385664,
+    "seconds": 3.81
+   },
+   "dm_alamo_2": {
+    "peak_bytes": 774385664,
+    "seconds": 13.08
+   },
+   "dm_backwater": {
+    "peak_bytes": 774385664,
+    "seconds": 11.78
+   },
+   "dm_canyon": {
+    "peak_bytes": 774385664,
+    "seconds": 3.8
+   },
+   "dm_coyotebluff": {
+    "peak_bytes": 774385664,
+    "seconds": 9.01
+   },
+   "dm_dawnfort": {
+    "peak_bytes": 774385664,
+    "seconds": 11.69
+   },
+   "dm_dry": {
+    "peak_bytes": 774385664,
+    "seconds": 3.72
+   },
+   "dm_fort": {
+    "peak_bytes": 774385664,
+    "seconds": 3.63
+   },
+   "dm_ghosttown": {
+    "peak_bytes": 774385664,
+    "seconds": 10.21
+   },
+   "dm_hangemhigh": {
+    "peak_bytes": 774385664,
+    "seconds": 7.33
+   },
+   "dm_lago": {
+    "peak_bytes": 774385664,
+    "seconds": 9.75
+   },
+   "dm_lake": {
+    "peak_bytes": 774385664,
+    "seconds": 5.84
+   },
+   "dm_mine": {
+    "peak_bytes": 774385664,
+    "seconds": 4.66
+   },
+   "dm_newtown": {
+    "peak_bytes": 774385664,
+    "seconds": 8.92
+   },
+   "dm_nonamecity": {
+    "peak_bytes": 774385664,
+    "seconds": 6.58
+   },
+   "dm_sancuchillo": {
+    "peak_bytes": 774385664,
+    "seconds": 7.69
+   },
+   "dm_station": {
+    "peak_bytes": 774385664,
+    "seconds": 12.52
+   },
+   "dm_steamboat": {
+    "peak_bytes": 774385664,
+    "seconds": 7.42
+   },
+   "dm_tillian": {
+    "peak_bytes": 774385664,
+    "seconds": 5.93
+   },
+   "dm_train": {
+    "peak_bytes": 774385664,
+    "seconds": 3.99
+   },
+   "du_highnoon": {
+    "peak_bytes": 774385664,
+    "seconds": 11.21
+   },
+   "du_showdown": {
+    "peak_bytes": 774385664,
+    "seconds": 7.23
+   }
+  },
+  "survey_union": {
+   "*": {
+    "peak_bytes": 0,
+    "seconds": 0.02
+   }
+  },
+  "trace": {
+   "br_alamo_2": {
+    "peak_bytes": 140136448,
+    "seconds": 43.78
+   },
+   "br_backwater": {
+    "peak_bytes": 164597760,
+    "seconds": 115.44
+   },
+   "br_cobber": {
+    "peak_bytes": 90898432,
+    "seconds": 33.17
+   },
+   "br_comanchecanyon": {
+    "peak_bytes": 114950144,
+    "seconds": 74.68
+   },
+   "br_coyotebluff": {
+    "peak_bytes": 127676416,
+    "seconds": 77.08
+   },
+   "br_dawnfort": {
+    "peak_bytes": 134406144,
+    "seconds": 87.22
+   },
+   "br_durango": {
+    "peak_bytes": 112226304,
+    "seconds": 35.48
+   },
+   "br_elpaso": {
+    "peak_bytes": 194531328,
+    "seconds": 72.09
+   },
+   "br_farm": {
+    "peak_bytes": 170594304,
+    "seconds": 58.95
+   },
+   "br_ghosttown": {
+    "peak_bytes": 129359872,
+    "seconds": 43.57
+   },
+   "br_hangemhigh": {
+    "peak_bytes": 102727680,
+    "seconds": 51.1
+   },
+   "br_lago": {
+    "peak_bytes": 111792128,
+    "seconds": 86.62
+   },
+   "br_lake": {
+    "peak_bytes": 113811456,
+    "seconds": 56.42
+   },
+   "br_mexico": {
+    "peak_bytes": 112766976,
+    "seconds": 31.14
+   },
+   "br_newtown": {
+    "peak_bytes": 167600128,
+    "seconds": 104.2
+   },
+   "br_nonamecity": {
+    "peak_bytes": 182804480,
+    "seconds": 113.33
+   },
+   "br_santacruz": {
+    "peak_bytes": 147533824,
+    "seconds": 68.66
+   },
+   "br_train": {
+    "peak_bytes": 213098496,
+    "seconds": 66.63
+   },
+   "dm_alamo_2": {
+    "peak_bytes": 140517376,
+    "seconds": 42.96
+   },
+   "dm_backwater": {
+    "peak_bytes": 164831232,
+    "seconds": 112.55
+   },
+   "dm_canyon": {
+    "peak_bytes": 146788352,
+    "seconds": 65.31
+   },
+   "dm_coyotebluff": {
+    "peak_bytes": 121573376,
+    "seconds": 75.98
+   },
+   "dm_dawnfort": {
+    "peak_bytes": 133058560,
+    "seconds": 85.84
+   },
+   "dm_dry": {
+    "peak_bytes": 144625664,
+    "seconds": 69.44
+   },
+   "dm_fort": {
+    "peak_bytes": 173985792,
+    "seconds": 89.27
+   },
+   "dm_ghosttown": {
+    "peak_bytes": 129134592,
+    "seconds": 44.12
+   },
+   "dm_hangemhigh": {
+    "peak_bytes": 102506496,
+    "seconds": 48.53
+   },
+   "dm_lago": {
+    "peak_bytes": 112939008,
+    "seconds": 83.77
+   },
+   "dm_lake": {
+    "peak_bytes": 114327552,
+    "seconds": 57.49
+   },
+   "dm_mine": {
+    "peak_bytes": 123265024,
+    "seconds": 55.14
+   },
+   "dm_newtown": {
+    "peak_bytes": 166965248,
+    "seconds": 93.39
+   },
+   "dm_nonamecity": {
+    "peak_bytes": 183246848,
+    "seconds": 99.58
+   },
+   "dm_sancuchillo": {
+    "peak_bytes": 125620224,
+    "seconds": 56.42
+   },
+   "dm_station": {
+    "peak_bytes": 192544768,
+    "seconds": 120.62
+   },
+   "dm_steamboat": {
+    "peak_bytes": 209387520,
+    "seconds": 126.91
+   },
+   "dm_tillian": {
+    "peak_bytes": 140931072,
+    "seconds": 41.9
+   },
+   "dm_train": {
+    "peak_bytes": 213757952,
+    "seconds": 58.43
+   },
+   "du_highnoon": {
+    "peak_bytes": 191963136,
+    "seconds": 111.47
+   },
+   "du_showdown": {
+    "peak_bytes": 144064512,
+    "seconds": 59.38
+   }
+  },
+  "verify": {
+   "*": {
+    "peak_bytes": 0,
+    "seconds": 1.57
+   }
+  },
+  "visibility": {
+   "br_alamo_2": {
+    "peak_bytes": 0,
+    "seconds": 0.01
+   },
+   "br_backwater": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "br_cobber": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "br_comanchecanyon": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "br_coyotebluff": {
+    "peak_bytes": 0,
+    "seconds": 0.01
+   },
+   "br_dawnfort": {
+    "peak_bytes": 0,
+    "seconds": 0.01
+   },
+   "br_durango": {
+    "peak_bytes": 0,
+    "seconds": 0.01
+   },
+   "br_elpaso": {
+    "peak_bytes": 0,
+    "seconds": 0.01
+   },
+   "br_farm": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "br_ghosttown": {
+    "peak_bytes": 0,
+    "seconds": 0.01
+   },
+   "br_hangemhigh": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "br_lago": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "br_lake": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "br_mexico": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "br_newtown": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "br_nonamecity": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "br_santacruz": {
+    "peak_bytes": 0,
+    "seconds": 0.01
+   },
+   "br_train": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "dm_alamo_2": {
+    "peak_bytes": 0,
+    "seconds": 0.01
+   },
+   "dm_backwater": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "dm_canyon": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "dm_coyotebluff": {
+    "peak_bytes": 0,
+    "seconds": 0.01
+   },
+   "dm_dawnfort": {
+    "peak_bytes": 0,
+    "seconds": 0.01
+   },
+   "dm_dry": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "dm_fort": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "dm_ghosttown": {
+    "peak_bytes": 0,
+    "seconds": 0.01
+   },
+   "dm_hangemhigh": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "dm_lago": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "dm_lake": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "dm_mine": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "dm_newtown": {
+    "peak_bytes": 0,
+    "seconds": 0.01
+   },
+   "dm_nonamecity": {
+    "peak_bytes": 0,
+    "seconds": 0.01
+   },
+   "dm_sancuchillo": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "dm_station": {
+    "peak_bytes": 0,
+    "seconds": 0.01
+   },
+   "dm_steamboat": {
+    "peak_bytes": 0,
+    "seconds": 0.01
+   },
+   "dm_tillian": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "dm_train": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   },
+   "du_highnoon": {
+    "peak_bytes": 0,
+    "seconds": 0.07
+   },
+   "du_showdown": {
+    "peak_bytes": 0,
+    "seconds": 0.0
+   }
+  }
+ }
+}

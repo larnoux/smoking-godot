@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/adapters/maps/water_volume.gd" id="1_volume"]
+
+[node name="LavaVolume" type="Area3D"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_volume")
+contents = 8

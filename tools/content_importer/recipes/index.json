@@ -1,0 +1,6 @@
+{"schema": "sg.content.recipe_index/1", "recipes": [
+ {"recipe_id": "actor_fact_members", "files": ["content_importer/recipes/actor_fact_members.json"]},
+ {"recipe_id": "audio_members", "files": ["content_importer/recipes/audio_members.json"]},
+ {"recipe_id": "image_members", "files": ["content_importer/recipes/image_members.json"]},
+ {"recipe_id": "model_catalogue", "files": ["content_importer/recipes/model_catalogue.json"]},
+ {"recipe_id": "navgraph_spacing", "files": ["content_importer/recipes/navgraph_spacing.json"]}]}

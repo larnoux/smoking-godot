@@ -1,0 +1,404 @@
+{
+  "_comment": [
+    "The release surface: everything that decides what reaches a build, in one place.",
+    "",
+    "Nothing here can drive the Godot exporter - only export_presets.cfg can, and the editor",
+    "rewrites that file whenever anyone opens the Export dialog - so this file is an index,",
+    "not a source of truth for the exporter. Two rules keep it honest:",
+    "",
+    "  * where a site can read this file, it reads it and holds no list of its own",
+    "    (preflight's restricted lanes, the build's forbidden patterns),",
+    "  * where it cannot, the preflight asserts the site still agrees with this file",
+    "    (export_presets.cfg, pack_map_data.gd's constants, the runtime's mounted packs, the",
+    "    release document's table).",
+    "",
+    "A release usually fails by something ABSENT that nothing warned about, so the checks",
+    "driven from here test for presence, per map, by name. Some of the readers named here",
+    "belong to the development repository's build scripts and are not in the public source."
+  ],
+  "packs": {
+    "SmokinGuns.pck": "written by the Godot exporter from export_presets.cfg; loaded by the executable",
+    "MapData.pck": "written by pack_map_data.gd (map bundles, light grids, the map manifest and the navigation graphs); mounted by release_data_pack.gd",
+    "Content.pck": "written by pack_content_data.gd from demo_content.json; mounted by release_data_pack.gd"
+  },
+  "mounted_packs": [
+    "MapData.pck",
+    "Content.pck"
+  ],
+  "maps": [
+    "br_alamo_2",
+    "br_backwater",
+    "br_cobber",
+    "br_comanchecanyon",
+    "br_coyotebluff",
+    "br_dawnfort",
+    "br_durango",
+    "br_elpaso",
+    "br_farm",
+    "br_ghosttown",
+    "br_hangemhigh",
+    "br_lago",
+    "br_lake",
+    "br_mexico",
+    "br_newtown",
+    "br_nonamecity",
+    "br_santacruz",
+    "br_train",
+    "dm_alamo_2",
+    "dm_backwater",
+    "dm_canyon",
+    "dm_coyotebluff",
+    "dm_dawnfort",
+    "dm_dry",
+    "dm_fort",
+    "dm_ghosttown",
+    "dm_hangemhigh",
+    "dm_lago",
+    "dm_lake",
+    "dm_mine",
+    "dm_newtown",
+    "dm_nonamecity",
+    "dm_sancuchillo",
+    "dm_station",
+    "dm_steamboat",
+    "dm_tillian",
+    "dm_train",
+    "dm_xmas",
+    "du_highnoon",
+    "du_showdown"
+  ],
+  "per_map_required": [
+    {
+      "path": "assets/_restricted_derivatives/map_bundles/{map}.play.mapbundle",
+      "why": "the baked map payload; without it a player waits through BSP conversion"
+    },
+    {
+      "path": "assets/_restricted_derivatives/map_bundles/{map}.play.scene.res",
+      "why": "the bundle's scene half; the reader needs both"
+    },
+    {
+      "path": "assets/_restricted_derivatives/map_bundles/{map}.collision.mapbundle",
+      "why": "what a dedicated server loads. A package has no other route to a world, so a map shipped play-only can be played on somebody else's server and never hosted; map_arena_factory.packaged requires both profiles and the picker disables a map missing either."
+    },
+    {
+      "path": "assets/_restricted_derivatives/map_bundles/{map}.collision.scene.res",
+      "why": "the collision bundle's scene half"
+    },
+    {
+      "path": "assets/_restricted_derivatives/map_navigation/{map}.navgraph",
+      "why": "navgraph_navigation.gd resolves CACHE_DIRECTORY/{map}.navgraph; with no file it installs the navigation that answers no and the bots do not move. The graph is packed into MapData.pck by pack_map_data.gd, not into SmokinGuns.pck (see pack_homes), and this requirement is what refuses a map with no graph: pack_map_data.gd only names it."
+    },
+    {
+      "path": "assets/_restricted_derivatives/map_bundles/{map}.lightgrid",
+      "why": "the map's light grid, written by tools/maps/light_grid_tool.gd. map_light_grid.gd reads it from the BSP and a build ships no BSP, so without this file the first-person gun, placed map models and bullet marks get no map light."
+    }
+  ],
+  "include_filter": [
+    "*.mapbundle",
+    "*.cfg",
+    "*.json",
+    "*.material",
+    "*.gdshaderinc"
+  ],
+  "required_exclusions": [
+    "work/*",
+    "tests/*",
+    "experiments/*",
+    "planning/*",
+    "export_presets.cfg",
+    "scripts/presentation/menu/skins/legacy/*",
+    "assets/_restricted_derivatives/reference_sweep_*",
+    "assets/_restricted_derivatives/original_menu_mockup/*",
+    "assets/_restricted_derivatives/canyon_deathmatch/manifest.json",
+    "assets/_restricted_derivatives/reference_maps/scenarios/*",
+    "assets/_restricted_upstream/*/.asset-origin.json",
+    "tools/content_importer/*",
+    "releases/*",
+    "assets/_restricted_derivatives/canyon_deathmatch/*.png",
+    "assets/_restricted_derivatives/canyon_deathmatch/issue_reports/*",
+    "assets/_restricted_derivatives/sof2/clip_reference.json",
+    "tools/godot/*",
+    "tools/web_poc/*",
+    "assets/_restricted_upstream/sg_pak0/textures/*",
+    "assets/_restricted_upstream/sg_pak0/env/*",
+    "assets/_restricted_upstream/sg_pak0/models/*.tga",
+    "assets/_restricted_upstream/sg_pak0/models/*.jpg",
+    "assets/_restricted_upstream/included_fanpak0/textures/*",
+    "assets/_restricted_upstream/included_fanpak0/models/*.tga",
+    "assets/_restricted_upstream/included_fanpak0/models/*.jpg",
+    "assets/_restricted_upstream/included_fanpak0/models/*.png",
+    "assets/_restricted_upstream/sg_pak0/sound/*.wav",
+    "assets/_restricted_upstream/sg_pak0/music/*.wav",
+    "assets/_restricted_derivatives/weapon_audio/*.ogg",
+    "assets/_restricted_derivatives/music_audio/*.ogg",
+    "assets/_restricted_derivatives/sof2/*",
+    "assets/_restricted_upstream/sof2/*",
+    "scenes/practice/sof2_practice.tscn",
+    "assets/_restricted_derivatives/reference_maps/*.gd",
+    "assets/_restricted_derivatives/reference_maps/addons/*",
+    "assets/_restricted_derivatives/reference_maps/manifest.json",
+    "assets/_restricted_derivatives/reference_maps/entities.cfg",
+    "assets/_restricted_derivatives/reference_maps/static_entity.tscn",
+    "assets/_restricted_derivatives/canyon_deathmatch/static_entity.tscn",
+    "assets/_restricted_derivatives/map_navigation/*"
+  ],
+  "required_exclusions_why": "Development evidence, scratch output and engine editor data never ship. The .ctex, .sample and .oggvorbisstr import copies of original art and audio are excluded because every reader of those lanes gets source bytes (through ContentImage and the content resolver, or AudioStream*.load_from_file for the derivative OGGs) and Content.pck carries the raw files, so a copy in SmokinGuns.pck only adds size. The import copies of fonts, ui, hud, gfx, wqfx, particles and levelshots are deliberately NOT here: loading_screen.gd falls back to the import cache. forbidden_in_packages can only name what is absent from EVERY pack, and Content.pck carries the raw art, so the import copies are guarded by this list and not by a pack scan. The character assets and practice scene are excluded from all packages. canyon_deathmatch/manifest.json, reference_maps/scenarios/* and */.asset-origin.json record absolute paths of the machine that staged them and no build reads them, so they are excluded and forbidden_in_packages rather than declared in host_path_free, which is for files a build does read. tools/content_importer/* is a separate deliverable with its own package and worker pack. reference_maps/*.gd and reference_maps/addons/* are generated map-reader code: a baked bundle load names none of it, and an exported build holds no BSP for a live load to read. `*` crosses folders, so the first string takes the loaders and the addon's scripts as well. The code pack carries NO file of reference_maps/ or map_navigation/, so MapData.pck is the one home of the map list and the graphs: mounted with replace_files=false, the first-mounted pack keeps a path silently, and the pack an importer mounts for the same lane could never supply those paths while this pack held them. entities.cfg and static_entity.tscn are read only by the editor's live import and go nowhere; the .engine.json, .build.json, .spacing.json and .budget*.json files beside the graphs are build by-products nothing reads. canyon_deathmatch/static_entity.tscn is excluded because pack_homes.code_pack_forbidden refuses its .remap and converted .scn exactly as it does the reference_maps copy's; that lane's entities.cfg names it and still ships.",
+  "forbidden_in_packages": [
+    "scripts/presentation/menu/skins/legacy",
+    "original_menu_mockup",
+    "export_presets.cfg",
+    "releases/",
+    "canyon_deathmatch/match-",
+    "canyon_deathmatch/issue_reports",
+    "canyon_deathmatch/manifest.json",
+    "reference_maps/scenarios/",
+    ".asset-origin.json",
+    "tools/content_importer/",
+    ".godot/imported/match-",
+    ".godot/imported/screenshot.png-",
+    "clip_reference.json",
+    "tools/godot/",
+    "assets/_restricted_derivatives/sof2/",
+    "assets/_restricted_upstream/sof2/",
+    "sof2_practice",
+    "reference_maps/addons/",
+    "reference_maps/loaders/",
+    "reference_maps/bsp_test_reader",
+    "reference_maps/bridge_materials"
+  ],
+  "pack_homes": {
+    "_why": [
+      "Which PACK must (and must not) carry a file, for the files a pack mounted LATER could be asked to supply too.",
+      "release_data_pack.gd mounts MapData.pck and Content.pck with replace_files=false, and the engine mounts the executable's own pack (SmokinGuns.pck, the code pack) first. A path that two packs carry is read from the FIRST-mounted pack, silently: load_resource_pack returns true and prints nothing. The map manifest and the navigation graphs are therefore in MapData.pck and the code pack holds no file of either lane, so the legacy MapData.pck and a generation's map pack are alternatives at the same paths.",
+      "forbidden_in_packages cannot say this: it is asked of every pack, and MapData.pck carries these paths on purpose. These lists are asked of one pack each, by audit_pack_assets.py (check_pack_homes) on the staged build and by the release build on the finished packs."
+    ],
+    "code_pack": "SmokinGuns.pck",
+    "data_pack": "MapData.pck",
+    "code_pack_forbidden": [
+      "assets/_restricted_derivatives/reference_maps/",
+      "assets/_restricted_derivatives/map_navigation/",
+      "static_entity.tscn",
+      "static_entity.scn"
+    ],
+    "code_pack_forbidden_why": "Substrings of the code pack's own file table, like forbidden_in_packages. The two lane folders are the property (no file of either lane in the code pack); the last two are what the exporter writes for reference_maps/static_entity.tscn, a .remap in the lane and a converted .scn under .godot/exported/<n>/ that carries no lane path at all. They refuse canyon_deathmatch/static_entity.tscn's pair just the same, which is why required_exclusions names that copy too.",
+    "data_pack_required": [
+      "assets/_restricted_derivatives/reference_maps/manifest.json"
+    ],
+    "data_pack_required_per_map": [
+      "assets/_restricted_derivatives/map_navigation/{map}.navgraph"
+    ],
+    "data_pack_required_why": "Exactly once, and in MapData.pck: the manifest is the map list map_arena.gd, map_arena_factory.gd and map_catalogue_source.gd read (a missing one leaves a catalogue of three box fixtures and no error, or refuses every load with map_arena_runtime_not_prepared), and a map with no graph starts with bots that stand still. The same path in a second pack is a finding too: the earlier-mounted copy would win.",
+    "data_pack_only_under": [
+      {
+        "prefix": "assets/_restricted_derivatives/map_navigation/",
+        "suffix": ".navgraph",
+        "why": "The .engine.json, .build.json, .spacing.json and .budget*.json files a graph build leaves beside the graphs are by-products nothing in the game reads. They go in no pack."
+      }
+    ]
+  },
+  "restricted_lanes": [
+    "assets/_restricted_upstream/sg_pak0",
+    "assets/_restricted_upstream/included_fanpak0",
+    "assets/_restricted_derivatives/map_bundles",
+    "assets/_restricted_derivatives/map_navigation",
+    "assets/_restricted_derivatives/canyon_deathmatch",
+    "assets/_restricted_derivatives/weapon_audio",
+    "assets/_restricted_derivatives/music_audio"
+  ],
+  "asserted_constants": [
+    {
+      "file": "tools/release/pack_map_data.gd",
+      "constant": "BUNDLE_ROOT",
+      "value": "res://assets/_restricted_derivatives/map_bundles",
+      "why": "the map pack walks this root; it must be the lane per_map_required names"
+    },
+    {
+      "file": "tools/release/pack_map_data.gd",
+      "constant": "NAVIGATION_ROOT",
+      "value": "res://assets/_restricted_derivatives/map_navigation",
+      "why": "the map pack takes each map's graph from this folder into MapData.pck; it must be the folder the game reads (navgraph_navigation.gd CACHE_DIRECTORY, asserted below) and the one per_map_required and pack_homes name"
+    },
+    {
+      "file": "tools/release/pack_map_data.gd",
+      "constant": "MANIFEST_PATH",
+      "value": "res://assets/_restricted_derivatives/reference_maps/manifest.json",
+      "why": "the map pack takes the map list from here into MapData.pck; the code pack no longer carries it, so a build whose pack skipped it has no map list at all"
+    },
+    {
+      "file": "scripts/adapters/maps/map_arena.gd",
+      "constant": "RUNTIME_ROOT",
+      "value": "res://assets/_restricted_derivatives/reference_maps",
+      "why": "where the game reads the map list (RUNTIME_ROOT + /manifest.json); MANIFEST_PATH in pack_map_data.gd must sit under it"
+    },
+    {
+      "file": "scripts/adapters/maps/navgraph_navigation.gd",
+      "constant": "CACHE_DIRECTORY",
+      "value": "res://assets/_restricted_derivatives/map_navigation",
+      "why": "where the game looks for a graph at runtime; if it moves, per_map_required is checking the wrong folder"
+    },
+    {
+      "file": "scripts/adapters/release/release_data_pack.gd",
+      "constant": "PACK_NAMES",
+      "value": "MapData.pck, Content.pck",
+      "why": "a pack the build writes and the autoload does not mount is absent with no error"
+    }
+  ],
+  "sites": [
+    {
+      "path": "export_presets.cfg",
+      "owns": "all of SmokinGuns.pck",
+      "relation": "asserted against include_filter and required_exclusions"
+    },
+    {
+      "path": "tools/release/demo_content.json",
+      "owns": "Content.pck",
+      "relation": "independent; its own required flags fail the pack"
+    },
+    {
+      "path": "tools/release/pack_map_data.gd",
+      "owns": "MapData.pck (bundles, light grids, the map manifest and the navigation graphs)",
+      "relation": "asserted via asserted_constants; pack_homes says which pack each of the manifest and the graphs must be in"
+    },
+    {
+      "path": "tools/release/build_release.ps1",
+      "owns": "which maps, what must be absent",
+      "relation": "reads maps and forbidden_in_packages from here"
+    },
+    {
+      "path": "tools/release/preflight_release.ps1",
+      "owns": "the gates",
+      "relation": "reads restricted_lanes, maps and per_map_required from here"
+    },
+    {
+      "path": "tools/release/audit_pack_assets.py",
+      "owns": "what a finished build lacks, and whether it names the machine that built it",
+      "relation": "reads maps, per_map_required, asset_audit and host_path_free (forbidden_patterns, known_offenders) from here"
+    }
+  ],
+  "host_path_free": {
+    "_why": "Files that ship inside a package and are READ BY PATH at runtime, which must therefore contain no path belonging to the machine that built them. An absolute path resolves on the build machine and nowhere else, so running the build there cannot show the fault: every map would be refused on any other machine while every gate passes here.",
+    "files": [
+      "assets/_restricted_derivatives/reference_maps/manifest.json"
+    ],
+    "forbidden_patterns": [
+      "(?<![A-Za-z])[A-Za-z]:[\\\\/]",
+      "\\\\\\\\[A-Za-z0-9_.-]+\\\\"
+    ],
+    "_forbidden_patterns_why": "The lookbehind is not decoration. Without it the drive-letter pattern matches the last letter of the scheme, its colon and its first slash in every res:// path. A drive letter is a single letter with no letter before it. Do not quote example paths here: this file ships (asset_audit.gd reads its map list from SmokinGuns.pck) and is swept like every other file.",
+    "_sweep_why": "`files` above is a list, and a list finds only what somebody thought of, so the finished build is swept as well. tools/release/audit_pack_assets.py (static layer) reads EVERY file of every pack and applies forbidden_patterns: to the decoded strings, keys and values, of anything that parses as JSON and of the JSON chunk of every GLB, and to the raw text of every other text file. Decoded, because in JSON a backslash is written twice, so the raw text of a relative Windows path matches the UNC pattern. Binary files are counted as not swept. With no forbidden_patterns the audit exits 2 instead of passing.",
+    "known_offenders": [
+      {
+        "path": "assets/_restricted_derivatives/asset_catalogue/glb/*.glb",
+        "files": 193,
+        "per_file": 1,
+        "owner": "content importer",
+        "why": "A catalogue GLB written by tools/asset_catalogue/export_glb.py carries extras.source_payload as the path of the payload it was exported from. No script under scripts/ reads the field, and the content importer's models module rewrites it (glb.rewrite_source_payload)."
+      }
+    ],
+    "_known_offenders_why": "A file the sweep finds that is known and not yet fixed is listed here with its reason and what fixes it, instead of blocking every build until it is fixed. It is a ratchet, not an exemption. `path` is matched against the file's name in the pack (`*` crosses folders, case matters); `files` is how many offending files the row covers and `per_file` the most machine paths any one of them may hold. The build fails when a matched file holds more than per_file, when more files match than `files` (a new one), and when fewer match than `files` (one was fixed: lower the row, or delete it at zero), so a row cannot outlive what it describes. A file no row matches fails as before, a GLB that cannot be read is never covered, and a malformed row stops the audit with exit 2."
+  },
+  "asset_audit": {
+    "_why": [
+      "The asset completeness gate: tools/release/audit_pack_assets.py (Layer 1, static, reads only the three packs of a staged build) and scripts/runtime/asset_audit.gd (Layer 2, runs the exported exe and loads every map).",
+      "Almost everything the static layer checks is DERIVED, not listed: per_map_required above, the catalogue index and manifest named by demo_content.json, every complete file path literal in scripts/, scenes/ and tools/maps, every directory constant (must hold at least one file in the build) and every res:// asset a shipped JSON names. Which reader a literal belongs to - raw bytes (Image.load_from_file, FileAccess, ...) or ResourceLoader - is read off the asking script, so an .import-only hit fails for a raw reader.",
+      "What follows is only what cannot be derived, each row with its reason. A row here that is not true any more must be deleted: the audit prints how many literals it ignored, and a stale row costs coverage, not a failure."
+    ],
+    "ignore_literals": [
+      {
+        "path": "assets/_restricted_derivatives/map_tester/catalog.json",
+        "why": "reference_maps/manifest.json names map source files (bsp_path, tex_path, catalog_path) so a checkout can bake a map. A baked map needs no source to play (ArenaFactory.packaged asks only for the bundle), so these are absent from a package by design."
+      },
+      {
+        "path": "assets/_restricted_derivatives/reference_maps/entities.cfg",
+        "why": "reference_maps/manifest.json (MapData.pck) lists it in `dependencies`, the live path's hashed inputs. map_arena.gd checks those only when OS.has_feature(\"editor\"), and MapBundleFormat.pipeline_key hashes the listed string and sha256 rather than the file, so a build never opens it."
+      }
+    ],
+    "ignore_directories": [
+      {
+        "path": "res://scripts/presentation/menu/skins",
+        "why": "The only skin under it is `legacy`, whose every path points into a restricted lane. It is forbidden_in_packages above, so the folder is empty in a build on purpose."
+      },
+      {
+        "path": "res://assets/_restricted_derivatives/asset_catalogue/turntables",
+        "why": "Developer-only: asset_catalogue_browser.gd renders turntable captures; nothing in a match opens them and the exporter's size exclusions leave them out."
+      }
+    ],
+    "runtime_ignore_events": [
+      "Loaded resource as image file, this will not work on export"
+    ],
+    "runtime_ignore_events_why": "Layer 2 compares the exported build's diagnostics with the checkout's. The engine warns every time Image.load_from_file reads a path that also has an import sidecar, and whether it warns depends on which side has the sidecar; the warning is about how the file was read, never about a file being absent, so it is dropped from both sides. Every other warning, error and missing-asset print is compared.",
+    "tables": [
+      {
+        "file": "assets/_restricted_derivatives/weapon_audio/manifest.json",
+        "list_key": "entries",
+        "fields": [{"name": "derivative_path", "root": "assets/_restricted_derivatives/weapon_audio"}],
+        "why": "private_weapon_audio.gd plays the verified source .wav in every mode and falls back to the .ogg derivatives named here outside installed mode; the playtest bank configures from this manifest and the derivatives are read as raw bytes, so Content.pck must carry each one."
+      },
+      {
+        "file": "assets/_restricted_derivatives/music_audio/manifest.json",
+        "list_key": "entries",
+        "fields": [{"name": "derivative_path", "root": "assets/_restricted_derivatives/music_audio"}],
+        "why": "private_music_audio.gd plays the .ogg derivatives named here; the source .wav files it also lists are not shipped and not read."
+      },
+      {
+        "file": "scripts/domain/weapons/data/private_sound_sources.json",
+        "list_key": "entries",
+        "fields": [{"name": "source_path", "root": "assets/_restricted_upstream/sg_pak0"}],
+        "why": "The weapon sound bank's own source table (scope, dynamite, gatling, reload, no-ammo, impact sounds). Scripts name these sounds by game-relative name and never join a lane to them, so the literal scan skips them; this is the table the bank actually reads."
+      }
+    ],
+    "name_files": [
+      {
+        "file": "scripts/domain/items/item_catalogue.gd",
+        "root": "res://assets/_restricted_upstream/sg_pak0/",
+        "why": "Its hud/weapons/*.tga icon names are joined to the sg_pak0 root by consumers in other files (buy menu, kill feed), so nothing in this file says which lane they belong to."
+      },
+      {
+        "file": "scripts/presentation/menu/menu_system_demo.gd",
+        "root": "res://assets/_restricted_upstream/sg_pak0/",
+        "why": "Its menu sound names are joined to the sg_pak0 root by the menu audio adapter, not here."
+      }
+    ]
+  },
+  "installed_route": {
+    "_why": "The inputs of `audit_pack_assets.py installed`, the release gate of a build that ships NO original game data: SmokinGuns.exe, SmokinGuns.pck (code only) and the importer package SmokinGunsContent/. Every other key of this file describes the legacy build, whose gate asks that original data IS in MapData.pck and Content.pck; this one asks the opposite, of the finished files and not of filter strings (the editor rewrites the filters whenever anyone opens the Export dialog). Nothing outside `installed` reads it, and no other key is read by it except forbidden_in_packages and host_path_free.forbidden_patterns, which it reuses unchanged. `packs` and `executable` are what must be in the build folder; `absent_files` are what must not be (a stale MapData.pck or Content.pck beside the exe is original data on the way out), and any other *.pck at the top level is a finding too. `forbidden_in_every_pack` are the two asset lanes, matched against every entry name of every listed pack. `max_code_pack_bytes` is a backstop for the case where a lane gets in under a name nobody listed: 16 MiB leaves ample room for scripts and scenes, while one asset lane is hundreds of megabytes. Raise it in the commit that makes the pack grow, with the new measurement in the message; do not raise it to make a red build pass. `package` describes SmokinGunsContent/. The launcher and manifest.json must exist and the declared launcher kind must be rust-native. Each package file must have a manifest row with its size and SHA-256. Python payloads and the original or derived game-data formats in `forbidden_extensions` are checked against both the manifest and the files on disk. The worker pack is the only .pck allowed in the package. `required_licenses` lists the native dependencies archive, vendored parser, Godot worker, and Smokin' Guns notices and licenses that must be in licenses/ and nonempty. `licenses_for_files` can add notices required by specific files.",
+    "packs": ["SmokinGuns.pck"],
+    "executable": "SmokinGuns.exe",
+    "absent_files": ["MapData.pck", "Content.pck"],
+    "forbidden_in_every_pack": ["assets/_restricted_upstream/", "assets/_restricted_derivatives/"],
+    "max_code_pack_bytes": 16777216,
+    "packed_store": {
+      "_why": "The ONE allowance of the release build's -PackStore option, in which an already-imported content store travels in the release folder. It is read only when that option is given; without it a `folder` entry in a build is refused like any other stray entry. With it, the build folder and the zip may also hold `launcher` (a file at the root that starts the game with --content-store on the packed folder) and everything under `folder`, whose files are of the formats forbidden everywhere else (that is what a store is), so nothing under `folder` is asked the forbidden-format, lane-path, stray-pack or active.json questions. What is asked of it instead: its top-level entries are exactly `entries`, every `required` path exists, there is one generation, and the bundled importer's `verify` and a game start on it pass before the zip is written. A packed store holds converted original game content, which this option does not clear for distribution. `path_limit_chars` is the longest absolute path the importer and the Windows APIs it uses accept (generation.MAX_PATH_CHARS, V1_CONTRACT section 12).",
+      "folder": "content",
+      "launcher": "Play.cmd",
+      "entries": ["active.json", "generations", "leases"],
+      "required": ["active.json"],
+      "path_limit_chars": 259
+    },
+    "package": {
+      "folder": "SmokinGunsContent",
+      "launcher": "SmokinGunsContent.exe",
+      "launcher_kind": "rust-native",
+      "forbidden_extensions": [".pk3", ".bsp", ".aas", ".md3", ".tga", ".jpg", ".jpeg", ".wav", ".ogg", ".pcx", ".mapbundle", ".navgraph", ".lightgrid", ".mapvis"],
+      "allowed_pck": ["runtime/godot/sg-content-worker.pck"],
+      "required_licenses": [
+        "TECH3BSP-LICENSE.txt",
+        "GODOT-LICENSE.txt",
+        "GODOT-COPYRIGHT.txt",
+        "RUST-NOTICES.zip",
+        "SMOKINGUNS-NOTICE.txt",
+        "SMOKINGUNS-LICENSE.txt"
+      ]
+    }
+  },
+  "source_archive": {
+    "_why": "Every release carries its corresponding source: a build carries logic ported from the Smokin' Guns 1.1 sources under GPL-2.0-or-later, so the archive beside the build is what a recipient of the zip can use without any repository (GPL-2.0 section 3). The release build writes it with `git archive --format=zip` of the build's commit into `folder`/`name`, where {commit} is the short commit version.json records and {dirty} is '-dirty' for a build stamped -dirty: that archive is the COMMITTED tree at that commit, not the uncommitted files the build was made from, and the readme says so. Every entry starts with `prefix`. The archive excludes the asset lanes, licensed inputs and scratch paths even if tracked. The build then opens the archive and refuses it (exit 4) when an entry, prefix removed, starts with one of `forbidden_entry_prefixes` or one of `required_entries` is absent, and refuses (exit 3) when git cannot write it or it is larger than `max_bytes`. Its size and SHA-256 are recorded in version.json (`source_archive`). The pre-zip check and zip scan of the Installed route accept the top-level `folder` and require it to hold exactly one file, named as declared; a zip without it is refused.",
+    "folder": "source",
+    "name": "smoking-source-{commit}{dirty}.zip",
+    "prefix": "smoking-source-{commit}/",
+    "excluded_paths": ["assets/_restricted_upstream", "assets/_restricted_derivatives", "assets/licensed", "work"],
+    "forbidden_entry_prefixes": ["assets/_restricted_upstream/", "assets/_restricted_derivatives/", "assets/licensed/", "work/", ".godot/", "tools/godot/"],
+    "required_entries": ["project.godot", "scripts/"],
+    "max_bytes": 157286400
+  }
+}

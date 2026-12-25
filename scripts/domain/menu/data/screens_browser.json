@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "_comment": [
+    "What differs on the menu's screens inside a web page, applied by scripts/domain/menu/menu_overlay.gd",
+    "after screens.json is read. A row is either hidden or has some of its words replaced. Hidden rows",
+    "are those a page has no say in (window size, vertical sync) or whose artwork the page never gets."
+  ],
+  "screens": {
+    "main": {"rows": {"quit": {"label": "Leave the game"}}},
+    "multiplayer": {"rows": {
+      "create": {"unavailable": "A web page cannot run a server. The installed game can."}
+    }},
+    "join": {
+      "subtitle": "Play with others",
+      "rows": {
+        "servers": {"unavailable": "", "label": "Servers"}
+      }
+    },
+    "graphics": {"rows": {
+      "resolution": {"hide": true},
+      "vsync": {"hide": true},
+      "lighting": {"hide": true},
+      "fullscreen": {"short_help": "Use the whole screen. F11 does the same at any time."}
+    }},
+    "quit_confirm": {
+      "title": "Leave",
+      "subtitle": "Go back to the first page?",
+      "rows": {"quit": {"label": "Leave"}}
+    }
+  }
+}

@@ -1,0 +1,27 @@
+[package]
+name = "sg-launch"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+flate2 = { version = "1.1", default-features = false, features = ["zlib-ng"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+windows-sys = { version = "0.61.2", features = ["Win32_Networking_WinHttp", "Win32_UI_Shell", "Win32_System_SystemInformation", "Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_System_Threading", "Win32_Security", "Win32_Storage_Compression", "Win32_System_Registry", "Win32_System_LibraryLoader", "Win32_UI_Controls", "Win32_Graphics_Gdi", "Wdk_Foundation", "Wdk_Storage_FileSystem", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_UI_Input_KeyboardAndMouse"] }
+windows = { version = "0.62.2", features = ["Win32_Foundation","Win32_System_Com","Win32_UI_Shell","Win32_Storage_FileSystem","Win32_UI_Shell_Common","Win32_UI_WindowsAndMessaging"] }
+
+[build-dependencies]
+serde_json = "1"
+
+[profile.release]
+strip = true
+lto = true
+opt-level = "s"
+panic = "abort"
+overflow-checks = true
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
