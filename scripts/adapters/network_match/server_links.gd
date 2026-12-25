@@ -167,13 +167,13 @@ func _link_of(peer_id: int) -> Link:
 
 ## ENet is given its bound when it opens; a WebSocket listener has none of its own.
 func _bound_sockets(link: Link) -> void:
-	if link.peer is WebSocketMultiplayerPeer:
+	if WebSocketLink.carries(link.peer):
 		var taken: int = link.api.get_peers().size() + link.api.get_authenticating_peers().size()
 		link.peer.refuse_new_connections = taken >= _max_sockets
 
 
 func _last_word_seconds(link: Link) -> float:
-	return WebSocketLink.LAST_WORD_SECONDS if link.peer is WebSocketMultiplayerPeer else 0.0
+	return WebSocketLink.LAST_WORD_SECONDS if WebSocketLink.carries(link.peer) else 0.0
 
 
 func _after(seconds: float, step: Callable) -> void:

@@ -856,7 +856,7 @@
       "target": "scripts/adapters/network_match/remote_command_provider.gd"
     },
     {
-      "sha256": "87ac406157d51f8d2f662cda418b9cd68ddda9f411daa51ae287d5993853b1c3",
+      "sha256": "79567eb81c813ffaa31def19f2be9e0112a99d1582dce256a06609ba4b4f0678",
       "source": "scripts/adapters/network_match/server_links.gd",
       "target": "scripts/adapters/network_match/server_links.gd"
     },
@@ -881,7 +881,7 @@
       "target": "scripts/adapters/network_match/vote_codec.gd"
     },
     {
-      "sha256": "7e36c143f7d3d947c52e7d4ba69974d18d02be0b213e9a540f393a083a496371",
+      "sha256": "e275dc71f6b0c415a3b143c5d99e950448c88ba6d2583859a5e7aa5763102497",
       "source": "scripts/adapters/network_match/web_socket_link.gd",
       "target": "scripts/adapters/network_match/web_socket_link.gd"
     },
@@ -5975,6 +5975,6 @@
       "target": "release_art/title/title.png"
     }
   ],
-  "source_commit": "ea4ad0bcd574abb504b3f76357cdd4accc798514",
+  "source_commit": "3527a459478249b677f2118a2ed84d5bd0b0961f",
   "version": 1
 }
