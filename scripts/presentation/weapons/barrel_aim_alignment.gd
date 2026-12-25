@@ -1,10 +1,7 @@
 extends RefCounted
-## V2 free-aim model posing: the aim vector drives the gun model, so the drawn barrel
-## direction is the shooting direction. Rotates the authored pose about the holder's
-## anchor so the weapon's forward axis lies on the free-aim vector.
-##
-## Presentation only. The host owns the shot ray and reads the same aim vector, so
-## barrel and shot agree by construction.
+## Rotates the authored gun pose about the holder's anchor so the weapon's forward axis lies on
+## the free-aim vector. Presentation only: the host owns the shot ray and reads the same vector.
+## A view given the simulated aim pose draws that pose instead of this one.
 
 ## Source MD3 tags point along their local +X.
 const FORWARD_AXIS := Vector3.RIGHT

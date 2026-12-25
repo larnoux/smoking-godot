@@ -1,10 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Source-informed adaptation of Smokin' Guns v1.1 CG_ScanForCrosshairEntity at revision
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# Original notices: Copyright (C) 1999-2005 Id Software, Inc.;
-# Copyright (C) 2000-2003 Iron Claw Interactive;
-# Copyright (C) 2005-2010 Smokin' Guns.
-# Distributed under GPL-2.0-or-later, WITHOUT ANY WARRANTY.
+# 633725a6276cf2ab1be878d37fde0c953e79668a. Distributed under
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## What is under the reticle (`CG_ScanForCrosshairEntity`, `cg_draw.c:2893-2964`), and the
 ## test that turns a teammate on it into the friend crosshair. Answered fresh every frame.

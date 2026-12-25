@@ -1,7 +1,7 @@
 extends Resource
-## One shipped splat table as a .res, because an export cannot read work/ or a raw .bin. Written only by
-## tools/smoke/pack_splat_tables.gd. Provenance: the project's own simulation (tools/smoke/muzzle_puff_sim.py), fitted
-## by its own tool; derived from no game data.
+## One shipped splat table as a .res, because an export cannot read work/ or a raw .bin. Written
+## only by tools/smoke/pack_splat_tables.gd, from a fit of the project's own simulation
+## (tools/smoke/muzzle_puff_sim.py); derived from no game data.
 
 ## The fit's index, plus "encoding": "rgbah" and the sha256 of the float32 table the halves were made from.
 @export var meta: Dictionary = {}

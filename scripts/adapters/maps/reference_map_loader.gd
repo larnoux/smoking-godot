@@ -1,7 +1,6 @@
-## A `map_arena.gd` pinned to the capture profile, for matched-view reference captures:
-## the map drawn the way the original's renderer draws it. Generated per-map subclasses
-## in the private lane set `map_id`, so the capture tool's `load_into(parent) -> String`
-## contract holds without the tool learning about maps.
+## A `map_arena.gd` pinned to the capture profile, which draws the map as the original's renderer does.
+## Generated per-map subclasses in the private lane set `map_id`, so the capture tool needs only
+## `load_into(parent) -> String` and knows nothing about maps.
 extends "res://scripts/adapters/maps/map_arena.gd"
 
 ## Tools and suites match on "reference_map_..." errors.

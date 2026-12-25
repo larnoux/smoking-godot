@@ -1,12 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived orchestration: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a; code/game/g_cmds.c Cmd_DropWeapon_f
-# (2419-2466), g_items.c Touch_Item (677-735) and G_RunItem (1310-1378),
-# g_active.c ClientThink's touch pass (258-424).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive.
-# Copyright (C) 2005-2012 Smokin' Guns.
-# GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Source-derived orchestration: Smokin' Guns v1.1, 633725a6276cf2ab1be878d37fde0c953e79668a;
+# code/game/g_cmds.c Cmd_DropWeapon_f (2419-2466), g_items.c Touch_Item (677-735) and G_RunItem
+# (1310-1378), g_active.c ClientThink's touch pass (258-424).
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## World items of a match: drops, the touch pass, the item clock and the flights' world trace.
 

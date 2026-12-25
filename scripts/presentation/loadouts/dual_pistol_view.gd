@@ -1,12 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-informed presentation adaptation: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/cgame/cg_weapons.c CG_RegisterWeapon and
-# CG_AddPlayerWeapon, especially lines 731-742, 1620-1647, 1703-1733,
-# and 1780-1786. Original source notices: Copyright (C) 1999-2005 Id
-# Software, Inc.; Copyright (C) 2000-2003 Iron Claw Interactive;
-# Copyright (C) 2005-2012 Smokin' Guns. Distributed under GPL-2.0-or-later,
-# WITHOUT ANY WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_weapons.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
 ## Observer-only first-person view of two physical pistols. The hands share one idle timer,
 ## as the original's one `stats[IDLE_TIMER]` (bg_pmove.c:3361-3364).

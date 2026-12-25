@@ -1,28 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived domain logic: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/game/g_combat.c:944-1000 (player_die fall-off check and
-# death event), 1236-1277 and 1373-1414 (G_LocationDamage direction and death
-# clip); code/game/g_client.c:792-839 (CopyToBodyQue hold clips);
-# code/cgame/cg_main.c:1003-1015 and cg_event.c:1885-1898 (death sounds);
-# code/cgame/cg_players.c:3644-3835 (client fall-off slide and landing);
-# code/game/bg_public.h:102 (FALLOFF_RANGE), 1491-1512 (hit locations);
-# code/game/bg_misc.c:2612-2616 (TR_GRAVITY_LOW2).
-# Original source notices:
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or (at your option) later.
-# Distributed WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU GPL for details.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_combat.c,
+# g_client.c, cg_main.c, cg_event.c, cg_players.c, bg_public.h, bg_misc.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
-## Which death clip a body plays, whether it falls off a ledge, and which clip it then
-## holds, as Smokin' Guns decides them; the caller supplies the one physics probe.
-## The death clip is `lasthurt_anim`, which ClientSpawn's memset (g_client.c:1902/1918)
-## resets to BOTH_DEATH_DEFAULT: a death with no location (a fall, drowning, explosion)
-## plays the last located hit's clip of this life. The caller keeps it per participant.
-## Source space: Quake units, Z up, yaw in degrees.
+## Which death clip a body plays, whether it falls off a ledge, and the clip it then holds. Source
+## space: Quake units, Z up, yaw in degrees. The caller supplies the physics probe and keeps each
+## participant's last located hit's clip, which a death with no location plays, until they respawn.
 
 const AnimConfig = preload("res://scripts/domain/characters/animation_config.gd")
 const DeathRecord = preload("res://scripts/domain/death/death_record.gd")

@@ -1,20 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived spectator view: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a,
-#   code/game/g_active.c 532-650 (SpectatorThink: PM_SPECTATOR, ps.speed = 400,
-#     tracemask MASK_PLAYERSOLID & ~CONTENTS_BODY, the attack-button press edge),
-#   code/game/g_active.c 724-734 (the upmove press edge that leaves a follow, and
-#     client->oldupmove, the latch it is measured against),
-#   code/game/g_active.c 1887-1950 (SpectatorClientEndFrame: SPECTATOR_FOLLOW
-#     takes the followed client's whole playerState and adds PMF_FOLLOW),
-#   code/game/bg_pmove.c 3929-3933 (PM_SPECTATOR -> PM_CheckDuck + PM_FlyMove),
-#   code/game/bg_pmove.c 760-792 (PM_FlyMove: friction, PM_CmdScale, accelerate,
-#     PM_StepSlideMove(qfalse)), 463-484 (PM_CmdScale),
-#   code/game/bg_slidemove.c 46-170 and bg_local.h:45 (the four-bump slide, OVERCLIP),
-#   code/game/bg_public.h 142-149 (MINS_Z, MAXS_Z, DEFAULT_VIEWHEIGHT),
-#   code/game/bg_misc.c 31-32 (playerMins/playerMaxs).
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_active.c,
+# bg_pmove.c, bg_slidemove.c, bg_local.h, bg_public.h, bg_misc.c.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2012 Smokin' Guns. GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Free flight collides with the world but passes through bodies. Restore the host camera
 ## on end. Convert external metres and radians to legacy units inside the camera.

@@ -1,17 +1,13 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived environment/turbulence coordinates: SG 1.1 633725a6276cf2ab1be878d37fde0c953e79668a,
-# code/renderer/tr_shade_calc.c. Lit environment water and its deforms: same revision,
-# tr_shader.c (ParseStage, ParseDeform, CollapseMultitexture), tr_shade_calc.c
-# (RB_CalcDeformNormals, RB_CalcDeformVertexes), tr_noise.c (R_NoiseGet4f), tr_image.c
-# (R_SetColorMappings). Filter-then-add water: same revision, tr_shader.c (ParseStage),
-# tr_shade.c (ComputeTexCoords, RB_DeformTessGeometry). Copyright 1999-2005 Id Software; 2000-2003 Iron Claw;
-# 2005-2012 Smokin' Guns. GNU GPL version 2 or later; without warranty.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): tr_shade_calc.c,
+# tr_shader.c, tr_noise.c, tr_image.c, tr_shade.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive; 2005-2012 Smokin'
+# Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 class_name MapTransparentStages
 extends RefCounted
-## Narrow Q3 stage translation for the BSP presentation path: additive environment
-## glass, Canyon's two-stage water, the lake maps' lit environment water (environment
-## added, then `$lightmap` multiplying the frame), alamo_2's fountain water (a filter
-## stage, then an added one), and any other all-additive stack.
+## Translates the original's transparent stage stacks to materials: environment glass, three water
+## recipes and any all-additive stack. In the lit water the lightmap multiplies the whole frame
+## after the add, not just the water.
 
 const AdditiveStages = preload("res://scripts/presentation/maps/map_additive_stages.gd")
 const ByteOutput = preload("res://scripts/presentation/maps/map_byte_output.gd")

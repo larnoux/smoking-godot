@@ -1,9 +1,7 @@
 extends RefCounted
-## Replaces every brush's convex hull with a two-sided trimesh of its own faces: Godot's
-## `body_test_motion` stops reporting some `ConvexPolygonShape3D` hulls that every other
-## query still sees, and the player falls through the floor. A trimesh has no inside, so
-## depenetration is given up. Faces are recovered from the engine's own hull edges by
-## rotational order, never by fitting planes.
+## Replaces each solid brush's convex hull with a two-sided trimesh of its faces, because Godot's
+## `body_test_motion` misses some convex hulls and the player falls through. A trimesh has no inside, so
+## nothing is pushed out of it. Faces come from the engine's own hull edges, never from fitted planes.
 
 ## Set on a root already processed, so the tree is not walked twice.
 const SURFACED_META := &"brush_hulls_surfaced"

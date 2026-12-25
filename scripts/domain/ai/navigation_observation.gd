@@ -1,10 +1,7 @@
 extends "res://scripts/domain/ai/bot_observation.gd"
-## The observation a bot policy decides on, contract version 14. Every field is something the bot could see, hear or
-## feel, or map, mode or delayed team knowledge; none is the position of an enemy the bot has not perceived. A contact
-## carries no identity and is not enough to aim at: only a target the bot has fully noticed arrives as `visible_enemy`.
-## Each later field has an inert default, so a host that does not fill it gets the bot it had without it. A field of
-## something absent (no enemy in view, no contact, no offer, no assignment) must hold its default or the observation
-## is refused.
+## What a bot policy decides on: only what the bot could perceive, or map, mode or delayed team
+## knowledge, never an unperceived enemy's position. A new field needs an inert default, and a field
+## of something absent must hold its default, or `validation_error` refuses the observation.
 
 const MovementSettings = preload("res://scripts/domain/movement/movement_settings.gd")
 

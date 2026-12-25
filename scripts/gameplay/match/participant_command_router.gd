@@ -1,10 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## Which source answers for a seat's command, and the numbering of what it answers. Owns the
-## provider table, the precedence between the sources, the two sequence numbers and the slot
-## for the host's local input; no movement, rules, RNG, perception or UI, and reads no device.
-## A source that answers null ends the seat's turn with no step; nothing here turns null into
-## an empty command.
+## Chooses which source answers for a seat's command and numbers the answer. It holds no movement,
+## rules, RNG, perception or UI, and reads no device. A null answer ends the seat's turn with no
+## step: never turn it into an empty command.
 
 const Command = preload("res://scripts/domain/participants/participant_command.gd")
 const CommandClock = preload("res://scripts/domain/participants/command_clock.gd")

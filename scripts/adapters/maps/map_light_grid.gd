@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived light grid: SG 1.1 633725a6276cf2ab1be878d37fde0c953e79668a,
-# code/renderer/tr_bsp.c:1649-1688 (R_LoadLightGrid), 1701-1703 and 1762-1765
-# (default and worldspawn `gridsize`), code/renderer/tr_light.c:127-230
-# (R_SetupEntityLightingGrid) and 283-370 (R_SetupEntityLighting). Copyright
-# 1999-2005 Id Software; 2005-2012 Smokin' Guns. GNU GPL version 2 or later; without
-# warranty.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): tr_bsp.c, tr_light.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2005-2012 Smokin' Guns. GPL version 2 or later,
+# WITHOUT ANY WARRANTY.
 extends RefCounted
-## The map's light grid, sampled the way the original lights a model: every entity
-## that is not part of the world (players, their weapons, items) takes an ambient
-## colour and one directed light from the grid cell around its lighting origin,
-## blended over the eight surrounding cells. The world itself is lightmapped and
-## never reads this.
-##
-## Values come back as the original's 0-255 bytes divided by 255, which is how the
-## map's own materials use their lightmaps, so a model and the floor under it agree.
+## Samples the map's light grid as the original lights players, weapons and items: an ambient colour
+## and one directed light, blended over eight cells. The lightmapped world never reads it. Values are
+## the original's bytes divided by 255, as the map materials use lightmaps, so model and floor agree.
 
 const TaggedFile = preload("res://scripts/adapters/files/tagged_file.gd")
 const SourceAxes = preload("res://scripts/domain/space/source_axes.gd")

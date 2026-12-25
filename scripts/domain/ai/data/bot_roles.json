@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "_about": "Bot team role quotas (AI-BEHAV-001 S5, GP-0019 section 6). Per mode and side: the roles a team is dealt at round start. A role's min is how many bots must hold it while the team is big enough (filled first, in table order); the bots left over draw a role by weight. Everything in the bank_robbery rows is the Bank Robbery bot invention of ADR 0015 and has no original to match. The weights are placeholders from GP-0019 section 7, to tune in play.",
+  "_about": "Bot team role quotas. Per mode and side: the roles a team is dealt at round start. A role's min is how many bots must hold it while the team is big enough (filled first, in table order); the bots left over draw a role by weight. The weights are placeholders to tune in play.",
   "modes": {
     "bank_robbery": {
-      "_about": "Port invention (ADR 0015): Smokin' Guns 1.1 has no Bank Robbery bot objectives.",
+      "_about": "An invention of the port: Smokin' Guns 1.1 has no Bank Robbery bot objectives.",
       "defenders": {
         "roles": [
           {"role": "guard_bag", "min": 1, "weight": 40},

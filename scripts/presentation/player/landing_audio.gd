@@ -1,12 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-informed presentation: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/cgame/cg_event.c:820-927 (EV_FALL_*, SMOKINGUNS branch),
-# cg_main.c:965 (landSound), cg_players.c:28-46, 56-75, 1096-1123 (CG_CustomSound and
-# the male/female voice folder), cg_players.c:324-379 (the `sex` of animation.cfg),
-# code/client/snd_dma.c:527-536 (the same sound on the same entity within 50 ms).
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_event.c, cg_main.c,
+# cg_players.c, snd_dma.c.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2012 Smokin' Guns. GNU GPL version 2 or (at your option) later; WITHOUT ANY WARRANTY.
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
 ## Use the server's landing tier (cg_event.c:820-927) and play local landings without position.
 ## Suppress only same-entity repeats of the same sound within 50 ms (snd_dma.c:527-536).

@@ -1,13 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived angle/vector helpers: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/qcommon/q_math.c
-# (RotateVectorAroundVector 315-344, vectoangles 432-470, AngleNormalize360/180
-# 650-670, AnglesNormalize180 673-686, AngleVectors 1004-1036) and
-# code/game/g_hit.c RotateDirection (41-49).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): q_math.c, g_hit.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## The q_math routines the hit model is built on, ported verbatim. Source space: +X forward,
 ## +Y left, Z up; degrees as (PITCH, YAW, ROLL), positive pitch looking down. The C code uses

@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## The original's spawn choosers (`SelectRandomFurthestSpawnPoint`, the initial and team
-## variants) and the buy-zone test, pure: a random roll into the furthest half, then 700
-## units of separation (`g_client.c:224-506`). Physical proof is `map_spawn_probe.gd`'s and
-## arrives as `proven`. Distances in metres, 32 source units each.
+## The original's spawn choosers (`g_client.c:224-506`) and buy-zone test, pure. Whether a body fits
+## a start is `map_spawn_probe.gd`'s question, not asked here. Distances are in metres, 32 source
+## units each, except in `in_buy_zone`, which takes source units.
 
 ## `G_IsAnyClientWithinRadius(spot->s.origin, 700, ignoreTeam)`, g_client.c:373, 389.
 const SEPARATION_METRES: float = 700.0 / 32.0

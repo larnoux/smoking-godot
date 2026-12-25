@@ -1,11 +1,7 @@
 extends RefCounted
-## Where decals may land, kept between impacts so a mark costs only the triangles under
-## it: the mesh instances under the roots (one walk, then `node_added`), a per-mesh sparse
-## grid of triangles in the mesh's own space (so a moving door keeps a valid grid), and a
-## world grid of the map's static meshes by bounds. Presentation only.
-##
-## Actors, cameras, rigid bodies and skinned meshes are skipped: `surface_get_arrays`
-## returns their rest pose, not where they are.
+## Where decals may land, cached so a mark costs only the triangles under it. Presentation only.
+## Triangle grids are in mesh space, so a moving door's stays valid. Actors, cameras, rigid bodies
+## and skinned meshes are skipped: `surface_get_arrays` gives their rest pose, not where they are.
 
 ## Cells along the longest axis of a mesh's bounds.
 const GRID_CELLS := 96

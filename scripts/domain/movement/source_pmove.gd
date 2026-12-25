@@ -1,10 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Translated from the Smokin' Guns 1.1 game module, tag v1.1 (GPL-2.0-or-later):
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
-# Files: code/game/bg_pmove.c, code/game/bg_slidemove.c, code/game/bg_local.h,
-# code/game/bg_public.h, code/qcommon/q_math.c. Line numbers below are those of that tree.
+# Translated from the Smokin' Guns 1.1 game module, tag v1.1:
+# code/game/bg_pmove.c, code/game/bg_slidemove.c, code/game/bg_local.h, code/game/bg_public.h,
+# code/qcommon/q_math.c. Line numbers below are those of that tree.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive; 2005-2010 Smokin'
+# Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 ## PmoveSingle for a living player on foot, in the original's units, through a caller's
 ## `world.trace(start, end, mins, maxs) -> Trace`. Every float the C code stores is rounded to 32 bits.
 extends RefCounted

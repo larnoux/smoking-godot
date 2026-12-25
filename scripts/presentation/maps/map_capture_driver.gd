@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends "res://scripts/adapters/maps/map_load_extension.gd"
-## What a reference capture does to a map that a match does not: it writes the process-wide
-## byte-output switch, draws the pickups the original spawns, and poses the movers and doors
-## where the original's server had them at a recorded level time.
-## The views are a `map_dressing.gd`'s, so a capture sees the views a match sees. Reads only
-## the arena's public members, and holds the arena weakly: the arena owns the driver.
-## The state the mover and door rules act on is the capture's alone; a match builds none.
+## Adds to a map load what only a reference capture needs: the byte-output switch, the pickups, and
+## movers and doors posed at a recorded level time. The views are `map_dressing.gd`'s, as in a match.
+## Reads only the arena's public members, and holds the arena weakly: the arena owns the driver.
 
 const MapArena = preload("res://scripts/adapters/maps/map_arena.gd")
 const MapLoadProfile = preload("res://scripts/adapters/maps/map_load_profile.gd")

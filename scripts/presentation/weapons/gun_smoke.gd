@@ -1,15 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived: Smokin' Guns v1.1, 633725a6276cf2ab1be878d37fde0c953e79668a,
-# code/cgame/cg_weapons.c:1885-1943 (CG_AddPlayerWeapon smoke trail test),
-# :3209-3252 (CG_FireWeapon smokeTime), :4351-4370 (CG_MakeSmokePuff),
-# :4100-4128 (CG_ShotgunFire puff), game/g_weapon.c:612-619 (EV_SMOKE only for
-# the three revolvers), cg_sg_utils.c:1188-1218 (CG_AddSmokeParticle),
-# cg_localents.c:820-873 (CG_AddSmoke) and :912-947 (CG_AddMoveScaleFade),
-# cg_effects.c:103-165 (CG_SmokePuff), cg_localents.c:1385 (freed at endTime),
-# game/bg_misc.c bg_weaponlist wp_sort, scripts/wqfx.shader (wqfx/pistol_smoke),
-# scripts/gfx.shader (shotgunSmokePuff).
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_weapons.c,
+# g_weapon.c, cg_sg_utils.c, cg_localents.c, cg_effects.c, bg_misc.c, wqfx.shader, gfx.shader.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2012 Smokin' Guns. GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
 ## Keep one CG_AddSmokeParticle timer per local gun. Use metres and byte opacity.
 ## Skip smoke underwater and suppress the local CG_SmokePuff for a

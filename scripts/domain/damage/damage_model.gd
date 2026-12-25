@@ -1,19 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived port of the Smokin' Guns 1.1 damage path: commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, game/g_weapon.c Modify_BulletDamage
-# (:462-528), Bullet_Fire (:587-775), ShotgunPellet (:936-1110), and
-# game/g_combat.c G_Damage (:1546-1990) with G_LocationDamage (:1230-1446).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU General Public License version 2 or (at your option) later; WITHOUT ANY
-# WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_weapon.c,
+# g_combat.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
-## From a hit to what it did; never touches a node or the victim. PROFILE_SOURCE is the
-## original: falloff, handicap, min-1, location factors with boiler plate and dynamite hand,
-## the final 0.8 and `(int)(take+.5)`, in C float32. PROFILE_PORT_CHEST is the port's older
-## rule, kept number for number so switching to the source is a separate, A/B-able step:
-## every shot, stab and thrown hit is an unarmoured-or-plated chest x2.6, no 0.8, doubles.
+## Works out what a hit does (damage, armour, knockback) without touching a node or the victim.
+## PROFILE_SOURCE is the original's arithmetic: keep its step order and its rounding to C float32.
+## PROFILE_PORT_CHEST is the port's older rule in doubles, kept number for number for comparison.
 
 const DamageRequest = preload("res://scripts/domain/damage/damage_request.gd")
 const DamageResult = preload("res://scripts/domain/damage/damage_result.gd")

@@ -1,8 +1,7 @@
 extends RefCounted
-## Validated local aim input and legacy/Vanilla presentation settings. The box and
-## sensitivity feed V2 player intent; the V2 shot origin, calibrated axis and recoil are
-## simulation state owned by WeaponAimRuntime and the baked definitions, not tunables here.
-## Smokin' Guns 1.1 has no free aim or iron sights: every value is a port deviation.
+## Validated local aim input and legacy/Vanilla presentation settings, all port deviations. The box
+## and sensitivity feed V2 player intent; the V2 shot origin, calibrated axis and recoil belong to
+## WeaponAimRuntime and the baked definitions and are not tunable here.
 
 const RecoilTuning = preload("res://scripts/domain/aim/recoil_tuning.gd")
 const BoundedConfig = preload("res://scripts/domain/settings/bounded_config.gd")

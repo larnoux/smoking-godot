@@ -1,12 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## The names of installed content: asset ids, output paths, legacy `res://assets/...` paths
-## and kinds. One asset per file, and the file's path under its node follows from the id:
-##   pkg:<archive>::<member>     a source member copied unchanged    -> <lane>/<member>
-##   derived:<lane>/<path>       a file the importer made            -> <lane>/<path>
-## `map:<map_id>` names a map inside the map pack: no file, output path or legacy path.
-## The alias table must match `tools/content_importer/modules/lanes.py`; both run the same
-## alias vectors. A failure's `path` is the text that was refused.
+## The names of installed content: asset ids, output paths, legacy paths and kinds. The alias table
+## must match `tools/content_importer/modules/lanes.py`; both run the same alias vectors.
+## A failure's `path` is the text that was refused.
 
 const ContentAbi := preload("res://scripts/domain/content/content_abi.gd")
 

@@ -1,7 +1,6 @@
 extends RefCounted
-## The on-disk cache of `sun_split_builder.gd`'s result for one map, sun and geometry, so
-## only a map's first load with the option on pays for the build. "weak_sun" is cached
-## too. All static and off the scene tree, so the builder's thread may `write`; `read`
+## The on-disk cache of `sun_split_builder.gd`'s result for one map, sun and geometry, "weak_sun"
+## verdicts included. All static and off the scene tree, so the builder's thread may `write`. `read`
 ## answers {"ok": false, "error"} on a bad file and never crashes.
 
 const _File = preload("res://scripts/adapters/maps/sun/sun_cache_file.gd")

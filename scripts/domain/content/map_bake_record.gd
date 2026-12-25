@@ -1,13 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## `sg.maps.bake_record/2` and `/1`: what the maps module baked into its one pack, and the
-## comparison the game makes with its own constants before it trusts the pack. Validation
-## reports the first defect in the same order as the Python `modules/maps/bake_record.py`, so
-## the shared vectors agree. The record is closed: an unknown field anywhere is `unknown_field`.
-##
-## Checked for shape only: `pack.table_sha256`, `kit_identity`, `pipeline_sha256` and the
-## navigation `builder_digest`, provenance a build cannot recompute. An integral float is
-## accepted as an int, though the Python side refuses `2.0`; the vectors pin only fractions.
+## What the maps module baked into its one pack, and the comparison with this build's constants that
+## decides whether the pack is trusted. Validation must report the first defect in the same order as
+## the Python `modules/maps/bake_record.py`: both run the shared vectors.
 
 const ContentAbi := preload("res://scripts/domain/content/content_abi.gd")
 

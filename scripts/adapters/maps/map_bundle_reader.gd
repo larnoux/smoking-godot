@@ -1,8 +1,7 @@
 extends Node
-## The reader a bundle load leaves on the arena instead of the BSP reader. It answers
-## every consumer of the live reader from baked facts; a null reader would pass their
-## `is_instance_valid` guards and silently drop doors and breakables. It parses nothing
-## and `models` is empty, which is why a capture never takes a bundle.
+## Stands in for the BSP reader after a bundle load and answers its consumers from baked facts.
+## It must never be left null: consumers guard with `is_instance_valid`, so the map would silently
+## lose its doors and breakables. `models` is always empty, so a capture never takes a bundle.
 
 const MapVisibility = preload("res://scripts/adapters/maps/map_visibility.gd")
 

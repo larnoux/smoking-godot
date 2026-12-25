@@ -1,8 +1,6 @@
-## One remote human's intent as the server consumes it: everything that has arrived, in the
-## client's order, as SV_UserMove runs every new usercmd of a packet. A command only waits when
-## the client has lived `MAX_LEAD` ticks more than the clock has passed. With nothing arrived the
-## actor waits, as ClientThink does not run without a usercmd; after `FREEZE_TICKS` it gets
-## neutral intent, so a stalled client still falls and can be shot.
+## One remote player's commands, all run in the client's order as SV_UserMove does; one waits only when
+## the client has lived `MAX_LEAD` ticks more than the clock. With none the actor waits (ClientThink);
+## after `FREEZE_TICKS` it gets neutral intent, so a stalled client still falls and can be shot.
 extends RefCounted
 
 const Command = preload("res://scripts/domain/participants/participant_command.gd")

@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Moved out of scripts/gameplay/match/match_session.gd (CORE-STRUCT-001 S08b),
-# whose notice travels with it:
-# Reuses source-derived local-match/BOT orchestration: pinned SG v1.1
-# 633725a6276cf2ab1be878d37fde0c953e79668a g_combat.c, g_active.c,
-# g_main.c, g_weapon.c and bg_misc.c; existing domain/adapter notices apply.
+# Smokin' Guns 1.1 match orchestration (633725a6276cf2ab1be878d37fde0c953e79668a):
+# g_combat.c, g_active.c, g_main.c, g_weapon.c, bg_misc.c. Domain and adapter notices apply.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2012 Smokin' Guns. GPL version2 or later, WITHOUT ANY WARRANTY.
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## The authoritative damage, hit and death dispatch of a match.
 

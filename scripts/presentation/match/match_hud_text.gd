@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived: Smokin' Guns 1.1, commit 633725a6276cf2ab1be878d37fde0c953e79668a:
-# game/g_main.c:2425-2486, 3100-3443 (duel prints); game/g_cmds.c:740-760, 1102-1105 (team refusals);
-# cgame/cg_newdraw.c:1306-1335 (CG_GameTypeString); cgame/cg_event.c:243-455 (CG_Obituary).
-# Copyright (C) 1999-2005 Id Software, Inc.; (C) 2000-2003 Iron Claw Interactive;
-# (C) 2005-2010 Smokin' Guns. GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_main.c, g_cmds.c,
+# cg_newdraw.c, cg_event.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## The words the match HUD prints, as pure functions of what it has read.
 

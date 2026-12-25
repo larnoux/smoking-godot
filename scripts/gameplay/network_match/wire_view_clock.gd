@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 ## The dedicated server's view clock: the render time each remote shooter's command batches carried.
-## Unlagged stamps every usercmd with its serverTime (g_unlagged.c attackTime); the port's batches carry one
-## time, for the newest command, so an older one is dated a tick earlier per place until its own batch arrives.
+## Unlagged stamps every usercmd (g_unlagged.c attackTime); a batch here carries one time, for its newest
+## command, so an older one is dated a tick earlier per place until its own batch arrives.
 extends "res://scripts/gameplay/contracts/view_clock.gd"
 
 ## More than a command queue can hold (remote_command_provider MAX_QUEUE).

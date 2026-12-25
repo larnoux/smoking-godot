@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## What a start checks about a generation's map pack before it trusts it: a start fails loudly
-## rather than proceed on unverified content. The checks look at what the mount made readable,
-## against the bake record beside the pack. Refusals have the shape `ContentServices.refuse`
-## takes. Preloads stay within the two content directories, so a pack child can carry this file.
+## Checks a generation's mounted map pack against the bake record beside it, so a start fails loudly
+## rather than use unverified content. Refusals have the shape `ContentServices.refuse` takes. Preloads
+## must stay within the two content directories, so that a pack child can carry this file.
 
 const MapBakeRecord := preload("res://scripts/domain/content/map_bake_record.gd")
 

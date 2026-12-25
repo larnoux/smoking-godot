@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## Match flags exactly and split values at the first =, preserving empty values and case.
-## Later values win unless first_wins. Godot accepts numeric prefixes and converts words
-## to zero, so validate raw values before conversion when malformed input must fail.
+## Reads `--flag` and `--option=value` launch arguments. Names match exactly, a value is all that
+## follows the first `=`, and the last one wins unless `first_wins`. The number readers take "12abc"
+## as 12 and a word as 0, so check the raw `value` when malformed input must fail.
 
 ## The server's spellings (`MatchConfigBuilder.ARGUMENT_ON_WORDS`), compared lower-cased.
 const ON_WORDS: Array[String] = ["1", "true", "yes", "on"]

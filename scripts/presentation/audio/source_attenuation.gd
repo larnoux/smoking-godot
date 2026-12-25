@@ -1,17 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived: Smokin' Guns 1.1 (ioquake3 client), commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a: code/client/snd_main.c:498
-# (s_useOpenAL defaults to 1; the release ships openal32.dll),
-# code/client/snd_openal.c:600-631 (S_AL_ScaleGain), 775-786 (reference distance
-# and rolloff per source), 2370-2373 (s_alMinDistance 120, s_alMaxDistance 1024,
-# s_alRolloff 2, s_alGraceDistance 512) and 2472 (AL_INVERSE_DISTANCE_CLAMPED).
-# Copyright (C) 1999-2005 Id Software, Inc.; (C) 2005-2012 Smokin' Guns.
-# GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): snd_main.c,
+# snd_openal.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2005-2012 Smokin' Guns. GPL version 2 or later,
+# WITHOUT ANY WARRANTY.
 extends RefCounted
-## The original's OpenAL inverse-distance-clamped curve: full volume inside 120 units,
-## then 120 / (120 + 2 (d - 120)), scaled linearly to silence from 1024 to 1536. Godot's
-## inverse model has another knee and never reaches silence, so a prepared voice turns
-## its attenuation off (keeping the panning) and is set from this curve each frame.
+## The original's OpenAL distance curve: full volume inside 120 units, silence from 1536. Godot's
+## inverse model never reaches silence, so `prepare` turns a voice's own attenuation off, and the
+## voice then needs `update` every frame.
 
 const REFERENCE_UNITS := 120.0
 const ROLLOFF := 2.0

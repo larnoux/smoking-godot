@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived func_smoke: SG 1.1, code/game/g_mover.c (SP_func_smoke, Think_SmokeInit),
-# code/cgame/cg_ents.c (CG_Smoke), cg_sg_utils.c (CG_AddSmokeParticle), cg_localents.c
-# (CG_AddSmoke, CG_AddLocalEntities), cg_main.c (ent_smoke), code/renderer/tr_surface.c
-# (RB_SurfaceSprite), tr_shade.c (ComputeColors), code/server/sv_game.c (SV_SetBrushModel),
-# sv_world.c (SV_LinkEntity), code/qcommon/cm_load.c (CMod_LoadSubmodels) and
-# scripts/wqfx.shader (wqfx/smoke). Copyright 1999-2005 Id Software; 2000-2003 Iron Claw;
-# 2005-2012 Smokin' Guns. GNU GPL version 2 or later; without warranty.
+# Derived from Smokin' Guns 1.1: g_mover.c, cg_ents.c, cg_sg_utils.c, cg_localents.c, cg_main.c,
+# tr_surface.c, tr_shade.c, sv_game.c, sv_world.c, cm_load.c, wqfx.shader.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive; 2005-2012 Smokin'
+# Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
 ## One mesh per `func_smoke` whose vertex shader works every sprite out from the level time.
 ## Key spellings, integer divisions and byte wrapping follow the C, not the .map comments.

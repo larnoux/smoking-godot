@@ -1,12 +1,7 @@
 extends RefCounted
-## The angle of a rotating door that the capturing player opened by standing in its
-## trigger_multiple, at a given level time: a reference view at a saloon door stands in
-## the trigger, so the original's door is swinging or open in that frame.
-## Follows multi_trigger (g_trigger.c), Use_BinaryMover, Reached_BinaryMover and
-## ReturnToPos1 (g_mover.c) and the SP_func_door_rotating defaults.
-## Assumed: the player touches the trigger in the first client think after the teleport,
-## at the measured origin; `random` is 0; the red/blue-only spawnflags are not modelled;
-## movers are never blocked. Source units and degrees throughout.
+## The angle, at a given level time, of a rotating door that the capturing player opened by standing
+## in its `trigger_multiple`. Source units and degrees. The player is assumed to touch the trigger in
+## the first client think after the teleport, and movers are assumed never blocked.
 
 const MoverPhase = preload("res://scripts/presentation/maps/map_mover_phase.gd")
 

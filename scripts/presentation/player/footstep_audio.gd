@@ -1,14 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-informed footstep routing: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/bg_pmove.c:1840-1861
-# (PM_Footsteps' cycle boundary: a dry step only for a player who is running, a
-# splash at water level 1 and 2, nothing at all at 3), bg_pmove.c:1118-1143
-# (PM_FootstepForSurface), code/cgame/cg_event.c:754-760, 798-817 (one of four
-# samples per step) and cg_main.c:1020-1063 (the registered footstep banks).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU General Public License version 2 or (at your option) later.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): bg_pmove.c,
+# cg_event.c, cg_main.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
 ## Plays a footfall the simulation already decided on: a dry step or a splash. It owns no
 ## cadence, as in the source PM_Footsteps decides and cgame only picks one of four samples.

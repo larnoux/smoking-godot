@@ -1,13 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived orchestration: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/game/g_client.c:710-885 (CopyToBodyQue: the box, contents,
-# takedamage and the sink think), :670-699 (BodySink), code/game/g_combat.c:869
-# and :884 (player_die empties the dying player's contents and flattens their box),
-# code/game/bg_public.h:1339-1347 (MASK_PLAYERSOLID without CONTENTS_CORPSE,
-# MASK_SHOT with it), code/qcommon/surfaceflags.h:63 (CONTENTS_CORPSE).
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_client.c,
+# g_combat.c, bg_public.h, surfaceflags.h.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2012 Smokin' Guns. GNU GPL version 2 or (at your option) later; WITHOUT ANY WARRANTY.
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
 ## Admit corpses at respawn in the same roster order as CorpsePool. Bodies block bullets
 ## but take no damage, allow passage and bypass hit models (g_weapon.c:679-735).

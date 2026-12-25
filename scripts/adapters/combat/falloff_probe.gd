@@ -1,8 +1,7 @@
 extends RefCounted
-## DeathAnimRule.decide_falloff's box trace in source space (Quake units, Z up), answered by
-## Godot physics as the trap_Trace fields the rule reads. A box that does not move is only
-## asked whether it overlaps, all player_die asks of it. The victim is excluded, as the
-## original zeroes its contents for the sweep.
+## Answers DeathAnimRule.decide_falloff's box trace, in source space (Quake units, Z up), with Godot
+## physics. A box that does not move is only asked whether it overlaps, all player_die asks of it.
+## The caller must exclude the victim, as the original zeroes its contents for the sweep.
 
 const SourceSpace = preload("res://scripts/adapters/combat/source_space.gd")
 

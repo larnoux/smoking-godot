@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived stage semantics: SG 1.1 633725a6276cf2ab1be878d37fde0c953e79668a,
-# code/renderer/tr_shader.c (ParseStage defaults, cull), tr_shade.c (ComputeColors,
-# ComputeTexCoords), tr_shade_calc.c (RB_CalcEnvironmentTexCoords, RB_CalcRotateTexCoords,
-# RB_CalcScrollTexCoords, RB_CalcWaveColor), tr_backend.c (GL_State alpha test),
-# tr_image.c (R_SetColorMappings) and tr_bsp.c (R_ColorShiftLightingBytes). Copyright
-# 1999-2005 Id Software; 2000-2003 Iron Claw; 2005-2012 Smokin' Guns. GNU GPL version
-# 2 or later; without warranty.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): tr_shader.c,
+# tr_shade.c, tr_shade_calc.c, tr_backend.c, tr_image.c, tr_bsp.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive; 2005-2012 Smokin'
+# Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Composites a shader's whole stage sequence as the original blends it, each stage into the
 ## framebuffer with its own `blendFunc`. Anything not reproduced exactly returns null.

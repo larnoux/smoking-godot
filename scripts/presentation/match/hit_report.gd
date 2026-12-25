@@ -1,10 +1,7 @@
 extends VBoxContainer
-## The owner's hits, top left: whom they hit, where and for how much, newest on top.
-##
-## Not in the original, which only logs this to the server with g_debugDamage
-## (g_combat.c G_Damage). The damage is what the victim lost, after the location
-## multiplier. Every pellet of a shotgun blast is its own event in the same match
-## tick, so hits on one victim with one `time_ms` fold into one line.
+## Lists the owner's hits, newest on top. The original has no such list: it only logs hits on the
+## server (g_debugDamage, g_combat.c G_Damage). Damage is what the victim lost, after the location
+## multiplier. Each pellet is its own event, so hits on one victim at one `time_ms` share a line.
 
 const HitLocations = preload("res://scripts/domain/combat/hit_locations.gd")
 

@@ -1,12 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived HUD element: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a; code/cgame/cg_draw.c
-# CG_DrawPickupItem (the SMOKINGUNS branch) and cg_drawtools.c CG_FadeColor
+# Source-derived HUD element: Smokin' Guns v1.1, 633725a6276cf2ab1be878d37fde0c953e79668a;
+# code/cgame/cg_draw.c CG_DrawPickupItem (the SMOKINGUNS branch) and cg_drawtools.c CG_FadeColor
 # (FADE_TIME 200, cg_local.h:43).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive.
-# Copyright (C) 2005-2012 Smokin' Guns.
-# GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends HBoxContainer
 ## What the player just picked up: icon and pickup name, three seconds, then a fade.
 ## Native UI adaptation: the original draws it above its weapon bar in a fixed 640x480

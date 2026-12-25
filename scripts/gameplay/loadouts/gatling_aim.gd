@@ -1,12 +1,7 @@
-# EXPERIMENTAL — for owner review
-# The only place the mounted-Gatling shot aim is decided; arsenal_combat.gd only asks it.
-# Original aim is the source's: Bullet_Fire from CalcMuzzlePointOrigin, the gunner's eye,
-# along their view clamped to GATLING_UP/DOWN (g_weapon.c:1940-2050; bg_pmove.c:3515-3537).
-# Port addition: with F7 on, the boxed-aim lead is added to the view and the pitch limit
-# applies to the sum. Free and Dynamic aim fire from the bottom barrel's muzzle (from the
-# gun's recorded origin and the shot's aim, never a drawn model) along the head's axis,
-# with the carried guns' guard against a muzzle past cover.
 extends RefCounted
+## EXPERIMENTAL, awaiting the owner's review. The only place a mounted Gatling's shot aim is set.
+## Original aim fires from the eye; Free and Dynamic aim fire from the bottom barrel's muzzle, which
+## is computed from the gun's recorded origin and the shot's aim, never from a drawn model.
 
 const GatlingMount = preload("res://scripts/domain/weapons/gatling_mount_rules.gd")
 const Command = preload("res://scripts/domain/participants/participant_command.gd")

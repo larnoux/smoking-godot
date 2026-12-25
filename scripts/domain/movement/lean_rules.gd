@@ -1,8 +1,7 @@
 extends RefCounted
-## What a lean is, without nodes: a fraction from -1 (left) to +1 (right) that walks toward the
-## input at a constant rate, and a hinge at the waist that turns the upper body and the hit
-## model's PART_UPPER and PART_HEAD while the legs stay put. Walls reach it only through
-## `limited_by_clearance`. An intentional port addition; Smokin' Guns 1.1 has no lean.
+## What a lean is, without nodes: a fraction from -1 (left) to +1 (right), and a hinge at the waist
+## that turns the drawn upper body and the hit model's PART_UPPER and PART_HEAD alike. Walls reach it
+## only through `limited_by_clearance`. A port addition: Smokin' Guns 1.1 has no lean.
 
 const MovementProfile = preload("res://scripts/domain/movement/movement_profile.gd")
 

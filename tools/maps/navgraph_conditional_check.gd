@@ -1,8 +1,7 @@
 extends RefCounted
-## Off-line passes over a navigation graph in the loaded map. Pass 1: everything solid. Pass 2: breakables
-## lifted; what they alone refused is conditional on breaking them. Pass 3: each door a bot can open posed
-## open; what only a closed door refused becomes permanent. A door-swing pass then records accepted links an
-## open leaf blocks. Entity ids are `<map_id>:<entity index>`, read from each collider's `map_entity_id` meta.
+## Checks a navigation graph in the loaded map, off line: all solid, then breakables lifted (what only
+## they refused is conditional), then doors posed open (what only they refused is permanent), then links
+## an open door leaf blocks. Entity ids are `<map_id>:<entity index>`, the `map_entity_id` meta.
 
 const NavGraphNavigation = preload("res://scripts/adapters/maps/navgraph_navigation.gd")
 const MovementSettingsLoader = preload("res://scripts/adapters/movement/movement_settings_loader.gd")

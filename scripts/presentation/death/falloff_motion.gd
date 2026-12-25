@@ -1,20 +1,13 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived presentation logic: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/cgame/cg_players.c:3644-3835 (the client fall-off slide,
-# gravity, landing clip and landing sound); code/game/bg_pmove.c PM_DEAD.
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU GPL version 2 or (at your option) later; WITHOUT ANY WARRANTY.
+# Source-derived presentation logic: Smokin' Guns v1.1, 633725a6276cf2ab1be878d37fde0c953e79668a.
+# References: code/cgame/cg_players.c:3644-3835 (the client fall-off slide, gravity, landing clip
+# and landing sound); code/game/bg_pmove.c PM_DEAD.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
-## Where a dead body is drawn relative to where it died while it slides off a ledge
-## (fall-off) or drops to the floor (mid-air). Pure: no nodes, no clock, no physics but
-## the caller's floor probe.
-##
-## Probe contract, world space in metres: `probe.call(from, to) -> Dictionary`, {} for no
-## hit or {"position", "normal"} for the first, as `intersect_ray` answers. It must see
-## the world only, not bodies.
+## Where a dead body is drawn, relative to where it died, while it slides off a ledge or drops to
+## the floor. The caller supplies the time and the floor probe: `probe.call(from, to)`, in world
+## metres, answers as `intersect_ray` does and must see the world only, never bodies.
 
 const DeathAnimRule = preload("res://scripts/domain/death/death_anim_rule.gd")
 const DeathRecord = preload("res://scripts/domain/death/death_record.gd")

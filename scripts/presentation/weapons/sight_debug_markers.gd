@@ -1,11 +1,7 @@
 extends Node3D
-## The iron sight lab's diagnostic gizmos (sight line, sight points, muzzle tag),
-## drawn on the live first-person model so the alignment can be judged in play.
-##
-## The bullet path is not drawn: the host's shot ray already is it, from
-## `Profile.bullet_origin` parallel to the sights and below them by the sight
-## height. If that ray stops running parallel below the sight line, the posing is
-## wrong. Presentation only, debug-gated, and it never touches the shot.
+## Debug marks for the sight line, sight points and muzzle tag on the live first-person model. They
+## never touch the shot. The host's shot ray is the bullet path, so none is drawn here: if that ray
+## does not run parallel to the sight line and below it by the sight height, the posing is wrong.
 
 const Profile = preload("res://scripts/domain/weapons/iron_sight_profile.gd")
 const AimSettings = preload("res://scripts/domain/aim/aim_settings.gd")

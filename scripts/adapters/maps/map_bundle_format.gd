@@ -232,29 +232,63 @@ static func _digest_lines(lines: PackedStringArray) -> String:
 	return context.finish().hex_encode()
 
 
-## Keyed by the raw SHA-256, so a file edited mid-process is a new entry, never a stale one.
+const _LINE_COMMENT_MARKERS: Dictionary[String, String] = {"cfg": ";", "gdshader": "//", "gdshaderinc": "//"}
+
+## Keyed by suffix and raw SHA-256, so a file edited mid-process is a new entry, never a stale one.
 static var _normalised_by_raw: Dictionary = {}
 
 
-## A `.gd` file's normalised text hashed, anything else raw, "" for a missing file.
+## "" for a missing file.
 static func source_digest(path: String) -> String:
 	var raw := FileAccess.get_sha256(path)
-	if raw.is_empty() or not path.ends_with(".gd"):
+	var suffix := path.get_extension()
+	if raw.is_empty() or (suffix != "gd" and not _LINE_COMMENT_MARKERS.has(suffix)):
 		return raw
-	if _normalised_by_raw.has(raw):
-		return str(_normalised_by_raw[raw])
-	var digest := normalise_gdscript(FileAccess.get_file_as_bytes(path).get_string_from_utf8()).sha256_text()
-	_normalised_by_raw[raw] = digest
-	return digest
+	var entry := suffix + ":" + raw
+	if not _normalised_by_raw.has(entry):
+		_normalised_by_raw[entry] = bytes_digest(path, FileAccess.get_file_as_bytes(path))
+	return str(_normalised_by_raw[entry])
 
 
 static func bytes_digest(path: String, data: PackedByteArray) -> String:
-	if path.ends_with(".gd"):
-		return normalise_gdscript(data.get_string_from_utf8()).sha256_text()
+	var normalised: Variant = _normalised_text(path, data)
+	if normalised != null:
+		return str(normalised).sha256_text()
 	var context := HashingContext.new()
 	context.start(HashingContext.HASH_SHA256)
 	context.update(data)
 	return context.finish().hex_encode()
+
+
+static func _normalised_text(path: String, data: PackedByteArray) -> Variant:
+	if path.ends_with(".gd"):
+		return normalise_gdscript(data.get_string_from_utf8())
+	if not _LINE_COMMENT_MARKERS.has(path.get_extension()):
+		return null
+	var text := data.get_string_from_utf8()
+	var decoded := text.to_utf8_buffer()
+	var is_utf8 := decoded == data or "\ufeff".to_utf8_buffer() + decoded == data
+	return normalise_line_comments(text, path) if is_utf8 else null
+
+
+## Null, for the raw bytes, where a dropped line could be inside a string, a `/*` comment or a macro.
+static func normalise_line_comments(text: String, path: String) -> Variant:
+	var marker := str(_LINE_COMMENT_MARKERS.get(path.get_extension(), ""))
+	var is_shader := marker == "//"
+	var source := text.trim_prefix("\ufeff").replace("\r\n", "\n")
+	if marker.is_empty() or (is_shader and source.contains("/*")):
+		return null
+	var kept := PackedStringArray()
+	for full_line: String in source.split("\n"):
+		var line := full_line.rstrip(" \t")
+		if is_shader and line.ends_with("\\"):
+			return null
+		if line.is_empty() or line.lstrip(" \t").begins_with(marker):
+			continue
+		if not is_shader and (line.contains("\\") or line.count("\"") % 2 == 1):
+			return null
+		kept.append(line)
+	return "" if kept.is_empty() else "\n".join(kept) + "\n"
 
 
 const _BACKSLASH := 92
@@ -263,8 +297,7 @@ const _QUOTE := 34
 const _APOSTROPHE := 39
 
 
-## Comments, blank lines and trailing whitespace out, CRLF as LF, a BOM dropped. A lexer, not
-## a pattern on `#`, and `bundle_key.py` must match it byte for byte.
+## A lexer, not a pattern on `#`. `bundle_key.py` and `bundle_key.rs` must match it byte for byte.
 static func normalise_gdscript(text: String) -> String:
 	var source := text.substr(1) if text.begins_with("﻿") else text
 	source = source.replace("\r\n", "\n")

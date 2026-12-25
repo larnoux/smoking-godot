@@ -1,13 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Source-derived scoring/exit-rule adaptation: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_combat.c AddScore
-# and player_die; code/game/g_main.c CheckExitRules and ScoreIsTied.
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or later. It is
-# distributed WITHOUT ANY WARRANTY; see the GPL for details.
+# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_combat.c AddScore and player_die;
+# code/game/g_main.c CheckExitRules and ScoreIsTied.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## A match's bookkeeping: phase, clock, roster, alive set, score table and respawn timers.
 

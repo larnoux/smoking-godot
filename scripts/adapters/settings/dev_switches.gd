@@ -1,10 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## Every `SMOKING_*` environment switch the shipped scripts read, declared once. Developer aids
-## only; no `OS.get_environment` elsewhere under `scripts/`. A read is uncached and refused
-## (with the kind's neutral value) for an undeclared name or the wrong kind's read.
-## GROUND_PLANE, VELOCITY_STEP_MSEC and MOVEMENT_MODEL change the baked spawn pool, which the bundle
-## key cannot see: bake with them unset.
+## Declares every `SMOKING_*` developer switch once; no other script under `scripts/` reads the
+## environment for one. An undeclared name or the wrong kind's read is refused with a neutral value. Bake
+## with GROUND_PLANE, VELOCITY_STEP_MSEC and MOVEMENT_MODEL unset: the bundle key cannot see them.
 
 const KIND_FLAG := "flag"
 const KIND_INTEGER := "integer"

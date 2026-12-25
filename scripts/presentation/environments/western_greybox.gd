@@ -1,8 +1,7 @@
 extends Node3D
 ## The Western yard's view, from primitives only, with no upstream maps or restricted assets.
-## Its collision is `western_yard.gd`, built by the match worlds so a server holds the yard
-## with no view; a host that draws a match gives the built yard this script and calls
-## `build_view`.
+## Collision belongs in `western_yard.gd`, so a server holds the yard with no view; a host that
+## draws a match gives the built yard this script and calls `build_view`.
 
 const WesternYard = preload("res://scripts/adapters/arenas/western_yard.gd")
 

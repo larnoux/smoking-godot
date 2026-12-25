@@ -1,18 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived look input: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a,
-#   code/client/cl_input.c 276-278 (IN_CenterView: the pitch levelled, the yaw kept),
-#   code/client/cl_input.c 302-318 (CL_AdjustAngles: the turn keys at cl_yawspeed and
-#     cl_pitchspeed degrees a second, times cl_anglespeedkey while +speed is held, and no
-#     yaw from them while +strafe is),
-#   code/client/cl_input.c 349-354 (CL_KeyMove: +strafe makes the turn keys a strafe),
-#   code/client/cl_input.c 440-484 (CL_MouseMove: m_filter, then the classic
-#     cl_mouseAccel style 0 over cl_sensitivity),
-#   code/client/cl_input.c 648-654 and code/qcommon/common.c 2971-2973 (a frame counted
-#     as no more than 200 ms),
-#   code/client/cl_main.c 3231-3233 (cl_yawspeed 140, cl_pitchspeed 140, cl_anglespeedkey 1.5).
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cl_input.c, common.c,
+# cl_main.c.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2012 Smokin' Guns. GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Call key_turn from _process using render time (cls.frametime). Zoom scales only the mouse.
 ## Style-1 acceleration and mouse strafing under +strafe (m_side) are omitted.

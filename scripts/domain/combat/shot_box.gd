@@ -1,21 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived constant: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, game/bg_public.h MAXS_Z_BBOX_UPDATE
-# (145), game/bg_pmove.c UpdateBoundingBox (3763-3776, called at the end of
-# Pmove, 4090) and PM_CheckDuck (1647-1697), game/g_active.c ClientThink_real
-# (1683-1684).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): bg_public.h,
+# bg_pmove.c, g_active.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
-## The box a shot line meets before the hit model runs, which is not the movement box.
-## After each move UpdateBoundingBox raises only `maxs[2]`, by MAXS_Z_BBOX_UPDATE "to include the
-## head model", and ClientThink_real links that box for every trace until the next move,
-## unlagged history included (g_unlagged.c:76): 62 u standing, 46 u crouched, against the
-## 52 u and 36 u movement box. The port raises its box only for the length of a trace.
-## A dead player's box is empty (`r.contents = 0`, g_combat.c:869, SMOKINGUNS branch), so
-## no trace meets the player before respawn; only the body the queue keeps is solid, to shots only.
+## The box a shot line meets before the hit model runs: the movement box with only its top raised,
+## for the length of a trace, so movement must never see it. A dead player stops no trace before
+## they respawn (g_combat.c:869); after that the queued body is solid, to shots only.
 
 ## MAXS_Z_BBOX_UPDATE, source units, above the top of the movement box.
 const HEAD_ROOM_UNITS: float = 10.0

@@ -1,8 +1,7 @@
 extends RefCounted
-## The one list of weapons: identity, classification, and the behaviour traits the original
-## keys on the weapon itself (`bg_pmove.c` switches, `g_weapon.c` cases), which `arsenal.json`
-## cannot carry; each trait is named for what it does. Prices, damage, timing and view models
-## stay in `arsenal.json` and the economy tables. Only `weapon_catalogue.gd` reads the file.
+## The one list of weapons: identity, classification, and the traits the original keys on the weapon
+## (`bg_pmove.c` switches, `g_weapon.c` cases), each named for what it does. Prices, damage, timing
+## and view models stay out of it (`arsenal.json`). Only `weapon_catalogue.gd` reads the file.
 
 const PATH := "res://scripts/domain/weapons/data/weapon_registry.json"
 const FAMILIES: Array[String] = ["pistol", "rifle", "shotgun", "automatic", "melee", "throwable"]

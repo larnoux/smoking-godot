@@ -2,7 +2,7 @@
   "schema": "smoking.installer.reference_release/1",
   "reference": {
     "name": "Smoking-Godot-engine-reference-4.8-windows-x64",
-    "archive_sha256": "1b36638f5753e6d0eed97b9f3fca5f171765109575c3d565c8c0b298add806cd"
+    "archive_sha256": "cf6f31aae0b99f60903dda7756ee4909f551fff8906f3af4c1624112a7987277"
   },
   "engine": {
     "commit": "6b1d9928daae3867beddb1110a99468b4b09cf34",
@@ -17,19 +17,19 @@
     "sha256": "b82e14a8372e07ac58abf333459175bbe2c156e2c66258390dcc7adb4900a535"
   },
   "worker_pack": {
-    "size": 21796,
-    "sha256": "5516065e9e033206ad4f48c09a22a56d2fb3bea2d81ac4343a571eca2e32c6f2"
+    "size": 21508,
+    "sha256": "d8c45787db118e3739b04114b2554e2c94c926eb51c3b7a688a78fa6b0ebbcf1"
   },
   "kit": {
-    "source_identity": "a7d5f770a0fc3063fd393ee6d9c78bd5a3293e4052dcd66a24ba3d2351f7e4e0",
-    "identity": "a536260acda96921c7f9b0ebb7fb7c14a8a0d5447ffe9470c374ecab40088d32",
+    "source_identity": "e05ce581b68902cbc77c830826ee587d5cec730fbeee50062ed3c06c639995bb",
+    "identity": "75b09c4a0fcbf2bafa9ffc3b1d48399d031ac832abd366fff4518902d71b45c4",
     "manifest": {
-      "size": 44250,
-      "sha256": "ad5c485cd71a385cdbc3d1383a9960d064233e0aedfc754db5e431ea76e98b3d"
+      "size": 44172,
+      "sha256": "15c56a1744c4c17c8a51d85c50541b3b8c5d9caebc8e4248d8077de530bb6836"
     },
     "files": 149,
-    "bytes": 1403729
+    "bytes": 1383099
   },
   "vendor_digest": "sha256:20797e3bbff8b8604779a0f46fbc12dc6a1383b646aae6885f27b99f70425945",
-  "inputs_digest": "sha256:d1d0ec27b4a7febb14d10ef36941828867058237d8fa5cab30fb1df4c7ca6f4e"
+  "inputs_digest": "sha256:cb8e4b3a89c1efe49d1cbeba9f3677e064c3afb19c00de09cd33382a9cefee43"
 }

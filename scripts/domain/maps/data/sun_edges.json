@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "planning/LIGHTING.md 11.7; tools/lighting_lab/sun_edge_table_tool.gd",
+  "source": "tools/lighting_lab/sun_edge_table_tool.gd",
   "maps": [
     {
       "bsp_sha256": "42499eee3ce6ce74538e9928bb0eb4d33070c11de7ccf0307fc68435a8a847b3",

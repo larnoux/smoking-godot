@@ -583,8 +583,16 @@ func _refusal_checks(map_id: String, keys: Dictionary) -> Array[String]:
 	return failures
 
 
-## Each file plus one appended line, as an override, never written. A `.gd` source gets a line of
-## code: a blank line does not move its key.
+const _PROBE_LINES: Dictionary[String, String] = {
+	"gd": "\nconst _MAP_BUNDLE_KEY_PROBE := 0\n",
+	"cfg": "\nprobe=1\n",
+	"gdshader": "\nconst int PROBE = 0;\n",
+	"gdshaderinc": "\nconst int PROBE = 0;\n",
+}
+
+
+## Each file plus one appended line, as an override, never written. The line is code or a value:
+## a blank line moves no key where comments do not count.
 func _source_refusal_checks(map_id: String, keys: Dictionary) -> Array[String]:
 	var failures: Array[String] = []
 	var path := _bundle_path(map_id)
@@ -594,7 +602,7 @@ func _source_refusal_checks(map_id: String, keys: Dictionary) -> Array[String]:
 			failures.append("%s is in the key and not on disk, so its cell can never move" % source)
 			continue
 		var perturbed := FileAccess.get_file_as_bytes(source)
-		perturbed.append_array(("\nconst _MAP_BUNDLE_KEY_PROBE := 0\n" if source.ends_with(".gd") else "\n").to_utf8_buffer())
+		perturbed.append_array(str(_PROBE_LINES.get(source.get_extension(), "\n")).to_utf8_buffer())
 		var overrides := {source: perturbed}
 		var moved := keys.duplicate()
 		moved["pipeline_sha256"] = MapBundleFormat.structure_key(manifest, overrides)

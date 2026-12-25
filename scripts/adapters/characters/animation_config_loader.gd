@@ -1,9 +1,7 @@
 extends RefCounted
 ## Reads an `animation.cfg` into AnimationConfig. A legacy lane path goes through the content
-## resolver: a dedicated server carries these files, as they pose its hit model. Any other path
-## is a raw file. A miss is `ok` false with the reason in `error`; installed, it is also a
-## `push_error` with the resolver's reason, since the store was verified at start. Nothing quits
-## here, and no hash is checked: an installed store is verified as a whole.
+## resolver, because these files pose a dedicated server's hit model; any other path is a raw file.
+## A miss leaves `ok` false with the reason in `error`; installed, it is also a `push_error`.
 
 const AnimConfig = preload("res://scripts/domain/characters/animation_config.gd")
 const ContentAliases = preload("res://scripts/domain/content/content_aliases.gd")

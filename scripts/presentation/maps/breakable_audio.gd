@@ -1,12 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-informed break cue routing: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/cgame/cg_sg_utils.c:529-538
-# (`cgs.media.sfxglassgib[rand()%2]` and `sfxstonegib`),
-# code/cgame/cg_main.c:1192-1194 (the registered files).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU General Public License version 2 or (at your option) later.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_sg_utils.c,
+# cg_main.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
 ## Spatial playback of the verified private gib sounds for break events: which files
 ## breakables play. It owns no gameplay state and never decides that something broke.

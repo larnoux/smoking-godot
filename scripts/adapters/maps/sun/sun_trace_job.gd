@@ -1,10 +1,7 @@
 extends RefCounted
-## The sun trace of the baked-lightmap builders and the job that runs it. A builder extends this
-## and supplies `_page_work`, `_finish_map` and optionally `_write_cache`. Rays go against a
-## private, never-stepped physics space; float sums stay inside a page and map-wide sums run in
-## page order, so the output does not depend on the thread count. Until `is_done()` the driver
-## owns the pages, `product`, `lines`, `report` and `error`; drop a build with `cancel()` then
-## `reap_later`, never by dropping the last reference before `join()`.
+## The sun trace the baked-lightmap builders extend, and the threaded job that runs it. Map-wide sums
+## run in page order, so the output does not depend on the thread count. Until `is_done()` the driver
+## thread owns the pages and results. Never drop the last reference before `join()`: use `reap_later`.
 
 const _Gather = preload("res://scripts/adapters/maps/sun/sun_page_gather.gd")
 

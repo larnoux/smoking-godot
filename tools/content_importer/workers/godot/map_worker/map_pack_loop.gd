@@ -1,9 +1,8 @@
 class_name SgMapWorkerPack
 extends SceneTree
-## Writes the map pack (`mapdata.pck`) from a staged root's bundle and navigation lanes, at the `res://` paths the game reads.
-## Unlike pack_map_data.gd, a needed file that is missing is a failure naming its path, and files go in sorted order.
-##     <exe> --headless -- out=<abs .pck> maps=<id,id,...> listing=<abs .json> [profiles=play,collision]
-## Exit 0 written, 1 a failure (no pack is left), 2 bad arguments.
+## Writes the map pack (`mapdata.pck`) from a staged root's bundle and navigation lanes, at the paths the
+## game reads. A needed file that is missing is a failure naming its path. Files go in sorted order, so
+## equal inputs give equal bytes. Exits 0 when written, 1 on a failure (no pack left), 2 on bad arguments.
 
 const BUNDLE_ROOT := "res://assets/_restricted_derivatives/map_bundles"
 const NAVIGATION_ROOT := "res://assets/_restricted_derivatives/map_navigation"

@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-## The prediction error view. It shows where this client's own predictions (body, gun,
-## trigger, switch, door) disagree with the server, as a ghost and lines in the world plus one
-## readout. Every number comes from the counter that already holds it, so nothing is measured
-## twice. One legend holds throughout: cyan is the server's word, white the guess.
+## Shows where this client's predictions (body, gun, trigger, switch, door) disagree with the
+## server, as a ghost, world lines and a readout. Read a number from the counter that already holds
+## it: a second measurement would drift. Cyan is always the server's word and white the guess.
 extends Node3D
 
 const UiScale = preload("res://scripts/presentation/ui/ui_scale.gd")

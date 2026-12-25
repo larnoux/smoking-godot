@@ -1,19 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived item table: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a; code/game/bg_misc.c gitem_t
-# bg_itemlist (1574-2130) and BG_CanItemBeGrabbed (2294-2560), g_items.c:326-337
-# (count 0 means the item's default quantity), bg_public.h WPS_* weapon slots.
-# Weapon rows are taken from scripts/domain/weapons/data/arsenal.json, which
-# carries the same source table's world models and enums.
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive.
-# Copyright (C) 2005-2012 Smokin' Guns.
-# GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): bg_misc.c, g_items.c,
+# bg_public.h.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive; 2005-2012 Smokin'
+# Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## The one list of world-item classes, in legacy source terms. An item in the world is
-## `(class, count)` only, so a weapon carries just its loaded rounds; the reserve stays
-## with the player. `kind` is the source `giType`, with money split out of `IT_POWERUP`.
-## `slot` places a weapon in the economy snapshot, so rules never dispatch per weapon.
+## `(class, count)` only, so a weapon carries just its loaded rounds; the reserve stays with the
+## player. `kind` is the source `giType`, with money split out of `IT_POWERUP`.
 
 ## g_items.c:326-337: `count = quantity + 1`, and 0 means the row's default quantity.
 const COUNT_MEANS_DEFAULT: int = 0

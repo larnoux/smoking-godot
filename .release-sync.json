@@ -11,7 +11,7 @@
       "target": ".gitignore"
     },
     {
-      "sha256": "eab3ef9dbf627e75beb655fac5bc7a1d4081ce5907b8de74749487c5639d0674",
+      "sha256": "e8f0b3f21ac0760e0137bf916ba60830fd8fe207c9a78e6f7771ca16775a27b6",
       "source": "tools/public_release/overlays/CHANGELOG.md",
       "target": "CHANGELOG.md"
     },
@@ -21,7 +21,7 @@
       "target": "LICENSE"
     },
     {
-      "sha256": "5a056f4fe710b6d904689e0c692cd3533d44bee7c5dcfe09190862e2bac9c0e5",
+      "sha256": "5debf49c993a57dd0b60f6f7d895bc5370c1332d2c708f61c9968916d23f9b21",
       "source": "tools/public_release/overlays/README.md",
       "target": "README.md"
     },
@@ -31,7 +31,7 @@
       "target": "THIRD_PARTY.md"
     },
     {
-      "sha256": "77eaa24d0cbe3c688285334e14ee75cab6d3ed1cf6f76c8fa86ca3f16ab76e31",
+      "sha256": "bbfe44638443442e49a7a1e328b2d72a41de8de4b5559689b1b0d8bc57c34f16",
       "source": "config/aiming.cfg",
       "target": "config/aiming.cfg"
     },
@@ -41,12 +41,12 @@
       "target": "config/bots.cfg"
     },
     {
-      "sha256": "310faf548bb6506872168169426181fe1842008aff23d931a9afd7065c94f7fc",
+      "sha256": "a6e4926b4a43f0fc0bfe6b0ef404d472b506b65cf92269b5cc1c59ed5f0b8eaa",
       "source": "config/damage.cfg",
       "target": "config/damage.cfg"
     },
     {
-      "sha256": "dc6154b13173bbc8f57661019e07a312ff3ade6e7109f2ff02f5db8070933782",
+      "sha256": "e0114f9e70f568cf83794cd3c2c706dd22b56a4b9199f6e879c531ce024facaa",
       "source": "config/lean.cfg",
       "target": "config/lean.cfg"
     },
@@ -56,7 +56,7 @@
       "target": "config/movement.cfg"
     },
     {
-      "sha256": "755d9622ee0d2f5cc001136ffc6de220d4be6d601dc4b722fb624c5e07e39f5e",
+      "sha256": "7c26a394a126a36a9c1373f36579542f0150aa0dfb6b511c00981cbb167905f6",
       "source": "config/spread.cfg",
       "target": "config/spread.cfg"
     },
@@ -181,7 +181,7 @@
       "target": "scripts/adapters/aim/dynamic_aim_loader.gd"
     },
     {
-      "sha256": "7fc16f7db46192821dbd98095790fbeda3dc04cf4d9c7ac69ade085e82f019dd",
+      "sha256": "268368748be9913eb6282fd0a9e4bf2009041a0ec43fb570dd937fc53da5d80b",
       "source": "scripts/adapters/aim/eye_pivot.gd",
       "target": "scripts/adapters/aim/eye_pivot.gd"
     },
@@ -226,7 +226,7 @@
       "target": "scripts/adapters/browser/browser_page.gd"
     },
     {
-      "sha256": "95f14134655bf1d3c85ade415baf35a88d62f8b32af8eda497ebd87d169ddae9",
+      "sha256": "37d9fb31daf608b1ae5c84fb21b618a84171005be9d444183a552b8e9d47a332",
       "source": "scripts/adapters/characters/animation_config_loader.gd",
       "target": "scripts/adapters/characters/animation_config_loader.gd"
     },
@@ -236,27 +236,27 @@
       "target": "scripts/adapters/combat/damage_settings_loader.gd"
     },
     {
-      "sha256": "1019d2cd3536b9f32574f734674b1668182033e828878dcd5e9823a2fbdea8f7",
+      "sha256": "55b65d8e7b0b841820756d57b3c679a03e7100dc304d85a0c06eaa855ae81116",
       "source": "scripts/adapters/combat/falloff_probe.gd",
       "target": "scripts/adapters/combat/falloff_probe.gd"
     },
     {
-      "sha256": "df2b60aeaa99ff3d94af5cfeebbaa34b286ed4890a2a6726977cc358e8363652",
+      "sha256": "ee693d8ef32bf8fa0026dbb1566db799a8f6c4e6efa619666f8413e371f123c7",
       "source": "scripts/adapters/combat/hit_model_loader.gd",
       "target": "scripts/adapters/combat/hit_model_loader.gd"
     },
     {
-      "sha256": "aee7e32a9aa5dc86398bc33b2d7cc8cb2ffe0ebdf4a6ebf46304946d6c01116d",
+      "sha256": "2c494c104b104253bceceed38adb5c6d5b4b7be856917b9ed3646fcc235ae811",
       "source": "scripts/adapters/combat/located_trace.gd",
       "target": "scripts/adapters/combat/located_trace.gd"
     },
     {
-      "sha256": "6dd59800084311c16b9e2257cf832dd855830200ba4a90f0131e1ef20ac84a8f",
+      "sha256": "1718c8ef03c55ca298d13df32d0ababe055cfbe3f03a8edf8c5c14496db7b1e0",
       "source": "scripts/adapters/combat/shot_box_head_room.gd",
       "target": "scripts/adapters/combat/shot_box_head_room.gd"
     },
     {
-      "sha256": "7e177234b96a58754cc11aeea8324d39827b346ef6e8d0c8b7b287ecc4739a4f",
+      "sha256": "a4fc534e762e8369dcc5cadf2ff1e35a2978053cc686c10933e29af1a5d68e59",
       "source": "scripts/adapters/combat/source_space.gd",
       "target": "scripts/adapters/combat/source_space.gd"
     },
@@ -276,7 +276,7 @@
       "target": "scripts/adapters/content/content_boot.gd"
     },
     {
-      "sha256": "f18a26c497ff893f24785183b85857078c7f2149558df043254b030cbe57382f",
+      "sha256": "a3c3f2945910b9fa581e674c4c42e935c42525e4f955511a41e903e8d7d718ac",
       "source": "scripts/adapters/content/content_catalogue.gd",
       "target": "scripts/adapters/content/content_catalogue.gd"
     },
@@ -286,7 +286,7 @@
       "target": "scripts/adapters/content/content_image.gd"
     },
     {
-      "sha256": "2b3875d9ee7804069e1fda9e6f505ea1e217308619270f47a1ec307f6046e00a",
+      "sha256": "6f1cb58eb46a61e063b5737cd5188a3f9b37d0c3e337feb4cb97d1f0130d32a6",
       "source": "scripts/adapters/content/content_resolver.gd",
       "target": "scripts/adapters/content/content_resolver.gd"
     },
@@ -296,7 +296,7 @@
       "target": "scripts/adapters/content/content_runtime.gd"
     },
     {
-      "sha256": "2933799c5c5ed56c93adf40b7ed2da3a7dc2f16916be5720fbac4278c2eb6669",
+      "sha256": "a0e699a988c9f7b1a34b42ae4135a47b92ea5ce1948f9006082156c3966d46f5",
       "source": "scripts/adapters/content/content_services.gd",
       "target": "scripts/adapters/content/content_services.gd"
     },
@@ -341,7 +341,7 @@
       "target": "scripts/adapters/content/legacy_development_resolver.gd"
     },
     {
-      "sha256": "c405ddc88ef21d82d9585ffa81a9572b9c99c2484dd3cb41a929068ba871e680",
+      "sha256": "5d7f0684b7d38b5f2beba1f19acaeee809c0a07a2aa33f29ab6adb00a627acf1",
       "source": "scripts/adapters/content/map_pack_checks.gd",
       "target": "scripts/adapters/content/map_pack_checks.gd"
     },
@@ -381,12 +381,12 @@
       "target": "scripts/adapters/diagnostics/frame_profile_report.gd"
     },
     {
-      "sha256": "b56ba16709f69c13eefbe61310aeaf53069f4115e1de2d520eb8df6c0e23ba72",
+      "sha256": "ea940b01bc691f78e5f2011d081b30e1cf10ce9e9d312766930a8f5f8862ca32",
       "source": "scripts/adapters/diagnostics/frame_profiler.gd",
       "target": "scripts/adapters/diagnostics/frame_profiler.gd"
     },
     {
-      "sha256": "e389557db1d9a72dd1851839c27b9084bab6befe7987d24a196ebe9d2fa04dc6",
+      "sha256": "6c4614393b68e4c7d7255260a97d81e6f773462f705925e37f49e7702a6f2b59",
       "source": "scripts/adapters/files/tagged_file.gd",
       "target": "scripts/adapters/files/tagged_file.gd"
     },
@@ -431,7 +431,7 @@
       "target": "scripts/adapters/input/local_human_input.gd"
     },
     {
-      "sha256": "bfc3bb6c96037f8ce9ed43efd906c6a146119d6127858ab67dca1207de378442",
+      "sha256": "b7b1873e670fa3419fe864f4c5532f9e55633ec9b61d8f28e0e591c6edaeb7f4",
       "source": "scripts/adapters/input/look_controls.gd",
       "target": "scripts/adapters/input/look_controls.gd"
     },
@@ -446,7 +446,7 @@
       "target": "scripts/adapters/input/player_input_state.gd"
     },
     {
-      "sha256": "1464599ed516804b520f980ef68808db6817a761bb7e77956d7a3345da4e3e8b",
+      "sha256": "afd94c69a7c77f06497d6b3d0a1c0018d4e4a5e1ba8cc8f32215f94a3487afd2",
       "source": "scripts/adapters/input/press_latch.gd",
       "target": "scripts/adapters/input/press_latch.gd"
     },
@@ -456,7 +456,7 @@
       "target": "scripts/adapters/loadouts/arsenal_catalogue.gd"
     },
     {
-      "sha256": "c44b11298d564419fd9398e3a30a621d19e11599b75e2f915556dc9278e86049",
+      "sha256": "dcb361f9ed104d3764fed428b4c2dcd4d14724b00eb8765498021506b7db2e69",
       "source": "scripts/adapters/maps/canyon_match_interactions.gd",
       "target": "scripts/adapters/maps/canyon_match_interactions.gd"
     },
@@ -476,7 +476,7 @@
       "target": "scripts/adapters/maps/explore_cell_source.gd"
     },
     {
-      "sha256": "293c8161e561a584d3a97a327c893fc3d2ce90ca1c287634606e5bf299d656b7",
+      "sha256": "e63a7e7953d81fcf2fb1aec4573e6e9b9252bf8c718e32b28286a6add60029e6",
       "source": "scripts/adapters/maps/ladder_contact_probe.gd",
       "target": "scripts/adapters/maps/ladder_contact_probe.gd"
     },
@@ -491,17 +491,17 @@
       "target": "scripts/adapters/maps/map_arena_factory.gd"
     },
     {
-      "sha256": "4b93829e0fd02822c4ae4724848579eb52e8e731446bed52c0935667e41deac4",
+      "sha256": "c004799b5f4533e544127dcbd0b91084f698d79d33cb1e8ea9eeb148ac7df420",
       "source": "scripts/adapters/maps/map_brush_hulls.gd",
       "target": "scripts/adapters/maps/map_brush_hulls.gd"
     },
     {
-      "sha256": "c261435d23830debfacac40b31a8ec760464e4f7b87c167486617bf932d2152f",
+      "sha256": "8fa54915e44a3b2e58802c2a12c20a687219e744339cd61f9c1abc168fc29695",
       "source": "scripts/adapters/maps/map_bundle_format.gd",
       "target": "scripts/adapters/maps/map_bundle_format.gd"
     },
     {
-      "sha256": "26b73e7c0fdc0a50bf9a59214941f1a82fa2ce5cff7a119e33fe545629cf1cdf",
+      "sha256": "5e00b4e75d37e4963a02e9d220f96b1eefd3b1db1ace3eae8ef1410ea59613a9",
       "source": "scripts/adapters/maps/map_bundle_reader.gd",
       "target": "scripts/adapters/maps/map_bundle_reader.gd"
     },
@@ -521,7 +521,7 @@
       "target": "scripts/adapters/maps/map_entity_host.gd"
     },
     {
-      "sha256": "54ec54f88e07479a2a2e9cff0bcfcf8fbb6c1be8659a2b2ec6dc18c30da00511",
+      "sha256": "8d917d84c9818332c4c0026738461d0be83181253a04728164f6f1db1afcaabd",
       "source": "scripts/adapters/maps/map_entity_items.gd",
       "target": "scripts/adapters/maps/map_entity_items.gd"
     },
@@ -546,17 +546,17 @@
       "target": "scripts/adapters/maps/map_item_brush_world.gd"
     },
     {
-      "sha256": "05c6ee3af4dfc0a1a80bb8b45668182cd8200792a92f8da3e070354ed05eb49f",
+      "sha256": "58452cbfe3a45d1bcc4aa4d3f2fe4ee742e01f278c54b0ed3a32e0de1504bbc9",
       "source": "scripts/adapters/maps/map_light_grid.gd",
       "target": "scripts/adapters/maps/map_light_grid.gd"
     },
     {
-      "sha256": "b21bdeee60bfec59b9eaeab4c438291efcd6858356bf113cbd625e357fd374c9",
+      "sha256": "6ee8ce97b5494a09b663afdeb39930dace5b5b8632830307ca652832c36a0a63",
       "source": "scripts/adapters/maps/map_load_extension.gd",
       "target": "scripts/adapters/maps/map_load_extension.gd"
     },
     {
-      "sha256": "35c0d88363a2115414e859fdaa2f2d00f64106394470e0ac403a8f14121abfa5",
+      "sha256": "980a7821379d78832fa59245cdd3a8ba30b65356d26fcbb2d88dd464ec9967ed",
       "source": "scripts/adapters/maps/map_load_profile.gd",
       "target": "scripts/adapters/maps/map_load_profile.gd"
     },
@@ -566,7 +566,7 @@
       "target": "scripts/adapters/maps/map_match_interactions.gd"
     },
     {
-      "sha256": "e699d6349214597997126da2a4bf29fc7fddfcd4a8160ee41782881f1da02366",
+      "sha256": "ca12ff5c45f0863c56b3e8b01469fdccb8688173d23b2cac2f80e43badb349df",
       "source": "scripts/adapters/maps/map_spawn_probe.gd",
       "target": "scripts/adapters/maps/map_spawn_probe.gd"
     },
@@ -601,12 +601,12 @@
       "target": "scripts/adapters/maps/nearby_points.gd"
     },
     {
-      "sha256": "3d349f3d28980bf18dc7a26ada1ad11bb6e9630610f46aa273dc3683cfa193ad",
+      "sha256": "e12c3b2b5f16fe9e17abc9dcc3f0edc90ba30b0ba03b05ed9991598f226c73a8",
       "source": "scripts/adapters/maps/reference_map_loader.gd",
       "target": "scripts/adapters/maps/reference_map_loader.gd"
     },
     {
-      "sha256": "e643faa174e1ddb45d2fbf24000b2050ccaed58110a6b42fbab8357ca8b28a7b",
+      "sha256": "c614275b7f1d531d1f2f9854f151dd209b498d458eae1c9faeb229482bfc7c11",
       "source": "scripts/adapters/maps/sun/sun_cache_file.gd",
       "target": "scripts/adapters/maps/sun/sun_cache_file.gd"
     },
@@ -616,7 +616,7 @@
       "target": "scripts/adapters/maps/sun/sun_page_gather.gd"
     },
     {
-      "sha256": "0251294ed2cc8dffc067346b760a49aea1f62f1edf539ca12c5479ae3166a034",
+      "sha256": "a8e26402b7cba834d75d74b424c8570541370e64f3c9c593c243bf44310ef484",
       "source": "scripts/adapters/maps/sun/sun_trace_job.gd",
       "target": "scripts/adapters/maps/sun/sun_trace_job.gd"
     },
@@ -626,17 +626,17 @@
       "target": "scripts/adapters/maps/sun_edge_table_file.gd"
     },
     {
-      "sha256": "1fcd937a74e753f8fb1e3fa5f3c480aae0a1e7344968897246480e0395e0fab2",
+      "sha256": "bc38e5dc2194b7aa7ed17020ba04b44d8f0a66928e205ae259717f78ab1ae9c8",
       "source": "scripts/adapters/maps/sun_split_builder.gd",
       "target": "scripts/adapters/maps/sun_split_builder.gd"
     },
     {
-      "sha256": "3ff2d8cb220191ba66e7cf3bd0429aa40bc86c1ce2c1f93cada265af5a5e5545",
+      "sha256": "38349344a4b6d23c827dc1c0a49dd568b3e52bf5811562475ae5698e20d8f074",
       "source": "scripts/adapters/maps/sun_split_cache.gd",
       "target": "scripts/adapters/maps/sun_split_cache.gd"
     },
     {
-      "sha256": "8d5a0764b0c7a355a3c6453b9e04f3a617357ff97992ae94ec939647bfcf6694",
+      "sha256": "69a13c295a8f432be0bfa3ef117b7834c3bb2d83252ac34d5dbd37b139ee1e48",
       "source": "scripts/adapters/maps/unrouted_navigation.gd",
       "target": "scripts/adapters/maps/unrouted_navigation.gd"
     },
@@ -661,7 +661,7 @@
       "target": "scripts/adapters/movement/aiming_player_body.gd"
     },
     {
-      "sha256": "87eb19f4e7a8ee5744851f44562a0c35554a24f8a2c1b958467a59c823942267",
+      "sha256": "ccf94ad942044728075b2a4be8312b9a5ed998fe85305c0f4041aa7d2efbe798",
       "source": "scripts/adapters/movement/body_aim_rig.gd",
       "target": "scripts/adapters/movement/body_aim_rig.gd"
     },
@@ -671,17 +671,17 @@
       "target": "scripts/adapters/movement/body_eye_pose.gd"
     },
     {
-      "sha256": "035ca36b6b1f1cbd99b7f64daae24d5869dd8af03625e34bc4bcbd158678a55c",
+      "sha256": "a3411718f4d1c2459beffd7b5f3efd90e40b79775437a12ca7b2878e4c4f7557",
       "source": "scripts/adapters/movement/body_ground_probe.gd",
       "target": "scripts/adapters/movement/body_ground_probe.gd"
     },
     {
-      "sha256": "abdd06fbe007f947711cc347f2106fdcd09d47cbeabf7f3dab8451fcb2da00da",
+      "sha256": "3b9daf2066178bac3cc9e5ec8fd428e757da8edcff0012eb071ed03f2b8c09bb",
       "source": "scripts/adapters/movement/body_velocity_bookkeeping.gd",
       "target": "scripts/adapters/movement/body_velocity_bookkeeping.gd"
     },
     {
-      "sha256": "99cd3fccadc7ae038ce88c084679ed14a0c506bc5bd71bc20838a2eef48e9ee8",
+      "sha256": "33fcf12aca1c97bb45c19103dc78d9f7c20e0eed50136d21992092493607cf83",
       "source": "scripts/adapters/movement/body_view_between_ticks.gd",
       "target": "scripts/adapters/movement/body_view_between_ticks.gd"
     },
@@ -691,7 +691,7 @@
       "target": "scripts/adapters/movement/body_world_recovery.gd"
     },
     {
-      "sha256": "f0168fa8982b0e3e2b0f83a51f161a6ee8a10207643d8fbfaeec74e17d7a2705",
+      "sha256": "9403a6eb9deaac010677f208fe65f0be6c9d0f1d142df012c99b2341e5636114",
       "source": "scripts/adapters/movement/ladder_presence.gd",
       "target": "scripts/adapters/movement/ladder_presence.gd"
     },
@@ -711,12 +711,12 @@
       "target": "scripts/adapters/movement/movement_settings_loader.gd"
     },
     {
-      "sha256": "a6025c97e5b2445dea4bf55ba446d735c2ec78827519810a3cdddca75ee7182e",
+      "sha256": "17e65a6905a9c6bbb37e104b3a1ccabc9df9ff876d857d0fb0367ea465fb67ed",
       "source": "scripts/adapters/movement/player_body.gd",
       "target": "scripts/adapters/movement/player_body.gd"
     },
     {
-      "sha256": "c17bb4d8f4442812560963ddef776ce978abbdf5436537ee1abe81e6ee9d6971",
+      "sha256": "f0657109489138af10fd8044487a1a6aeafd06ebb1a50d985dc79e7ac41c07a1",
       "source": "scripts/adapters/movement/water_presence.gd",
       "target": "scripts/adapters/movement/water_presence.gd"
     },
@@ -756,7 +756,7 @@
       "target": "scripts/adapters/network_match/command_codec.gd"
     },
     {
-      "sha256": "9b621791360d3247efbd53205ffa057a20b9169fc17de660bda23339f7a569fb",
+      "sha256": "d69748b8934b9db1ccfac3f615248ea885c03a949f32817bc9e1fe87faadba83",
       "source": "scripts/adapters/network_match/command_uplink.gd",
       "target": "scripts/adapters/network_match/command_uplink.gd"
     },
@@ -811,7 +811,7 @@
       "target": "scripts/adapters/network_match/join_memory.gd"
     },
     {
-      "sha256": "bf79dc1a7466a24c3a8a7ced6bccad28da9e79a7a848fa721767a45c7b9be8cb",
+      "sha256": "6a6d7adcac061cf24a0eb6413d28916b17475e860865a3a866eed16060cdeb34",
       "source": "scripts/adapters/network_match/link_conditioner.gd",
       "target": "scripts/adapters/network_match/link_conditioner.gd"
     },
@@ -821,7 +821,7 @@
       "target": "scripts/adapters/network_match/mode_state_codec.gd"
     },
     {
-      "sha256": "1632a0b0d5a49c88e9c2feb4683a4f3e3f8d7222f8bb17f5058e54b7a8f1993f",
+      "sha256": "64ac19f8983a1741250e9370158c41809f27520bc1950fc7ab5fa6be61cc1bd3",
       "source": "scripts/adapters/network_match/net_protocol.gd",
       "target": "scripts/adapters/network_match/net_protocol.gd"
     },
@@ -851,7 +851,7 @@
       "target": "scripts/adapters/network_match/reliable_pacer.gd"
     },
     {
-      "sha256": "7436b93b52cbe8fe9fe1d6ed7ee126a11cf7a24c67caa5d67fe2293856ae2775",
+      "sha256": "5a3c4e3c8c5b0bdcb661bb25b18a5ff6794e886fa9a8f104be72142122981a56",
       "source": "scripts/adapters/network_match/remote_command_provider.gd",
       "target": "scripts/adapters/network_match/remote_command_provider.gd"
     },
@@ -901,7 +901,7 @@
       "target": "scripts/adapters/release/release_data_pack.gd"
     },
     {
-      "sha256": "ea9b98767f95cde9db99fb7a188b5f1600ffe176f5dd64dd1966c79319c24a3d",
+      "sha256": "de2a749de12b1512bf894407e38c6e6e13fb98db3a8b2f190d8c9fa015056a78",
       "source": "scripts/adapters/settings/dev_switches.gd",
       "target": "scripts/adapters/settings/dev_switches.gd"
     },
@@ -936,7 +936,7 @@
       "target": "scripts/adapters/weapons/projectile_world.gd"
     },
     {
-      "sha256": "f68a4a5556db29e0fa5752dc45d2266d573385fdf14a0878f5e515092b474a29",
+      "sha256": "36ca4f32964a76b9ea46305486b4652b593ad96d056d55567d61b6741f6f11e6",
       "source": "scripts/adapters/weapons/shot_world.gd",
       "target": "scripts/adapters/weapons/shot_world.gd"
     },
@@ -1061,7 +1061,7 @@
       "target": "scripts/domain/ai/behaviours/roam_behaviour.gd"
     },
     {
-      "sha256": "d5391baf18a0b6dedf4041445e84989a0ed83401d20469ff82b212c6a222dbfc",
+      "sha256": "ae700321356a7c3d573c886d1b970137983bbb74b58c5a38ab4c6582cdae01b5",
       "source": "scripts/domain/ai/behaviours/stance_table_schema.gd",
       "target": "scripts/domain/ai/behaviours/stance_table_schema.gd"
     },
@@ -1091,7 +1091,7 @@
       "target": "scripts/domain/ai/bot_observation.gd"
     },
     {
-      "sha256": "b3fa668b53ce6fb3011ef5e423270cb0891532887d9b23cde2c9f0617bdf2d61",
+      "sha256": "0d4d5779007e1c7edb8c5159255eb6fc067752cca548f7399bfff2b7a0f85a5e",
       "source": "scripts/domain/ai/bot_pistol_pair.gd",
       "target": "scripts/domain/ai/bot_pistol_pair.gd"
     },
@@ -1111,7 +1111,7 @@
       "target": "scripts/domain/ai/bot_view_cone.gd"
     },
     {
-      "sha256": "6c5ef65442b88c112f79ee1dd0837e9971f6c4d86da8b783fd5f45863f0efdd8",
+      "sha256": "0807e95b6b4909c9a5d3b5da6511cd040c5118165ee7a9ae006241fb6fb542e1",
       "source": "scripts/domain/ai/bot_weapon_choice.gd",
       "target": "scripts/domain/ai/bot_weapon_choice.gd"
     },
@@ -1121,12 +1121,12 @@
       "target": "scripts/domain/ai/bot_weapon_class.gd"
     },
     {
-      "sha256": "d69bce5ae102cc4f691e1bbf8b4beb99f9d10a2b8c6c0d439c5d7fe79e0a04ae",
+      "sha256": "c973a7fef9987f091f63fe9eda296efc8949911d00cf6f13421bdbb40cdf5b2e",
       "source": "scripts/domain/ai/data/bot_plans.json",
       "target": "scripts/domain/ai/data/bot_plans.json"
     },
     {
-      "sha256": "d4dfe0ffee0ce260413c7cb261ea79f6524cb628b4d6f2ba8588fa684322997a",
+      "sha256": "2a8c2aea25977dcb8f78439eea841c8a2918e30868118d023475956ff8bdb98f",
       "source": "scripts/domain/ai/data/bot_roles.json",
       "target": "scripts/domain/ai/data/bot_roles.json"
     },
@@ -1186,7 +1186,7 @@
       "target": "scripts/domain/ai/explore_team_channel.gd"
     },
     {
-      "sha256": "0e2216c8770bcef517239c4b8fd866ddb1400219b73982b1745185d2d71560d0",
+      "sha256": "4aba208e25a7906136039773be82b98e245823a570aabfcbbcae8a2b0e0da825",
       "source": "scripts/domain/ai/follow_point.gd",
       "target": "scripts/domain/ai/follow_point.gd"
     },
@@ -1196,7 +1196,7 @@
       "target": "scripts/domain/ai/hold_spots.gd"
     },
     {
-      "sha256": "2a4f618bed4031cdd60ee47b65a27c82b3222c57032c681f2ce0958c4eaa1458",
+      "sha256": "b59cd25752b8e9131db53e6b528dc90bd7028309f709418958838e93223c8fd2",
       "source": "scripts/domain/ai/navigation_observation.gd",
       "target": "scripts/domain/ai/navigation_observation.gd"
     },
@@ -1221,7 +1221,7 @@
       "target": "scripts/domain/ai/plan_table.gd"
     },
     {
-      "sha256": "d2f182025a4f2cb8b4373e1f94e0544daa61d48fcc3744ea367ea067c053ec41",
+      "sha256": "82ad1c0bdcabd293e035de956fc90d3b40873e0a8b9f11042402954120d7f680",
       "source": "scripts/domain/ai/reflex_triggers.gd",
       "target": "scripts/domain/ai/reflex_triggers.gd"
     },
@@ -1251,7 +1251,7 @@
       "target": "scripts/domain/ai/sound_perception.gd"
     },
     {
-      "sha256": "7d1e670c256f8b62f2f58706d99baccae7a6737ec5d02e2429c77753f141faf5",
+      "sha256": "26237859ec1c530822c4a3a3ad170741b1a9c1211f4fe3b7c5317851cae5258b",
       "source": "scripts/domain/ai/team_bag_escape.gd",
       "target": "scripts/domain/ai/team_bag_escape.gd"
     },
@@ -1286,7 +1286,7 @@
       "target": "scripts/domain/ai/team_positions.gd"
     },
     {
-      "sha256": "338f4ab7a40cd3f3025e25a1496ec776b7ce0ffdf8a1b29b4907024fc44d3999",
+      "sha256": "af6774c3c7cb6a94e0966f2a7fb47c08690f4ec70de69c3b7444e8480bc276c3",
       "source": "scripts/domain/ai/team_roles.gd",
       "target": "scripts/domain/ai/team_roles.gd"
     },
@@ -1321,7 +1321,7 @@
       "target": "scripts/domain/aim/aim_contracts.gd"
     },
     {
-      "sha256": "33c780a054123bc89e1052cf04324d68865fb3ab4a2c49f4b95c55da5dc1d8f5",
+      "sha256": "d4e0835caac1f51669d52ea756d57b8cb8fabcf91b9e398ac5a4cb671bd03c00",
       "source": "scripts/domain/aim/aim_debug_views.gd",
       "target": "scripts/domain/aim/aim_debug_views.gd"
     },
@@ -1336,7 +1336,7 @@
       "target": "scripts/domain/aim/aim_pose_solver.gd"
     },
     {
-      "sha256": "d582490887a167c937fd5920e68e759f08cfc28bf720b80d59224d6b41010a6b",
+      "sha256": "aa4f42bd2ef5deefbe10736b705e8d0b3a47c07b81bcf85e6e140bcdc4eb67ed",
       "source": "scripts/domain/aim/aim_settings.gd",
       "target": "scripts/domain/aim/aim_settings.gd"
     },
@@ -1346,7 +1346,7 @@
       "target": "scripts/domain/aim/boxed_free_aim.gd"
     },
     {
-      "sha256": "546476e20782bf601fd29716aa11982f666db959e86378ee35fea39526aa0f22",
+      "sha256": "b9d2fee12494fcdf1909f0eee7cb9cc2f36a81d5a19344370dc64c4d7e42db13",
       "source": "scripts/domain/aim/data/dynamic_aim.json",
       "target": "scripts/domain/aim/data/dynamic_aim.json"
     },
@@ -1371,7 +1371,7 @@
       "target": "scripts/domain/aim/iron_sight_motion.gd"
     },
     {
-      "sha256": "33fc682e82c617941630118ec1b2c5ae2fe1de67fd2daecc1938fc110f972058",
+      "sha256": "a5c71e56f4355117229df55e61fd7970af58fe44da0a635829b7722a0c119dbb",
       "source": "scripts/domain/aim/physical_recoil_profile.gd",
       "target": "scripts/domain/aim/physical_recoil_profile.gd"
     },
@@ -1396,17 +1396,17 @@
       "target": "scripts/domain/aim/weapon_aim_state.gd"
     },
     {
-      "sha256": "d6fca62eed6efe8974d4977f9908a2d8929b872bcd86cc16f531faabf958cd50",
+      "sha256": "cdb58f18a642fa6db52950e12db4fab099d44c90860b36acf259296e7f717f4b",
       "source": "scripts/domain/characters/animation_config.gd",
       "target": "scripts/domain/characters/animation_config.gd"
     },
     {
-      "sha256": "6591b3622c6f8840cfe77721939eacd72178fa9c2b6e741683802a4f7e839292",
+      "sha256": "b07baad7a0c43caf71319033be868111ebbea9e9e5eb837772d47eb208587da2",
       "source": "scripts/domain/characters/body_angles.gd",
       "target": "scripts/domain/characters/body_angles.gd"
     },
     {
-      "sha256": "5ecfe7350993f3c04d4914dc40f0e4677675ab7636a192ef70e2b0c8508212bf",
+      "sha256": "d720ddfa3efa76e6215d645d84b5f3867c177b47631dd42d332d3a7d78820e3c",
       "source": "scripts/domain/characters/character_anim_state.gd",
       "target": "scripts/domain/characters/character_anim_state.gd"
     },
@@ -1416,47 +1416,47 @@
       "target": "scripts/domain/characters/character_roster.gd"
     },
     {
-      "sha256": "385a791bf766ae78d58e82dcd0dddeca756fcdb5e2eabb94f4ffe624247cb6d3",
+      "sha256": "35dc2096933ec3c2f9cbf9a3b8d801f102997d1e64744fbd7f7de580410d29d1",
       "source": "scripts/domain/combat/collision_layers.gd",
       "target": "scripts/domain/combat/collision_layers.gd"
     },
     {
-      "sha256": "d6030dbe9e7b94b45dbb21279b6790a8772754fb26e96796f2ce965dd9a91be2",
+      "sha256": "41673c31ab3d5661a95de014a331e6b82db6cedcc9fcffb376600a6d79b72852",
       "source": "scripts/domain/combat/hit_locations.gd",
       "target": "scripts/domain/combat/hit_locations.gd"
     },
     {
-      "sha256": "59286c2a37cbf3692adf74c339ff5e850b9da26095ec01a832270fbcfcccce69",
+      "sha256": "37e72ad4a38fe3e7072acf11948daa010fbba3793d0bcd9845e11d2ab0b1d221",
       "source": "scripts/domain/combat/hit_model_data.gd",
       "target": "scripts/domain/combat/hit_model_data.gd"
     },
     {
-      "sha256": "55100b39f2fb38e0a8434aa126c90919016e4bbfb82e36919e81089e58e23802",
+      "sha256": "e8c93c66500ea62733cf52250bf47f5b3a3249870f4b3f98a25b5d5607d5b47d",
       "source": "scripts/domain/combat/hit_model_query.gd",
       "target": "scripts/domain/combat/hit_model_query.gd"
     },
     {
-      "sha256": "55777dc1c1c2fe7d955a3c9b2d8ce5936def4f0e60f587ae8c3eb43dc476d20e",
+      "sha256": "8bd53e640261d5394b3ee6c29f914ef6f2b6f62cbddb9b8a9ad249c01e6e17d5",
       "source": "scripts/domain/combat/hit_pose.gd",
       "target": "scripts/domain/combat/hit_pose.gd"
     },
     {
-      "sha256": "d4aab58e8169015a0cb37ae92c776d675acd76e20e5d2608b50b2b7d0bdf3211",
+      "sha256": "8d3ece895605985deddc97449dd99ddc97f3cbe720a71e493ce59de1e75b5bf4",
       "source": "scripts/domain/combat/shot_box.gd",
       "target": "scripts/domain/combat/shot_box.gd"
     },
     {
-      "sha256": "f4e0fa882f29ed78807e7a5cc6bb92bf2085066695aee32be4cc23441766abe4",
+      "sha256": "8bb9b67047117861bbe8481d8f3efea296dac18d85f4cd931471bb3e3f3c52cd",
       "source": "scripts/domain/combat/source_math.gd",
       "target": "scripts/domain/combat/source_math.gd"
     },
     {
-      "sha256": "416b0b4a3b569fc5a299df2aec411a2ec609e70826bf5db6722056b31cf54078",
+      "sha256": "b4a54dd18acaea35a24549c8d141c944383a411d089e53c47b2d9a31fb007427",
       "source": "scripts/domain/content/content_abi.gd",
       "target": "scripts/domain/content/content_abi.gd"
     },
     {
-      "sha256": "a2b0997419b133930edd8fbbd8397ff303788f9b46c2af632d4f8c74216a80ac",
+      "sha256": "70e9beeb2db627e5b8c524ceafbc9091712aa1a3bb7e12ef6655d678f9402277",
       "source": "scripts/domain/content/content_aliases.gd",
       "target": "scripts/domain/content/content_aliases.gd"
     },
@@ -1511,7 +1511,7 @@
       "target": "scripts/domain/content/content_setup_text.gd"
     },
     {
-      "sha256": "bea2193abfbc9d7c9db672aa04d5e54ef91534024ece6634bfae29f31a52d7e6",
+      "sha256": "157e2e5587b1ea41c7d1f81fb6a53f13c77e794d82ccc62295ade4dce5342685",
       "source": "scripts/domain/content/map_bake_record.gd",
       "target": "scripts/domain/content/map_bake_record.gd"
     },
@@ -1521,17 +1521,17 @@
       "target": "scripts/domain/content/original_game_source.gd"
     },
     {
-      "sha256": "b2773a94a9f9cfdf68e4748688eed29e5ade0406c9820346ecb38a3af1b0bb79",
+      "sha256": "e030c0994d4b7c3e8a4697ec48d104ad4b1c3edc189ecd2861195c6f8c45b940",
       "source": "scripts/domain/damage/damage_model.gd",
       "target": "scripts/domain/damage/damage_model.gd"
     },
     {
-      "sha256": "c3c48bab1d6c053ded4f234e99c35b76403872121edc1d4216766cff8d984250",
+      "sha256": "2e2e401d4cdd418b5a066046db560f7e2c75c8ba9306c01793b3ceba2caaac69",
       "source": "scripts/domain/damage/damage_request.gd",
       "target": "scripts/domain/damage/damage_request.gd"
     },
     {
-      "sha256": "c03a4c80e1a6956c14d09edab39e32a55cdcd17fc904962aa8413b074f4ea6af",
+      "sha256": "e663177ac1128b918fc252592f4da241e3bc0e7b8385891df93861c79374288b",
       "source": "scripts/domain/damage/damage_result.gd",
       "target": "scripts/domain/damage/damage_result.gd"
     },
@@ -1541,27 +1541,27 @@
       "target": "scripts/domain/damage/damage_settings.gd"
     },
     {
-      "sha256": "9bf13da62a1257a357ceb488a9582a8880d687cea84bd18cf051605b7831c966",
+      "sha256": "70c2d9f7208021efe4d0f1868dca0a4dfd259595fd3ca8f6e9c31317b8c969ba",
       "source": "scripts/domain/damage/location_damage.gd",
       "target": "scripts/domain/damage/location_damage.gd"
     },
     {
-      "sha256": "6575aa5dbab5e85377e09790f5dc694b01c2d6dee4985eff3c7aacc46961fd56",
+      "sha256": "0483daf5dd16a1ca6735cbc8686352bf725b7f2f84b603f6e48241bd9d54a030",
       "source": "scripts/domain/damage/target_state.gd",
       "target": "scripts/domain/damage/target_state.gd"
     },
     {
-      "sha256": "2792a2fa6e20a95a3ab2a9740e291e5fcf9e50e95af7c7146708c7292a28207e",
+      "sha256": "be769ec08246b4461bf77b4a76c4c0d3bdd2e213307b151748b995e27d6bbac0",
       "source": "scripts/domain/death/body_queue.gd",
       "target": "scripts/domain/death/body_queue.gd"
     },
     {
-      "sha256": "5658efa21132478e163f6e0125f576c70e98f556c446f191a670b9342d413618",
+      "sha256": "5e444cf66d58694a76e390f7bd130cd6b4b1925e1432c3283f3f779dd8542b1f",
       "source": "scripts/domain/death/death_anim_rule.gd",
       "target": "scripts/domain/death/death_anim_rule.gd"
     },
     {
-      "sha256": "469a11ac80901e0d446da65d0fac3929ac96cb52b3cce2fb9d54f1f25b5d93a4",
+      "sha256": "0f37c9ae267757a7a3c440fffee71b85e95a025ab4494d9bb6e7cb23ffa4b249",
       "source": "scripts/domain/death/death_record.gd",
       "target": "scripts/domain/death/death_record.gd"
     },
@@ -1576,27 +1576,27 @@
       "target": "scripts/domain/input/data/controls.json"
     },
     {
-      "sha256": "2e7109b62d5eb26ef9662c0102ac313d7930d67b5f33a22b6529d3fac4dbe14b",
+      "sha256": "d37bac967cc77ec75a4af4fb0765f1fbfe5cb2cb0ac11f534e428310ff7db70a",
       "source": "scripts/domain/items/inventory_item_rules.gd",
       "target": "scripts/domain/items/inventory_item_rules.gd"
     },
     {
-      "sha256": "aea87b48258d6276a05bcce44afa016a5173e573ef160e2b4ad9f5ac74a3340e",
+      "sha256": "0ed528b18b999db12f333458fa76da9e112b7a43b0a00e298625b82d1da07321",
       "source": "scripts/domain/items/item_catalogue.gd",
       "target": "scripts/domain/items/item_catalogue.gd"
     },
     {
-      "sha256": "c032d25ec4a959f7048d1737381bdc072f75b32d9c33dd9edae4a0cce0ed83c5",
+      "sha256": "82eb28703f52aafc9f50a599cbff6c421d0938e35edc3e24b320cd8dbe6fa29a",
       "source": "scripts/domain/items/item_flight.gd",
       "target": "scripts/domain/items/item_flight.gd"
     },
     {
-      "sha256": "a41eaf97b80a8c18b902d05901d0f760159c0b9612108bd5184845f3194c6fdd",
+      "sha256": "92c19a13f19b7e7b3d5523a0e96479e649c898add8deffcf4a9148cc40f4263b",
       "source": "scripts/domain/items/world_item_registry.gd",
       "target": "scripts/domain/items/world_item_registry.gd"
     },
     {
-      "sha256": "3ba5ffef68705e6e43f1f4643f1ffca9915dcde17d80819e2ec90157bb0d7bfd",
+      "sha256": "3644fde786000c819f20701167ef6896eb786cf92e94697a51349cd78803a0ea",
       "source": "scripts/domain/launch/launch_arguments.gd",
       "target": "scripts/domain/launch/launch_arguments.gd"
     },
@@ -1621,7 +1621,7 @@
       "target": "scripts/domain/loadouts/economy_inventory_check.gd"
     },
     {
-      "sha256": "44d977e5a0b17d3ad445363cd5cd9a617d69b779302e1e85047185d0c3dbfb28",
+      "sha256": "f1d81eff35d8e961523b9c645d3eebc343b4560d091b2528b36da1de83856b41",
       "source": "scripts/domain/loadouts/economy_snapshot.gd",
       "target": "scripts/domain/loadouts/economy_snapshot.gd"
     },
@@ -1636,17 +1636,17 @@
       "target": "scripts/domain/loadouts/participant_weapon_state.gd"
     },
     {
-      "sha256": "cee72994a82615dc81c8749455b7a8474b018b237cc48894a0cc77b316df541b",
+      "sha256": "a5d52693381e7e320119292552a8fee7f34ad0e115da16f569a2557c38b9ae1e",
       "source": "scripts/domain/maps/data/sun_edges.json",
       "target": "scripts/domain/maps/data/sun_edges.json"
     },
     {
-      "sha256": "da79dfe73f29420d1d695615b19b1a7525620feacfaf7035523a59ba7605b47b",
+      "sha256": "b4f64ecbc5b0245e4230b6d6016ab66764310cf05204accaf0cd90cf6fdb4c36",
       "source": "scripts/domain/maps/escape_zones.gd",
       "target": "scripts/domain/maps/escape_zones.gd"
     },
     {
-      "sha256": "974f2dfe9bcd02c965d0a0c6436b40b107ea5c7a9146ba87a6d4910ccbee0e0b",
+      "sha256": "2cf93d7da44da82af3c30ad2d54b9fa9062d74982051f90f8d54f2575ca70893",
       "source": "scripts/domain/maps/map_area_rules.gd",
       "target": "scripts/domain/maps/map_area_rules.gd"
     },
@@ -1656,57 +1656,57 @@
       "target": "scripts/domain/maps/map_catalogue.gd"
     },
     {
-      "sha256": "6f37b516b94ce8d669eae13beaaeef2982b2319a8b77b12416d7a67bcdfc6e24",
+      "sha256": "008478004121a9c6c087dd3f21e511a0245bf369dec0f9be3cdc86bbb219e4d4",
       "source": "scripts/domain/maps/map_entity_rules.gd",
       "target": "scripts/domain/maps/map_entity_rules.gd"
     },
     {
-      "sha256": "2e4e6d67922aa19d0d4ecdac7e6888edda24d018b83c0f854669ba13d7f8a490",
+      "sha256": "41d6fb544216768f2b4272f17a7a79503bc9b12151ad8ba22a549d69270be2b5",
       "source": "scripts/domain/maps/map_entity_state.gd",
       "target": "scripts/domain/maps/map_entity_state.gd"
     },
     {
-      "sha256": "54c425231c0f05571afbfabb85ad0e9680eb310fbe77586d050bce5168631d01",
+      "sha256": "2be1ef67a5c464b46c4c93c6d1b00efd161b53780c810dd790dee8be1871aef6",
       "source": "scripts/domain/maps/map_farclip_rules.gd",
       "target": "scripts/domain/maps/map_farclip_rules.gd"
     },
     {
-      "sha256": "2e8367777ae0d13a593acc2d893c9953dd6290077cdf3d9759c50fc7c3cff394",
+      "sha256": "4aa522071f65cdc468b066f96084b7791db4d34abcb8c24061fb07dcec8224ef",
       "source": "scripts/domain/maps/map_item_rules.gd",
       "target": "scripts/domain/maps/map_item_rules.gd"
     },
     {
-      "sha256": "b11884609d72ba2eab0872524ac80fb144c12a2e10234867f940c911a2b8f6c3",
+      "sha256": "3abd4dd6f57eb6f4cdf0cb1a78b2bf2872b2fd95d5987deea2fd29bed6fd0905",
       "source": "scripts/domain/maps/map_ladder_rules.gd",
       "target": "scripts/domain/maps/map_ladder_rules.gd"
     },
     {
-      "sha256": "f4a8f29742c66511e6f043f4b14bf53f6117cb6dc950cce4391c9b65da146911",
+      "sha256": "e77b8123a5e02c70ef010ed49e8cab87b8da87b0d76653c2b80e36797d160af2",
       "source": "scripts/domain/maps/map_mode_census.gd",
       "target": "scripts/domain/maps/map_mode_census.gd"
     },
     {
-      "sha256": "7961ba005c1c684ad3e96f02ce17f94e832309b53f7c6b5bc0f984206a06885b",
+      "sha256": "4b106088aa6f8f2c4e6665ed584417b6bd9d55cda7f95bbc14adf97467007ba7",
       "source": "scripts/domain/maps/map_periodic_movers.gd",
       "target": "scripts/domain/maps/map_periodic_movers.gd"
     },
     {
-      "sha256": "2c482d4fb38d0309119fc57add3d7db24b781e01c91d74fb091a5424652218bd",
+      "sha256": "0fcb2e7558cff79645b2700206c1812ad5dcf9f96481a08989e88e226d086196",
       "source": "scripts/domain/maps/map_round_reset.gd",
       "target": "scripts/domain/maps/map_round_reset.gd"
     },
     {
-      "sha256": "532af69b6c17c18df81a9ec258ce49f8ab8b15c5883eb61e116f9025b1a98bfe",
+      "sha256": "4c4a71289a9a6d973ceb7d2a914290905aba15fe1fdf044f50e2ae7bb365a8b1",
       "source": "scripts/domain/maps/map_speaker_rules.gd",
       "target": "scripts/domain/maps/map_speaker_rules.gd"
     },
     {
-      "sha256": "b0840f50a94f28f030a0cded313ff2b48690b82c7aa4016456805d7c57ea9139",
+      "sha256": "9e8798039c0a4830c682229c38c2659002d3c649df2af928f75240857f3f8d97",
       "source": "scripts/domain/maps/spawn_provenance.gd",
       "target": "scripts/domain/maps/spawn_provenance.gd"
     },
     {
-      "sha256": "698c56e0195deb803922ce12a3b81061058d8fd8359647d6565fc155ca1be267",
+      "sha256": "2041fe86569589617bcaa703c7f4c279ac5539bd36057fbf3023df7002cb9ab0",
       "source": "scripts/domain/maps/spawn_selection.gd",
       "target": "scripts/domain/maps/spawn_selection.gd"
     },
@@ -1716,12 +1716,12 @@
       "target": "scripts/domain/maps/spawn_telefrag.gd"
     },
     {
-      "sha256": "016d229f1fd2aafeabd8ae73f80b4b77eda47d2b2f60db20c862581042a83964",
+      "sha256": "4d4b1f7a292bd6090dac9cc62f548fae7ca177881fe388ab0645af4b26a1ba2f",
       "source": "scripts/domain/maps/sun_edge_table.gd",
       "target": "scripts/domain/maps/sun_edge_table.gd"
     },
     {
-      "sha256": "fa13610348cd3682e46594a36d59cf9c7ef46ae70250df0fc8ff63a4b046c19d",
+      "sha256": "c196f81f0b524a7cf66885b206ce995b0ec5576f9492c39a48e9f140a20570b8",
       "source": "scripts/domain/match/bot_name_roster.gd",
       "target": "scripts/domain/match/bot_name_roster.gd"
     },
@@ -1746,12 +1746,12 @@
       "target": "scripts/domain/match/match_config.gd"
     },
     {
-      "sha256": "c06ac83298a786632d0d2062e54ec6c94bb060897e63d3dce30d6cbe830d98f0",
+      "sha256": "f703fb22653577c534fdef42f3899cbe850a67e2cda4a24683e88a2ba909d097",
       "source": "scripts/domain/match/match_state.gd",
       "target": "scripts/domain/match/match_state.gd"
     },
     {
-      "sha256": "f09c0eeacea0b7c2a88b5defc8181f99dfb6f272987ce0df1e19b65ae08a2390",
+      "sha256": "02c3355363fa877718bad0004bb9d305ff7592621dd894d4b112f19718c963e9",
       "source": "scripts/domain/match/mode_choice.gd",
       "target": "scripts/domain/match/mode_choice.gd"
     },
@@ -1786,7 +1786,7 @@
       "target": "scripts/domain/match/setup_row_values.gd"
     },
     {
-      "sha256": "9b132b43953e078a9620bb283ea4bb76b11b0c3a9b626bc0d83ea8d4e492f5b6",
+      "sha256": "6a75f680ade380150f13d2d714305a1e6e35d1ab22ca74bd14c46707eb8ce3c2",
       "source": "scripts/domain/menu/data/screens.json",
       "target": "scripts/domain/menu/data/screens.json"
     },
@@ -1806,7 +1806,7 @@
       "target": "scripts/domain/menu/menu_overlay.gd"
     },
     {
-      "sha256": "b328e66cfc85b729c11844ab72d94d31d2455c6f064694a0579eeeaab227af0d",
+      "sha256": "c2bda7d6e665993ce18ea5b1e9fc12034feeede2bfc651d317e0b360348b403c",
       "source": "scripts/domain/modes/bank_robbery_rules.gd",
       "target": "scripts/domain/modes/bank_robbery_rules.gd"
     },
@@ -1816,82 +1816,82 @@
       "target": "scripts/domain/modes/bank_robbery_waves_rules.gd"
     },
     {
-      "sha256": "d574e18998066815b3fd074d23910aeccc870d9472690ca9e00367e7f4a8813d",
+      "sha256": "e28e8fa4376d7b52537c59879d5b1fb6731fe6044d88bcba2ee3a7ba941eb369",
       "source": "scripts/domain/modes/deathmatch_rules.gd",
       "target": "scripts/domain/modes/deathmatch_rules.gd"
     },
     {
-      "sha256": "3e04f619ec6c6de5f8d15bcdd9d009305db4f13d48a97df703d0c39698c08868",
+      "sha256": "96bbb34bdca92692bea1b7893020c4123fd683b809690634dad10bda1fe6d722",
       "source": "scripts/domain/modes/duel_intro.gd",
       "target": "scripts/domain/modes/duel_intro.gd"
     },
     {
-      "sha256": "3221fe35ddf7c5ecd9e33dc8846d422f65189cc67e69bdc74586efa336bda1a9",
+      "sha256": "54a0c85ec430da7908b95cc8b1dee7375cf6760e0fa005ff044bce8428802b42",
       "source": "scripts/domain/modes/duel_part_inputs.gd",
       "target": "scripts/domain/modes/duel_part_inputs.gd"
     },
     {
-      "sha256": "5c0eb223df7003c4ad0423f569c1752c7fc601edb331ead7e9b62d72e53f99f4",
+      "sha256": "d0eda5a77380ea8c0b9fed207741fc3cd5f1c055c2ffea7cc94eb133bc293a2d",
       "source": "scripts/domain/modes/duel_parts.gd",
       "target": "scripts/domain/modes/duel_parts.gd"
     },
     {
-      "sha256": "a2abe45adcea31b96793cf2909577774093245448fb545d7b5942b6365e39dc2",
+      "sha256": "82608f023129ff87ff1720b6a11bc22fb443b37b25b5ebbc3a9254b5ae778414",
       "source": "scripts/domain/modes/duel_rules.gd",
       "target": "scripts/domain/modes/duel_rules.gd"
     },
     {
-      "sha256": "89d847e0654f6a16959e0980863ea28a13092dc2c8bfd1afe430b3eaf21ae4b9",
+      "sha256": "668f24f4f1d5364fdbefa8ffed9e78d76a1690a33c9af390b18dc49968ae84a0",
       "source": "scripts/domain/modes/duel_schedule.gd",
       "target": "scripts/domain/modes/duel_schedule.gd"
     },
     {
-      "sha256": "907358a22928dcaad2d81191033fd71e8e0de339eb2f82faa14173040fc1cad3",
+      "sha256": "8639f29b198c0ac78879027fd2d5cd3e7eca6b44d9306fd3bd4fdae045178532",
       "source": "scripts/domain/modes/duel_seating.gd",
       "target": "scripts/domain/modes/duel_seating.gd"
     },
     {
-      "sha256": "bdb79535e180494e397151e7041266ce560fd7a8640bae3e4ab62ebc0999a523",
+      "sha256": "384267c8ca14b8297cfe564e2b4bc84397b72a67bd519167ec24fb2c578bccfa",
       "source": "scripts/domain/modes/gametype.gd",
       "target": "scripts/domain/modes/gametype.gd"
     },
     {
-      "sha256": "3ebe01ecdc84c04c7cffe344c64f267e16b71bae0786b479137e82ee5272cbf6",
+      "sha256": "605986409eb64b984a018778ac93c96403860a5a9e61b458f75bb883f5865de4",
       "source": "scripts/domain/modes/match_rules.gd",
       "target": "scripts/domain/modes/match_rules.gd"
     },
     {
-      "sha256": "6b52134fc5a74ee824d6937c1c4ac65e9fc828bf89d316c7164a53d9f406ee0c",
+      "sha256": "0c1eb336a066cca3dce83e241804ea649caa2bc71d2898ec5b2b54bf311a7bba",
       "source": "scripts/domain/modes/mode_config.gd",
       "target": "scripts/domain/modes/mode_config.gd"
     },
     {
-      "sha256": "633dc0010e0fc9e461a12f53392aba953f98cfa5f47dcaad134b88d6c36d52cc",
+      "sha256": "e6b13fbe5b44873d042cb4ea79c6a29f595cd4f56bec5a3873abc9102fa77b97",
       "source": "scripts/domain/modes/robbery_state.gd",
       "target": "scripts/domain/modes/robbery_state.gd"
     },
     {
-      "sha256": "8c9a3e9eb5aa669e3f5e190f774a63705f33d27d36a9853dba02ffeb7c86e60a",
+      "sha256": "f2c25d7bed5555ded7e898b45fcb130c7e2af2b1c887b26ca2805668ed1cdfb3",
       "source": "scripts/domain/modes/round_rules.gd",
       "target": "scripts/domain/modes/round_rules.gd"
     },
     {
-      "sha256": "199595d0d7d958260205cee1b7cbe39283de94a0b38f9fa8582b73bc78e2ae20",
+      "sha256": "391c6ab5aec2f07267ada9ba09f2373b4b22e2f53aa9ac9af6dd903ab0ea6934",
       "source": "scripts/domain/modes/round_settlement.gd",
       "target": "scripts/domain/modes/round_settlement.gd"
     },
     {
-      "sha256": "89be6ff8f580c8f9602e8b367760232c97e8d1246e20c1fa61fe26c7c2abb0b6",
+      "sha256": "2335f8e41426bb7bb5a412e6424ae219f9239ec67bc320b5d196cbf19d98948d",
       "source": "scripts/domain/modes/round_state.gd",
       "target": "scripts/domain/modes/round_state.gd"
     },
     {
-      "sha256": "0cfd341e5773fc85314e161b37f85facf4bd13393e52e33cfb9bd0fc90fb8697",
+      "sha256": "751c978a185113d49f440ec5d3e668d648f36c8af4a4cc83a279d18d6c634e5d",
       "source": "scripts/domain/modes/team_deathmatch_rules.gd",
       "target": "scripts/domain/modes/team_deathmatch_rules.gd"
     },
     {
-      "sha256": "66f99122c9b13df3c1be42a90a7a01f200a07e5e7c5441ecbdd2b35830c3f253",
+      "sha256": "9d4fdae9dd65226ed6bec6c226ecfa21aebd90e2c6cf73db7fdee9b80891369a",
       "source": "scripts/domain/modes/team_state.gd",
       "target": "scripts/domain/modes/team_state.gd"
     },
@@ -1901,12 +1901,12 @@
       "target": "scripts/domain/modes/wave_respawns.gd"
     },
     {
-      "sha256": "1b800a7ec6163a826d1032f8a03046d23381a16b08266ac99f8201b5044b8d17",
+      "sha256": "3f54756a334390fdbf6ea62f684ce153b7e37e3d9b2efcfc1aef80a9b4ceb9c6",
       "source": "scripts/domain/movement/lean_rules.gd",
       "target": "scripts/domain/movement/lean_rules.gd"
     },
     {
-      "sha256": "af2c0eaefbffc963c7ad476303c459dc14b9eacf96ee78f08049673302b367ae",
+      "sha256": "79ade58098b3d53b18fb1c0c2df7dca4bfdb82f90c60ecfdc9b07b351d6d2519",
       "source": "scripts/domain/movement/lean_settings.gd",
       "target": "scripts/domain/movement/lean_settings.gd"
     },
@@ -1931,7 +1931,7 @@
       "target": "scripts/domain/movement/movement_rules.gd"
     },
     {
-      "sha256": "7f8edf689cf9c0d36d6be44d8bb6334de234c71cfe6375816539537c41458ce8",
+      "sha256": "b57792435328e89bb8b8157e290eda8e5ec3653c5bc1b6616818c2fc3b86fc6e",
       "source": "scripts/domain/movement/movement_settings.gd",
       "target": "scripts/domain/movement/movement_settings.gd"
     },
@@ -1941,17 +1941,17 @@
       "target": "scripts/domain/movement/movement_state.gd"
     },
     {
-      "sha256": "504a8201a7e1bcf3546a4bc3844b569e975d9d5eb0c9316b5f8db094811dd8aa",
+      "sha256": "bf3c1aaccedf1d658cb7f9aed998e302298e12d87a9bfc8ef12984d03f76b09e",
       "source": "scripts/domain/movement/source_pmove.gd",
       "target": "scripts/domain/movement/source_pmove.gd"
     },
     {
-      "sha256": "5b45761d18482fd4df95c691e770fd3340188242687a2c5743f062b986104426",
+      "sha256": "1e5ca538d115d4dee134916131d1f269592d6a6982d5e630567097fab0dc80b2",
       "source": "scripts/domain/movement/source_pmove_bridge.gd",
       "target": "scripts/domain/movement/source_pmove_bridge.gd"
     },
     {
-      "sha256": "7c18b8a9ab386a2d39b18108e21d1d13c51490a27ac6b9474d5479a600125d76",
+      "sha256": "b4ce64792174021b0f6b8f1822416fa853a0b4044023b842399ffaafb8cc66e2",
       "source": "scripts/domain/movement/water_movement_rules.gd",
       "target": "scripts/domain/movement/water_movement_rules.gd"
     },
@@ -2021,7 +2021,7 @@
       "target": "scripts/domain/settings/bounded_config.gd"
     },
     {
-      "sha256": "087d6d8a866e00b5b1f09a7adb83f4fe6a05e9c8edf794c73b9b385a34473b55",
+      "sha256": "903f33ad38fdbc29fa3f22a168914136d3ed1c8651123573f8602f0d46084d04",
       "source": "scripts/domain/settings/data/settings.json",
       "target": "scripts/domain/settings/data/settings.json"
     },
@@ -2051,32 +2051,32 @@
       "target": "scripts/domain/smoke/smoke_profiles.gd"
     },
     {
-      "sha256": "4a74b47c3afe3967d8fc0eeb1b8a817ec0ec69e7cab3bcae6100326abd249115",
+      "sha256": "f16e11f456838885a751bcefd4306145bcb0520b41c5c7022f2c72f748fed340",
       "source": "scripts/domain/space/source_axes.gd",
       "target": "scripts/domain/space/source_axes.gd"
     },
     {
-      "sha256": "5adde833d543f9e63034002ef0390e3f11abb2e356ced00aad63117d75670b95",
+      "sha256": "7e74bd90721e38783b70fbf68909d69bd3a41181a895de3952128818444b2a24",
       "source": "scripts/domain/spectating/spectator_move_rules.gd",
       "target": "scripts/domain/spectating/spectator_move_rules.gd"
     },
     {
-      "sha256": "846e6dd455b817ae68049cf073752ad2f54accbb038a3f15e4e6d36dbed79bd9",
+      "sha256": "d1c36d88b837d3da1c39c05ca5916e9cd03683d271315ab4de1c58c9a56fd5b0",
       "source": "scripts/domain/spectating/spectator_state.gd",
       "target": "scripts/domain/spectating/spectator_state.gd"
     },
     {
-      "sha256": "070fdbe7dc7319ad3a2660caa6ddda5410a84f6b2694bfb5ce56f26697afb9b9",
+      "sha256": "da8aa05c775e192d609eee35024daa1b9ccfda6071360948007235db11d43a31",
       "source": "scripts/domain/view/view_bob.gd",
       "target": "scripts/domain/view/view_bob.gd"
     },
     {
-      "sha256": "017743479c016299548ebb7a28d0c771cfe6a6666078313936d2b5d98709d486",
+      "sha256": "852b4e7ed76dad2c7fd2bf012ecd4b43a88b114e355a37ea1a2e58b409da02e0",
       "source": "scripts/domain/vote/match_vote.gd",
       "target": "scripts/domain/vote/match_vote.gd"
     },
     {
-      "sha256": "1e41708227fa6e1d119fe1ccea104bda2472227afa0996f434129b34d86a9c99",
+      "sha256": "40c63b454c264999362337f1bc3342251613057ad75e86b288cd86856ab112dd",
       "source": "scripts/domain/vote/vote_limits.gd",
       "target": "scripts/domain/vote/vote_limits.gd"
     },
@@ -2091,7 +2091,7 @@
       "target": "scripts/domain/vote/vote_words.gd"
     },
     {
-      "sha256": "fdbbb57426d1ce5e71da5bd28489656452381917e41e04182a5577108d31c5c7",
+      "sha256": "6336eba84a54212c89bd49d1907a0d40baa154138c20944b4f8102b72c812ed0",
       "source": "scripts/domain/weapons/data/aim_v2.json",
       "target": "scripts/domain/weapons/data/aim_v2.json"
     },
@@ -2106,7 +2106,7 @@
       "target": "scripts/domain/weapons/data/iron_sights.json"
     },
     {
-      "sha256": "d73a09cf955665b8a8d132d3764ddd41f5b74f0a222be2303f5d6c317eeae188",
+      "sha256": "ac4fff923d24912ebb597a02f90eebbabcb29964b5a6bb8acea0494eb0aec14a",
       "source": "scripts/domain/weapons/data/physical_recoil.json",
       "target": "scripts/domain/weapons/data/physical_recoil.json"
     },
@@ -2116,17 +2116,17 @@
       "target": "scripts/domain/weapons/data/private_sound_sources.json"
     },
     {
-      "sha256": "66057307b92ddb53c07b36b4b258a8cceed25a6d962b196c23e4567597f8034c",
+      "sha256": "44a41874ef6c50fe821f9b0949540c25f1df3e5d59f536ec1aecf1d606b43389",
       "source": "scripts/domain/weapons/data/weapon_registry.json",
       "target": "scripts/domain/weapons/data/weapon_registry.json"
     },
     {
-      "sha256": "11e1fd1a56a9ef8ee12534373aec6e47c4b788201d3024db2ac318f8a6c266c8",
+      "sha256": "d9f24f0ab9cc05d4dc48cd0e2d42e2f47c223d194244c2e5efbb16cceb896123",
       "source": "scripts/domain/weapons/gatling_mount_rules.gd",
       "target": "scripts/domain/weapons/gatling_mount_rules.gd"
     },
     {
-      "sha256": "c3455e196288047766292a2ea8936a16e5e7df55d103378d7ae2aaf6d0afa68b",
+      "sha256": "c46e8710a16b3e265416086a1fc8abba0e6d678e1f049740b1a7ed00787f1d1e",
       "source": "scripts/domain/weapons/gatling_state.gd",
       "target": "scripts/domain/weapons/gatling_state.gd"
     },
@@ -2136,7 +2136,7 @@
       "target": "scripts/domain/weapons/iron_sight_profile.gd"
     },
     {
-      "sha256": "08ab4ea720ebf684d451a6f46324d03e0facb8ad1894ca2efac7863e120a3f6d",
+      "sha256": "26d7afacc7106aa9da8c61fe49f50972db7a6e8febf76a96afe3d6e6769dc7e3",
       "source": "scripts/domain/weapons/peacemaker_state.gd",
       "target": "scripts/domain/weapons/peacemaker_state.gd"
     },
@@ -2146,7 +2146,7 @@
       "target": "scripts/domain/weapons/projectile_flight.gd"
     },
     {
-      "sha256": "9361fa18ce94539b480bc19feb48c37797ea36a7e3dfa4fc69ef4a70e3cdf205",
+      "sha256": "05630383107fc3247ebd82cfcc6405ad03a2c188e054ce8e8900eacaffb6dc31",
       "source": "scripts/domain/weapons/radius_damage.gd",
       "target": "scripts/domain/weapons/radius_damage.gd"
     },
@@ -2166,12 +2166,12 @@
       "target": "scripts/domain/weapons/remington_ballistics.gd"
     },
     {
-      "sha256": "f71c5ce02dcada77c04e135daa08fd1d9cf3dc44d26849a7166a8ebe056de6b1",
+      "sha256": "03bf9c97d65ae0f3523284d7c2eb3b82c275ccb75fc6eccf635b53077e9138fd",
       "source": "scripts/domain/weapons/remington_state.gd",
       "target": "scripts/domain/weapons/remington_state.gd"
     },
     {
-      "sha256": "b9e0762ab09cd45a25cb1706e9990f4af20dd7b8e4adc95287c955eea05198e0",
+      "sha256": "e12ee1d62d7360b159c636389346ba7f9c59216dc71bcf7c730cc4cb47c97a1d",
       "source": "scripts/domain/weapons/scope_optics.gd",
       "target": "scripts/domain/weapons/scope_optics.gd"
     },
@@ -2186,27 +2186,27 @@
       "target": "scripts/domain/weapons/spread_settings.gd"
     },
     {
-      "sha256": "bcabed2ee895e2033749ca623111bec8bd3543bedd9c515ed538d2be67f42f4d",
+      "sha256": "c9f004355afd263414fb3dacbdca5dd657a14f0f5e93623ba8fe873c4add1c74",
       "source": "scripts/domain/weapons/staged_reload_state.gd",
       "target": "scripts/domain/weapons/staged_reload_state.gd"
     },
     {
-      "sha256": "f2c4e75f705d0248fa587721e1d3bcd476c5a60bb1437ffbb624554f3f053509",
+      "sha256": "f3a794836de88e128ac77fd2bda784db36c75648b501d1116fbd346adf39c4f8",
       "source": "scripts/domain/weapons/surface_penetration.gd",
       "target": "scripts/domain/weapons/surface_penetration.gd"
     },
     {
-      "sha256": "9e298c7caf4743935ef640dd7fab44483d7f3b824407c7aff89e699466cc76a3",
+      "sha256": "520d4b7c04f0701c370ed944c13aa236d9d5907fca6d35977c9096aa7a507a4e",
       "source": "scripts/domain/weapons/throw_launch.gd",
       "target": "scripts/domain/weapons/throw_launch.gd"
     },
     {
-      "sha256": "fe2a39754176dfcd0fea746729c78db571b7e28fa765f111f6cd5babfe7f5720",
+      "sha256": "4d6749a4a47ddd37559304d0d7fe520c9eb238928214bde9a79943c2ed4966b2",
       "source": "scripts/domain/weapons/throwable_weapon_state.gd",
       "target": "scripts/domain/weapons/throwable_weapon_state.gd"
     },
     {
-      "sha256": "2abc9681e38d6e9172b491f897cec35958d2cefa79dc2acf3129521bf05601f1",
+      "sha256": "6ac2c95a5ae7c80bb6b3d323a3adffcedb2c9073943719906f20fef02cdd2a87",
       "source": "scripts/domain/weapons/weapon_registry.gd",
       "target": "scripts/domain/weapons/weapon_registry.gd"
     },
@@ -2246,7 +2246,7 @@
       "target": "scripts/domain/weapons/winchester_ballistics.gd"
     },
     {
-      "sha256": "601b5472691d97b43a43cba1a91535f703220f9d22c7ea990da9c31e9e6dff99",
+      "sha256": "62b67a6f7aad8a8ba8d4e8c8e8606b1f01c357f7ca1b2456736cb98881d02fa4",
       "source": "scripts/domain/weapons/winchester_state.gd",
       "target": "scripts/domain/weapons/winchester_state.gd"
     },
@@ -2291,7 +2291,7 @@
       "target": "scripts/gameplay/ai/goal_offer.gd"
     },
     {
-      "sha256": "b39301a300f0071ddc0308f20709eac57b40a61d6cd357670e7eb66d258a11dd",
+      "sha256": "6e4facda0ba35c2cb74d9e1f586a2ad583f252cb9e5ac3832c83a8ec9639387c",
       "source": "scripts/gameplay/ai/match_bot_driver.gd",
       "target": "scripts/gameplay/ai/match_bot_driver.gd"
     },
@@ -2341,12 +2341,12 @@
       "target": "scripts/gameplay/combat/local_shot_rewind.gd"
     },
     {
-      "sha256": "678fb1099cf1c0efed83a30910bc54834a55bf454ed57f0784ae0999283de264",
+      "sha256": "20721ce66d4c91a9281b7fb27fac30c404f870cbe84c206ac7d816940ee8a19b",
       "source": "scripts/gameplay/combat/match_combat.gd",
       "target": "scripts/gameplay/combat/match_combat.gd"
     },
     {
-      "sha256": "a7eb25589f7b6f4254415efe3454ec232b1cdce6d8c5bcb19f19c1be589a6023",
+      "sha256": "e9df88175c0d4f542cfb885114c95a71d2f9e9b0d2f6374583157a226b8491c0",
       "source": "scripts/gameplay/combat/participant_bodies.gd",
       "target": "scripts/gameplay/combat/participant_bodies.gd"
     },
@@ -2356,7 +2356,7 @@
       "target": "scripts/gameplay/combat/shot_history.gd"
     },
     {
-      "sha256": "791e67fc65c514e9ea8f815cffcf391baca22390f5ff4d67abca8f0cf6e6a495",
+      "sha256": "f5947024e599f65265e8ed19eec29bed812fb182dfe66d482de12fb9f0e69868",
       "source": "scripts/gameplay/contracts/arena.gd",
       "target": "scripts/gameplay/contracts/arena.gd"
     },
@@ -2381,7 +2381,7 @@
       "target": "scripts/gameplay/contracts/match_source.gd"
     },
     {
-      "sha256": "5f8261e849e79726b0365f39f933384bdc2cda4b1dfbc76d81b2ae8e9f785bc3",
+      "sha256": "a98ddba1756d5d1f38a9cf6bfc62e4ee4c7e9788ed1b9fafe2794ddaf47e17a4",
       "source": "scripts/gameplay/contracts/participant_command_source.gd",
       "target": "scripts/gameplay/contracts/participant_command_source.gd"
     },
@@ -2391,7 +2391,7 @@
       "target": "scripts/gameplay/contracts/view_clock.gd"
     },
     {
-      "sha256": "9356b68d52a321ab6900d99e89447f3b83df59f59884e1fda92b2a1529ec7be7",
+      "sha256": "68770ab5fc36f7092430046c1cdd431fddfbe7b8134b4a85e1e40dd0512b1822",
       "source": "scripts/gameplay/death/corpse_bodies.gd",
       "target": "scripts/gameplay/death/corpse_bodies.gd"
     },
@@ -2426,7 +2426,7 @@
       "target": "scripts/gameplay/directors/plan_director.gd"
     },
     {
-      "sha256": "1c001a7ad313a66192d245618a01f5ff3f066de57de699bdbf4726f37fc7cf19",
+      "sha256": "bc5c774ff154c49cfc1c18a11e1ea2624bf4dfa8128b24ce63b3a13968d3b770",
       "source": "scripts/gameplay/directors/reach/conditional_link_graph.gd",
       "target": "scripts/gameplay/directors/reach/conditional_link_graph.gd"
     },
@@ -2461,7 +2461,7 @@
       "target": "scripts/gameplay/economy/multi_match_economy.gd"
     },
     {
-      "sha256": "03b0dce4cb501dd6625def3e147f097f8685c5129b8bc0cceb39f95b19a1c3dc",
+      "sha256": "a8fc09f39bcb95706e2d6aca92a036009a38ce01d69f1642df00f396b0f90e2a",
       "source": "scripts/gameplay/items/world_item_service.gd",
       "target": "scripts/gameplay/items/world_item_service.gd"
     },
@@ -2471,12 +2471,12 @@
       "target": "scripts/gameplay/loadouts/arsenal_combat.gd"
     },
     {
-      "sha256": "100b1407362c88c6ac13d49ed2f83ac7384dce9f2445e511d07e0783514a1d75",
+      "sha256": "afeeb172105a15c2ef372dd12e8bd8aa8b20a0caba21b0afaef57edee65feae0",
       "source": "scripts/gameplay/loadouts/gatling_aim.gd",
       "target": "scripts/gameplay/loadouts/gatling_aim.gd"
     },
     {
-      "sha256": "28b5efa855bb763074127fc530ad050c19e71b2768d354133426675854260026",
+      "sha256": "fd3b723572b6f203d082610282c6449e8bc7bd305901bb7bc91224a04bfbf4a0",
       "source": "scripts/gameplay/loadouts/gatling_runtime.gd",
       "target": "scripts/gameplay/loadouts/gatling_runtime.gd"
     },
@@ -2546,7 +2546,7 @@
       "target": "scripts/gameplay/match/mode_effects.gd"
     },
     {
-      "sha256": "050bf2bee3aeafc60132c5c90db94896f157fc99f66ea655ec3461510919fc85",
+      "sha256": "1c3c8a13036dda82db99b54db8fa16e265fafc5788465ac43502d2315537d025",
       "source": "scripts/gameplay/match/participant_command_router.gd",
       "target": "scripts/gameplay/match/participant_command_router.gd"
     },
@@ -2631,17 +2631,17 @@
       "target": "scripts/gameplay/match/weapon_turn.gd"
     },
     {
-      "sha256": "73cdbe985d5a8c18729fd5affe6241cb0fb5b7e16f453a35acb3b19489116c47",
+      "sha256": "034f5476c158feacda896f08a8e404a20d2896f2972a2109e53c5b94d05d06fa",
       "source": "scripts/gameplay/movement/landing_tier.gd",
       "target": "scripts/gameplay/movement/landing_tier.gd"
     },
     {
-      "sha256": "0f7d3e6116a28c83cfae36620d399a7012707632394dcd89357949cf6a5bd546",
+      "sha256": "66f5b0fa2d9afc8ac2136099abd1c7b57c61f96e3906cc7d5a5a328b8ce9bc11",
       "source": "scripts/gameplay/movement/stride_step.gd",
       "target": "scripts/gameplay/movement/stride_step.gd"
     },
     {
-      "sha256": "2c1e84eeb1f161adc04d32d388740d476115aa6c9852ef8fbc875486cb622277",
+      "sha256": "28b6cd28d776b2de44dd8eb5ed090f5e89fc5dff88356b4189c1b6ed315f2946",
       "source": "scripts/gameplay/movement/water_step.gd",
       "target": "scripts/gameplay/movement/water_step.gd"
     },
@@ -2676,7 +2676,7 @@
       "target": "scripts/gameplay/network_match/intent_desk.gd"
     },
     {
-      "sha256": "3bbdf50b5045bf283b5f85d9225b4e9154f6b46e007d648351822b70e2a53269",
+      "sha256": "26838f644203d6f1f6432b20a9dbf4a47ba1daaef8320e2e6e2ad9ecddcdf77a",
       "source": "scripts/gameplay/network_match/lag_compensation.gd",
       "target": "scripts/gameplay/network_match/lag_compensation.gd"
     },
@@ -2696,7 +2696,7 @@
       "target": "scripts/gameplay/network_match/quiet_slots.gd"
     },
     {
-      "sha256": "e9771c6b24fb385de0cfd2f53e71020a560a8a7d881a205ec0c582d681b93af6",
+      "sha256": "959dce6e78ae3b735d343180047257f5537b29d7ed848a683c8c1680a381e097",
       "source": "scripts/gameplay/network_match/remote_draw_clock.gd",
       "target": "scripts/gameplay/network_match/remote_draw_clock.gd"
     },
@@ -2716,7 +2716,7 @@
       "target": "scripts/gameplay/network_match/skip_correction.gd"
     },
     {
-      "sha256": "b59b3f9fcd693a94eb3dc7337ab5743a76c874e332555734f32bd95a8036ef1d",
+      "sha256": "d8480d8d4d852769cc68c44685398001fa2b540dfa14778da51df762c219cd3d",
       "source": "scripts/gameplay/network_match/wire_view_clock.gd",
       "target": "scripts/gameplay/network_match/wire_view_clock.gd"
     },
@@ -2791,7 +2791,7 @@
       "target": "scripts/presentation/aim/aim_debug_view.gd"
     },
     {
-      "sha256": "80f17d0292f3b7a255aa6fde924b520e89c5abaf4de798285dc7e95b506547a1",
+      "sha256": "eb8d9c45377dbaba8001ce9687a01a3a158383967f3895c91ce6a0bc737ba90e",
       "source": "scripts/presentation/audio/audio_output_monitor.gd",
       "target": "scripts/presentation/audio/audio_output_monitor.gd"
     },
@@ -2806,7 +2806,7 @@
       "target": "scripts/presentation/audio/private_sound_bank.gd"
     },
     {
-      "sha256": "1e1436a0a6a022f0aab99a4e7e0537bd6b08f660a6fd05861956cc5957f8dde1",
+      "sha256": "87a4400598213838c3852c1ac626ce63049780e2700a8f26bf3525569ad120d9",
       "source": "scripts/presentation/audio/source_attenuation.gd",
       "target": "scripts/presentation/audio/source_attenuation.gd"
     },
@@ -2821,17 +2821,17 @@
       "target": "scripts/presentation/audio/verified_wav.gd"
     },
     {
-      "sha256": "79f5feefbb4a4b4ca802100c57fface6ee90affd3d47097f6b1ebbb633ec1d69",
+      "sha256": "2039502b5c0cf82f35d012aaca1bc373860f2da5a3ebd0c06fd62f7b4b51d0dc",
       "source": "scripts/presentation/characters/character_animation_profile.gd",
       "target": "scripts/presentation/characters/character_animation_profile.gd"
     },
     {
-      "sha256": "1eaec2a488b45b762ff59537738859fbad270c99181d5ef3fffd70dd167544b7",
+      "sha256": "82e75a61f775f00e3fe4eb5c60ade706fadf6f737b634d4f7c0337637fc439e0",
       "source": "scripts/presentation/characters/character_glb_part.gd",
       "target": "scripts/presentation/characters/character_glb_part.gd"
     },
     {
-      "sha256": "01a99b632a65c2c8715df422bed2ea719c99063ff7732d06dc97a08a09ac7c35",
+      "sha256": "2d1700c5649ce0749d998532ebcfd67bd514823d998d198d35b3bfaf32443ced",
       "source": "scripts/presentation/characters/first_person_legs_view.gd",
       "target": "scripts/presentation/characters/first_person_legs_view.gd"
     },
@@ -2841,7 +2841,7 @@
       "target": "scripts/presentation/characters/held_weapon.gd"
     },
     {
-      "sha256": "b24782ca6f3511e83980e56b16900a5230008bea627abde8500aec2218a5c4c6",
+      "sha256": "f9dea501dcba7963d311f44d1d4d61bb832287e6f2b6d288d331a15a342ed55b",
       "source": "scripts/presentation/characters/original_character_view.gd",
       "target": "scripts/presentation/characters/original_character_view.gd"
     },
@@ -2871,32 +2871,32 @@
       "target": "scripts/presentation/content_setup/setup_tabletop_copy.gd"
     },
     {
-      "sha256": "13e07c6c5fb0e5398ee83770d0699bce49016c5676bca27b5543843d12831bba",
+      "sha256": "908a427a3e3eb7a83433f7fca365e35b041126ace9b9d2963e6127ec42ca7d9d",
       "source": "scripts/presentation/death/corpse_pool.gd",
       "target": "scripts/presentation/death/corpse_pool.gd"
     },
     {
-      "sha256": "ff44d0bee26adba5ed2303c7622d6a15bfe8672072521ea19423c0e2bcf40097",
+      "sha256": "52541afb9281dd359be2e2cf821f7216ed512c3f3d113f071d2be3249ce868c9",
       "source": "scripts/presentation/death/death_audio.gd",
       "target": "scripts/presentation/death/death_audio.gd"
     },
     {
-      "sha256": "142f79998767def74063fba39c071762a9ef166a9f645b5be68e6a1cd1c50d62",
+      "sha256": "5c0888ef264544611184749e9f175235cc634f159b11546d725fa0c64f09854c",
       "source": "scripts/presentation/death/death_presentation.gd",
       "target": "scripts/presentation/death/death_presentation.gd"
     },
     {
-      "sha256": "58bcd28da418bd0a06b42bb8e69645bff2c96e802fc57e04ebc727fb59c7d334",
+      "sha256": "b23f55dee0ed40b4649ba0a929cfad613c85f10552f448c855dbba50a6ae962d",
       "source": "scripts/presentation/death/death_view_camera.gd",
       "target": "scripts/presentation/death/death_view_camera.gd"
     },
     {
-      "sha256": "8c0dbe8a9db7ec3c5c20307b04b643ac16365fb21946bcc2228c90bb996f850b",
+      "sha256": "e8552f82582d107dbc07f727ed51b6f49fc2b0666f9fb7dd1dab57f474152579",
       "source": "scripts/presentation/death/falloff_motion.gd",
       "target": "scripts/presentation/death/falloff_motion.gd"
     },
     {
-      "sha256": "0db571b51a8b754201cd608fe733e79cadc0d1ea6af416c65961893183d268a7",
+      "sha256": "f94136ba9a9879b1d85f94cacc1763fe00681c61eb9a9de1904a6566844388fc",
       "source": "scripts/presentation/death/tag_ragdoll.gd",
       "target": "scripts/presentation/death/tag_ragdoll.gd"
     },
@@ -2931,7 +2931,7 @@
       "target": "scripts/presentation/debug/performance_overlay.gd"
     },
     {
-      "sha256": "b8f153550059a9d3128d7e7960b531219aaf3dad8ad8d7b85d64d1240528ea9e",
+      "sha256": "41cd9416da70dd3d2b22f4f779166fc87baa383dd7e532030ace788293853a2f",
       "source": "scripts/presentation/debug/prediction_debug_view.gd",
       "target": "scripts/presentation/debug/prediction_debug_view.gd"
     },
@@ -2961,7 +2961,7 @@
       "target": "scripts/presentation/environments/diagnostic_world_view.gd"
     },
     {
-      "sha256": "24eca3945e562e119453fa22e76fdc65a7280dbb87a988d941d1cd441c719ac6",
+      "sha256": "f6ce0a1f6620777eacac17a5f2e1cdfc54d2feb93ae8a0dd25cd02713970cf7c",
       "source": "scripts/presentation/environments/western_greybox.gd",
       "target": "scripts/presentation/environments/western_greybox.gd"
     },
@@ -2996,22 +2996,22 @@
       "target": "scripts/presentation/hd_menu/version.gd"
     },
     {
-      "sha256": "b75fd72f2dd9142e0023fd89fdb74aaeb853de27c1b7041c330f1f6c1cd87d4a",
+      "sha256": "abb095bcd56b167910b2b534c0c4648d0a56ca8d352eead67a16617afaea5f60",
       "source": "scripts/presentation/hud/center_print_audio.gd",
       "target": "scripts/presentation/hud/center_print_audio.gd"
     },
     {
-      "sha256": "e5a05db586a3a5d496b933893accf7bd2125ecf0f7b28d85b445c738fb6ed7bd",
+      "sha256": "ad0ac72369fd4b993b1415d483c600d717fb7897b64794abb3c16c4b417c3c4e",
       "source": "scripts/presentation/hud/center_print_layout.gd",
       "target": "scripts/presentation/hud/center_print_layout.gd"
     },
     {
-      "sha256": "1e72a5219f2743db026ac925e29b82c7bca3153c62f1c23ab50c214fc27de882",
+      "sha256": "c54b1e9d2a89b4c35a6422c90ef8f484e262ac3d0f0025f0d62af74fd9d1916f",
       "source": "scripts/presentation/hud/crosshair_scan.gd",
       "target": "scripts/presentation/hud/crosshair_scan.gd"
     },
     {
-      "sha256": "1b9d85967f061bb97fa86f22dbb4b7eb0eda3ae4aea70c7882aede6f3c68d062",
+      "sha256": "ef881ff821ff158c857e1b554ae297cd436a613a2762fb8ffa75786674c10701",
       "source": "scripts/presentation/hud/escape_indicator.gd",
       "target": "scripts/presentation/hud/escape_indicator.gd"
     },
@@ -3021,7 +3021,7 @@
       "target": "scripts/presentation/hud/original_hud.gd"
     },
     {
-      "sha256": "5411a9b6ba27d7284420a1eb92cfa7e4d93dd27d76d1262319c026591e17cc84",
+      "sha256": "c388f1bc07261cd17daf801389435b847132b9c4695e580fae4c512feab4f233",
       "source": "scripts/presentation/hud/round_announcements.gd",
       "target": "scripts/presentation/hud/round_announcements.gd"
     },
@@ -3031,17 +3031,17 @@
       "target": "scripts/presentation/hud/weapon_item_icons.gd"
     },
     {
-      "sha256": "1c841240ff4bd6299e2ba58135b9e4e0865a1d65a8b503e3bef3058f46c1bc03",
+      "sha256": "432d2e3c3e1aa600f9b03e7e9909609a2019cbc8df8bcb0515f665f24342b3bc",
       "source": "scripts/presentation/items/item_pickup_audio.gd",
       "target": "scripts/presentation/items/item_pickup_audio.gd"
     },
     {
-      "sha256": "d83527803e98ce24bca42ff10ebd6a9b2d97e1caa1d870e307703d4d7c262b75",
+      "sha256": "6a5061a856f8b927869d84ef0702c1daa523ce59d5da3d6922c32e6ce31a8a6d",
       "source": "scripts/presentation/items/pickup_notice.gd",
       "target": "scripts/presentation/items/pickup_notice.gd"
     },
     {
-      "sha256": "4fc2b6533da67d5aaa5e66596cd343b32e33ceed7fa2eae065143e1fa50e476c",
+      "sha256": "73130ff4c336a78baa0a82ea3ebeeddd0a50587d5713f7b831f13710b1be66bf",
       "source": "scripts/presentation/items/world_item_view.gd",
       "target": "scripts/presentation/items/world_item_view.gd"
     },
@@ -3056,7 +3056,7 @@
       "target": "scripts/presentation/loadouts/dual_pistol_audio.gd"
     },
     {
-      "sha256": "7a06ec7a9c9de548ecf32b346886cda38a30f7153f6156b3c10fa85a12c99771",
+      "sha256": "23c5a2555dc6da3470efa40c62dc06ec9a352555c74124b6740b7e339ba7f99e",
       "source": "scripts/presentation/loadouts/dual_pistol_view.gd",
       "target": "scripts/presentation/loadouts/dual_pistol_view.gd"
     },
@@ -3066,22 +3066,22 @@
       "target": "scripts/presentation/loadouts/weapon_inventory_hud.gd"
     },
     {
-      "sha256": "059c68481e4d5fed17a7c8796808ce3a9092ac805ee7e6f5f796f40e78eae913",
+      "sha256": "f9ca557b39b0f7ee2ba83fcdd0ee3b1ddbe7f9311cba07691d8367ec52196c53",
       "source": "scripts/presentation/maps/breakable_audio.gd",
       "target": "scripts/presentation/maps/breakable_audio.gd"
     },
     {
-      "sha256": "786b0d94a49b64ba829333a43177cb744e40c2b3d22809ff1c0b88f381c28c72",
+      "sha256": "450092c4a8a1946e690eb4268ea32b54042f340b862e2f703b55d8a4bfab1eab",
       "source": "scripts/presentation/maps/breakable_debris.gd",
       "target": "scripts/presentation/maps/breakable_debris.gd"
     },
     {
-      "sha256": "6e92a1e1dd4e94d715836e8c312e0ed992b99d256adad00f93825c630c3f6f5a",
+      "sha256": "a166709b85b74cd205fc8b8b67a2cfd16881a8c57a2fdee2b78081583c25a48d",
       "source": "scripts/presentation/maps/byte_output.gdshaderinc",
       "target": "scripts/presentation/maps/byte_output.gdshaderinc"
     },
     {
-      "sha256": "5514f86bcd3dac224b8c7229cc37e0d54db18e107dc9dbf1d6d14009d15b6732",
+      "sha256": "1543d04a05d68a7347bb04692598f09665dee1fa58b5670b5a544b972c9a8bfc",
       "source": "scripts/presentation/maps/installed_map_materials.gd",
       "target": "scripts/presentation/maps/installed_map_materials.gd"
     },
@@ -3091,7 +3091,7 @@
       "target": "scripts/presentation/maps/map_additive_stages.gd"
     },
     {
-      "sha256": "0078c14c8666edb70d563b264c0976faf90ee49cb6c248ed3217de721ce27410",
+      "sha256": "a2d8d16371dc95a5e91cd06cc0ebd197cc63b5b01f8f443091de126a0928f7cd",
       "source": "scripts/presentation/maps/map_blend_stages.gd",
       "target": "scripts/presentation/maps/map_blend_stages.gd"
     },
@@ -3101,37 +3101,37 @@
       "target": "scripts/presentation/maps/map_brush_hulls.gd"
     },
     {
-      "sha256": "2146e5c33471a09e3f57a3b1a6263a530cdc167b729ac41a069432eba063ccf5",
+      "sha256": "351e90a76e80c29c5d0b633442d53330bd08a7116ba1ef0c632a533d75aaf46c",
       "source": "scripts/presentation/maps/map_byte_output.gd",
       "target": "scripts/presentation/maps/map_byte_output.gd"
     },
     {
-      "sha256": "596ea1546a407c851e4fa884381af7b927fab94ca2852ba62fed44d3522bfefb",
+      "sha256": "7a430cb834d0fcd7b5bc65a5a022df120bb6b71072bf12cdaa3206ec9c0f9216",
       "source": "scripts/presentation/maps/map_capture_driver.gd",
       "target": "scripts/presentation/maps/map_capture_driver.gd"
     },
     {
-      "sha256": "388ab5fea520875616b4ff757af52690751ffac51486a978208487736dab7dd9",
+      "sha256": "0bd98d0802916925c29ef3398b499293771765a69f6601490cf16abe03981f63",
       "source": "scripts/presentation/maps/map_deform_stages.gd",
       "target": "scripts/presentation/maps/map_deform_stages.gd"
     },
     {
-      "sha256": "99d6af7523146c3de6ea888de3d7599b9fcadf7421060a2a56e119bb097a2615",
+      "sha256": "629f9deb9751e54c8d2331a1bffbb2ec35dc3fa6993d718d863be1b9b7c03ad5",
       "source": "scripts/presentation/maps/map_dressing.gd",
       "target": "scripts/presentation/maps/map_dressing.gd"
     },
     {
-      "sha256": "e6b9c5cad859ffe35db1a0638bdf47963da29db5a874636fd01ff6ca3929d05d",
+      "sha256": "7884830f4c32684266bcddc3a292ccf9e5a32968872ebb3a93b74f7b6ac90386",
       "source": "scripts/presentation/maps/map_flares.gd",
       "target": "scripts/presentation/maps/map_flares.gd"
     },
     {
-      "sha256": "d47dc4f61f1e1ffbc0774aad936e3e685419f0d0ffe86fbb0f86292ccb2958b2",
+      "sha256": "c729fd5f15fac7e2fabb9006021a863d9b2d117734037fc1dab810b1b6ee9a0f",
       "source": "scripts/presentation/maps/map_fog_stages.gd",
       "target": "scripts/presentation/maps/map_fog_stages.gd"
     },
     {
-      "sha256": "b10f547790a3ed14bf457b4c2d904e2511406ee16c91330209878b63fffb27f7",
+      "sha256": "c978a3fe6304147eb76a3d85f79ab65163cd3664042606accfb0d1dad4826436",
       "source": "scripts/presentation/maps/map_glow_stages.gd",
       "target": "scripts/presentation/maps/map_glow_stages.gd"
     },
@@ -3146,7 +3146,7 @@
       "target": "scripts/presentation/maps/map_items.gd"
     },
     {
-      "sha256": "924cb506d5719cc6b0f52556d35d838a8e5665a22077b9acd77a52bd2bfe813f",
+      "sha256": "1db11cbbd596eaff5f5e9680687cd6890776ca2d26bc69ad721fb4170c31f4db",
       "source": "scripts/presentation/maps/map_layered_stages.gd",
       "target": "scripts/presentation/maps/map_layered_stages.gd"
     },
@@ -3161,7 +3161,7 @@
       "target": "scripts/presentation/maps/map_materials.gd"
     },
     {
-      "sha256": "1843f98152cf79012894b9942494ac864a01b3d5c3add14987333722bccdc51c",
+      "sha256": "06d169fc17b0db06cfcc37bd67b1e1f21f401dac37fab89f7490f957ebe2b5ff",
       "source": "scripts/presentation/maps/map_model_lighting.gd",
       "target": "scripts/presentation/maps/map_model_lighting.gd"
     },
@@ -3171,47 +3171,47 @@
       "target": "scripts/presentation/maps/map_model_lighting_tags.gd"
     },
     {
-      "sha256": "4fa695949af164105ff32733f4b0b40a2ec9c95bd14f3d40c0256212af2ba354",
+      "sha256": "d11e39ecf594b25a5f795b38f9b1eb1dd5bf461b49203bf92206d0fe3ba6876f",
       "source": "scripts/presentation/maps/map_mover_phase.gd",
       "target": "scripts/presentation/maps/map_mover_phase.gd"
     },
     {
-      "sha256": "b661544bf0661e4b52846d82df7dc50ccb4b18b62b0df213307790e2def6319c",
+      "sha256": "6105ce131af76872d72e3f3701347efd87943a5c29555fb9a64d959415ca5822",
       "source": "scripts/presentation/maps/map_patch_grid.gd",
       "target": "scripts/presentation/maps/map_patch_grid.gd"
     },
     {
-      "sha256": "cb7c89df359b92f88afb5494697b66fcce7b244b58271c62044381d7f8cb56bf",
+      "sha256": "800e647eea8870604fad9fb444192748d663eed038ba19e2f7269596bad60378",
       "source": "scripts/presentation/maps/map_patch_lod.gd",
       "target": "scripts/presentation/maps/map_patch_lod.gd"
     },
     {
-      "sha256": "f8df42259d305998444771204145074720cc4a67561284028e80c8975b37c660",
+      "sha256": "83a10d2e86225e1e42854b84a7a07933ec5e4fbe023937c35b2bfe7e1c90d6cc",
       "source": "scripts/presentation/maps/map_sky.gd",
       "target": "scripts/presentation/maps/map_sky.gd"
     },
     {
-      "sha256": "9e4b7d6e0e7abad93b791aaa2e7a8bced069cc3bc8156d2e8644a3d5189f465b",
+      "sha256": "6d8900fe8de8510e8039bf081ae80f60be961d3680898b0b0988d4d7dd6b18fb",
       "source": "scripts/presentation/maps/map_smoke_emitters.gd",
       "target": "scripts/presentation/maps/map_smoke_emitters.gd"
     },
     {
-      "sha256": "4a76ed7b6abad4ea13767d010d926bd5893fd2025505d83709770ed6ae23d7f5",
+      "sha256": "ef4cb5ea8a2b4dfed7fcff8c14b9994f10dc7def781e44caf36f9a5d02dfbbc0",
       "source": "scripts/presentation/maps/map_speaker_bank.gd",
       "target": "scripts/presentation/maps/map_speaker_bank.gd"
     },
     {
-      "sha256": "02cec9c2835430efba1ea9ebcd17582245fafbeb1a9464a6f2d67c44905abc6b",
+      "sha256": "b54bbf12f6cfc9cfcf7f711db87cb59bd38f6371bd43f393e06e6d82b9b6e78e",
       "source": "scripts/presentation/maps/map_speaker_sounds.gd",
       "target": "scripts/presentation/maps/map_speaker_sounds.gd"
     },
     {
-      "sha256": "7281399c319ff100dbba04390e16052939f2e7114d0ed42e19d954e4a6d399ce",
+      "sha256": "fbfbd18ea3adbb5f75cc81e8ff311a968295e6d6de0dcaf1264c5fa005757410",
       "source": "scripts/presentation/maps/map_transparent_stages.gd",
       "target": "scripts/presentation/maps/map_transparent_stages.gd"
     },
     {
-      "sha256": "ccac6f972094e248af12438609e8f57bad118fd9f90ac53f80321258c29bc2b5",
+      "sha256": "8b343fecd9c2e6de95f8ae6decde93b3545f3a375419d235db793bdc19d93624",
       "source": "scripts/presentation/maps/map_triggered_doors.gd",
       "target": "scripts/presentation/maps/map_triggered_doors.gd"
     },
@@ -3241,12 +3241,12 @@
       "target": "scripts/presentation/maps/weapon_sun.gd"
     },
     {
-      "sha256": "bf85fabf2eb6eeaa2ba703efc010383d92ecf28acbcd200e7ed054f07dd0454a",
+      "sha256": "cf05d1a785621e2d08c708fc0e396c7e73a4261e94b587c7b6e2d6136036c7c2",
       "source": "scripts/presentation/match/actor_hit_feedback.gd",
       "target": "scripts/presentation/match/actor_hit_feedback.gd"
     },
     {
-      "sha256": "f7263d156d3d8d4f5c026ea6a08e827d79eb61bee8825a86b5ff4a0d47414e43",
+      "sha256": "58d1d4d9459c2e4117af68f7d9573d991d384e168ef21d810bbafbfcffb0cdb5",
       "source": "scripts/presentation/match/hit_report.gd",
       "target": "scripts/presentation/match/hit_report.gd"
     },
@@ -3306,7 +3306,7 @@
       "target": "scripts/presentation/match/kill_feed.gd"
     },
     {
-      "sha256": "2363f21e814654bed4935f566ae7741febba6515f223266638565c1a9441894e",
+      "sha256": "2d2ea39c1e80871ccbda8ed33290d9bd31e63d228357391a55a7e389763b8039",
       "source": "scripts/presentation/match/match_audio.gd",
       "target": "scripts/presentation/match/match_audio.gd"
     },
@@ -3326,12 +3326,12 @@
       "target": "scripts/presentation/match/match_hud.gd"
     },
     {
-      "sha256": "a629659225085765bd7a2dec71a3a8f94375cb7f7afb33f229ddd6bef521eb5d",
+      "sha256": "330e8590c5143d81f9ac297541640458b86fedfcd74c7101ff65832bbf2cee61",
       "source": "scripts/presentation/match/match_hud_text.gd",
       "target": "scripts/presentation/match/match_hud_text.gd"
     },
     {
-      "sha256": "c5a4693f42d5a5efdd7dd68d3cddad286160a95b6b5a4f7ef0cf50eb76726889",
+      "sha256": "094b27102e5858bf4597c2748369cd26fe25bd864a68bda5023b9b72101c1ee6",
       "source": "scripts/presentation/match/match_owner_weapon.gd",
       "target": "scripts/presentation/match/match_owner_weapon.gd"
     },
@@ -3476,7 +3476,7 @@
       "target": "scripts/presentation/network_match/server_console.gd"
     },
     {
-      "sha256": "de2b24a1ee562f699dc89ee593c8ec82c3ad224e2c012e016173ceccb11b7789",
+      "sha256": "4651cd0a01338887ac85624759a0af3176dad0c1807538ac6b8df7136c35f9ca",
       "source": "scripts/presentation/network_match/snapshot_interpolator.gd",
       "target": "scripts/presentation/network_match/snapshot_interpolator.gd"
     },
@@ -3486,37 +3486,37 @@
       "target": "scripts/presentation/player/first_person_bob.gd"
     },
     {
-      "sha256": "09fa24e866197a0614336ce16be3c5916f755d3f11161f08d3586a54e80bb06f",
+      "sha256": "9a5f125993e2aae07cbf74a0d5781163652776fb2b6b0dc1afa25f96b3616cd7",
       "source": "scripts/presentation/player/first_person_view_smoothing.gd",
       "target": "scripts/presentation/player/first_person_view_smoothing.gd"
     },
     {
-      "sha256": "9f1292de1401b7004e61c7959b7a786f2870bc809e976ee0f8b5388d4c479cbd",
+      "sha256": "24524dd07c805464fc05ee8146779af93fb1bb6f3db0b7399f880683be09a25c",
       "source": "scripts/presentation/player/footstep_audio.gd",
       "target": "scripts/presentation/player/footstep_audio.gd"
     },
     {
-      "sha256": "8dae91a73af31b99565686397ea97d5613aeced1700f4175609bf1a227bcdce3",
+      "sha256": "2fa6bf80049fc428fbe4d65928caad7fce04f420bd9c7538c9914668b7efd718",
       "source": "scripts/presentation/player/landing_audio.gd",
       "target": "scripts/presentation/player/landing_audio.gd"
     },
     {
-      "sha256": "672839385c5790229be679e262a7250e6cb158c7c3ab4133cf4c769dc2478ff4",
+      "sha256": "fb684c038ff0cbe0d1801a538595223445fd5487403b401a239e8412a65be351",
       "source": "scripts/presentation/player/player_view_rig.gd",
       "target": "scripts/presentation/player/player_view_rig.gd"
     },
     {
-      "sha256": "03564f027c673d17c75b5a094d659c12e8ad0d199a1f42fbfee20a11c3c44b70",
+      "sha256": "ed3e4671a592ed0e42352efadb8cadc3713e8b3c654f07937dc8a572b63b59db",
       "source": "scripts/presentation/player/underwater_view.gd",
       "target": "scripts/presentation/player/underwater_view.gd"
     },
     {
-      "sha256": "ac5255c3c1bef100cc46e94fd228b0369642e0866fc5f2f84bb2f6159bfd295b",
+      "sha256": "aa26848920140e12445bc73b2ed257d8e631ad9683d9ba930bd55d79955df09b",
       "source": "scripts/presentation/player/water_audio.gd",
       "target": "scripts/presentation/player/water_audio.gd"
     },
     {
-      "sha256": "1c9e1a5b684ab4675e585fdb37be145d5ecbf5093253aa3a1e2aa36c52a609cb",
+      "sha256": "cb005f02a7c7764cd7321803c51e59ce2f108d018497dfa49d7cfcafced1aa85",
       "source": "scripts/presentation/player/water_feedback.gd",
       "target": "scripts/presentation/player/water_feedback.gd"
     },
@@ -3531,7 +3531,7 @@
       "target": "scripts/presentation/shadows/map_sun_shadows.gd"
     },
     {
-      "sha256": "8b35bb2ef05f533dfc3463c8f58db8c61c964a9fd8fd540b79ff5bc46c85cc10",
+      "sha256": "fda1e166179a01761ed44acdd069436ddd21a8b9bf4a0ffbc167891a21af8a56",
       "source": "scripts/presentation/shadows/player_blob_shadow.gd",
       "target": "scripts/presentation/shadows/player_blob_shadow.gd"
     },
@@ -3711,7 +3711,7 @@
       "target": "scripts/presentation/smoke/smoke_splat_composite.gdshader"
     },
     {
-      "sha256": "9cf8f2751d4eae3f2289f37ab684b192e64036e9fa109d048e36d2a767166bc8",
+      "sha256": "fb0864c0bacb60ecd15a99cf05300a60bbe714c0b7306a9d25218dc30dc00bb4",
       "source": "scripts/presentation/smoke/smoke_splat_table_resource.gd",
       "target": "scripts/presentation/smoke/smoke_splat_table_resource.gd"
     },
@@ -3721,17 +3721,17 @@
       "target": "scripts/presentation/smoke/smoke_volume_resource.gd"
     },
     {
-      "sha256": "6a6a9b295d0dd31f045c62a37d2e9ed47816864a9127cb15db9fa9f15de0eeeb",
+      "sha256": "ad92951a68fee7b32535574e123e0fb1f3c51a41fe58425a8886a8a3bbebb89b",
       "source": "scripts/presentation/spectating/spectator_director.gd",
       "target": "scripts/presentation/spectating/spectator_director.gd"
     },
     {
-      "sha256": "a8dcc0babfe70f865f2d914818ae0998965cd089775448ad508fdeece816ac55",
+      "sha256": "88198b971c439f63db324853c7c96f6f89733678aff132034237cff406b882a0",
       "source": "scripts/presentation/spectating/spectator_local_input.gd",
       "target": "scripts/presentation/spectating/spectator_local_input.gd"
     },
     {
-      "sha256": "a17b85e8cda418cf27deb4639cf4fddc402a51bd246999cca8e37cfeb07f3774",
+      "sha256": "0de15a19fe883a4b1db991c5bcddb41c1b98b3fffd0d479d3f9a924a985872af",
       "source": "scripts/presentation/spectating/spectator_view_camera.gd",
       "target": "scripts/presentation/spectating/spectator_view_camera.gd"
     },
@@ -3856,7 +3856,7 @@
       "target": "scripts/presentation/vote/vote_panel.gd"
     },
     {
-      "sha256": "1cfeb761ae4e88f3a517717d582016016f9e9d1c6a7c6efbe0bfeb2f4f4d74ab",
+      "sha256": "d854b8cbccdf65125220116d946ac3f9137e9807efb0932d8bb3fe84b4ef7b80",
       "source": "scripts/presentation/vote/vote_prompt.gd",
       "target": "scripts/presentation/vote/vote_prompt.gd"
     },
@@ -3866,7 +3866,7 @@
       "target": "scripts/presentation/weapons/authoritative_aim_presenter.gd"
     },
     {
-      "sha256": "baa11efb40ceb9d183f2d9a586edaf81d6f2f9245b5efcd22a24fd1178402f06",
+      "sha256": "4988f7ada497d82266d0b4088691db2edb39b64230b1184f118805d363280916",
       "source": "scripts/presentation/weapons/barrel_aim_alignment.gd",
       "target": "scripts/presentation/weapons/barrel_aim_alignment.gd"
     },
@@ -3876,7 +3876,7 @@
       "target": "scripts/presentation/weapons/barrel_aim_marker.gd"
     },
     {
-      "sha256": "beb8b80caf4a3e2126fd1ded00d01ceae09d77f64ee6fad09674c0ce7ec269f0",
+      "sha256": "c5656af9d22727e4196b2777c4308c4c9d4f6d96e9a90e11183a6b8d39de8395",
       "source": "scripts/presentation/weapons/burn_mark_material.gd",
       "target": "scripts/presentation/weapons/burn_mark_material.gd"
     },
@@ -3891,47 +3891,47 @@
       "target": "scripts/presentation/weapons/gatling_assembly_view.gd"
     },
     {
-      "sha256": "71835475bb8a184cdbb3978eda61b0bb1db0a9cc4418dfd9a884be9639413f13",
+      "sha256": "c85cfb1c63f92eabf3235e5a1008d75d57aba4196acc9bb064182c66203870b9",
       "source": "scripts/presentation/weapons/gatling_muzzle.gd",
       "target": "scripts/presentation/weapons/gatling_muzzle.gd"
     },
     {
-      "sha256": "40d5558c6da4a32ccc9096c1c9911fcae88969a0ba58a8ea0370212904a997d2",
+      "sha256": "a73793cf4bb89934d8161931e6a6dfb10269fa0c71401e16bbbd91d2a57d3525",
       "source": "scripts/presentation/weapons/gatling_spin.gd",
       "target": "scripts/presentation/weapons/gatling_spin.gd"
     },
     {
-      "sha256": "75685810933318150c20f5bcfe3cbb20b7b1ccdbef24286398531ea39f6e5a22",
+      "sha256": "9844db9bf2d2af1557d5789ed8f71825be1e851e50559220c692e2781b8e3806",
       "source": "scripts/presentation/weapons/gatling_turret_stages.gd",
       "target": "scripts/presentation/weapons/gatling_turret_stages.gd"
     },
     {
-      "sha256": "6ea93252e82a1b6362c0709f10ee353f7adc71c9d2378b5b569d66d41ee880bb",
+      "sha256": "2577b24b9de02488dc3581d5ef537508f6feb5d5ad4e1d8dd6e51436caf33276",
       "source": "scripts/presentation/weapons/glb_scene_cache.gd",
       "target": "scripts/presentation/weapons/glb_scene_cache.gd"
     },
     {
-      "sha256": "ec5f6e9bf3956cdc7d0286b3d43a4011b17379e92c892d4cac348bd93e863095",
+      "sha256": "510a6bcadc77c5f9e5abecbe1bd82a26bc7df6131b298649ace2c7a940b22c23",
       "source": "scripts/presentation/weapons/gun_smoke.gd",
       "target": "scripts/presentation/weapons/gun_smoke.gd"
     },
     {
-      "sha256": "60d3b26f1084c6cb783e8018d0fd255f97fbb444503032ed33fc0696ca339cef",
+      "sha256": "1c80c934320b9f3faeaf31949bc95127ed284eea7e44622c24ffe1cd2dafc5b0",
       "source": "scripts/presentation/weapons/gun_trace.gd",
       "target": "scripts/presentation/weapons/gun_trace.gd"
     },
     {
-      "sha256": "5eb9ec5e9e285bb247fb1e4a8ba196a00fa781a41974dfeee2b73939d5c582e2",
+      "sha256": "410e47f157f4591794e37c82a26822b31173389b07b336ff735d54b118936f9e",
       "source": "scripts/presentation/weapons/iron_sight_pose.gd",
       "target": "scripts/presentation/weapons/iron_sight_pose.gd"
     },
     {
-      "sha256": "495f41230b6bcc8d48455fc0f5eee0d568dcfeb84028a4ec9943fbeceffffecc",
+      "sha256": "cbf408f062f58ce7ed55e5b5c9c80931a5166315a4b1dcc3ab305a1782782d3c",
       "source": "scripts/presentation/weapons/lying_model_pose.gd",
       "target": "scripts/presentation/weapons/lying_model_pose.gd"
     },
     {
-      "sha256": "08e0a709254ea998629d9a5c5436a6530ceecdd66da7ca460d31126482c2f193",
+      "sha256": "18202f902dbcd7aa0fca6ea2f0dace890d33408c71f2166854bbcb463dd9d772",
       "source": "scripts/presentation/weapons/missile_blast_effects.gd",
       "target": "scripts/presentation/weapons/missile_blast_effects.gd"
     },
@@ -3941,12 +3941,12 @@
       "target": "scripts/presentation/weapons/missile_world_view.gd"
     },
     {
-      "sha256": "c02d8b99354c39070fdf8e5420e8d52e0a96ef19d11b3917379a6dbfa43d69c8",
+      "sha256": "ab445a2bd78caf2f0f2c68b28ef4b6a22709f937635ea600f3f4a7bb2ec192f7",
       "source": "scripts/presentation/weapons/molotov_fire_audio.gd",
       "target": "scripts/presentation/weapons/molotov_fire_audio.gd"
     },
     {
-      "sha256": "e2ff5ca145d9fd3aeffd786a5eaee1a6b8068085a526fe7aa6f3a392d877a2b5",
+      "sha256": "a15fdf4928852b531c5db6485a24b45d471ee2026293757744477fc2c8ec130a",
       "source": "scripts/presentation/weapons/molotov_fire_view.gd",
       "target": "scripts/presentation/weapons/molotov_fire_view.gd"
     },
@@ -3956,7 +3956,7 @@
       "target": "scripts/presentation/weapons/molotov_materials.gd"
     },
     {
-      "sha256": "10f74870db566f9e28a100022592009af8a62739a2fed76598c5a523989f68b6",
+      "sha256": "e8ccb4d4e5ac07536a7f16595dcfc38c61ca073db791d9875e7521530e679d4d",
       "source": "scripts/presentation/weapons/muzzle_flash.gd",
       "target": "scripts/presentation/weapons/muzzle_flash.gd"
     },
@@ -3981,7 +3981,7 @@
       "target": "scripts/presentation/weapons/original_weapon_light.gd"
     },
     {
-      "sha256": "5d9deb859ca9addb88370f5d5009553909a4cf8ce1a39a9cac1bb04f2adf3c15",
+      "sha256": "de8597c0e22bbbf1834c28b894055b407f7a224b8c6eec46c4a460291bfbee03",
       "source": "scripts/presentation/weapons/paired_idle_timer.gd",
       "target": "scripts/presentation/weapons/paired_idle_timer.gd"
     },
@@ -3996,12 +3996,12 @@
       "target": "scripts/presentation/weapons/private_weapon_audio.gd"
     },
     {
-      "sha256": "912ef680544b9be7f2e436152da1726867c9eebc267966509e49848ebe19db90",
+      "sha256": "7ae0deaefcd6fae700789ec4a3dfd721178c27d949d462411e8d6b451e365e19",
       "source": "scripts/presentation/weapons/projected_decal.gd",
       "target": "scripts/presentation/weapons/projected_decal.gd"
     },
     {
-      "sha256": "46765af3618cd8e7c67915187508caea5948e9cb7dc834e31183dea95af36417",
+      "sha256": "1d67814bb49a559b3276fc666e71e8691c4aa69ba5b2a09e537cb883f2e826fc",
       "source": "scripts/presentation/weapons/projected_decal_index.gd",
       "target": "scripts/presentation/weapons/projected_decal_index.gd"
     },
@@ -4031,7 +4031,7 @@
       "target": "scripts/presentation/weapons/scope_overlay.gd"
     },
     {
-      "sha256": "9cce9e2d2e7c9681ea0acfcd5e59cdb0ee49f6a9088c352f8fd624c409a3b36d",
+      "sha256": "aebe04f45d308544e7b263fdc4dc2febf122bd563c9078ea580c30e4f1ed4277",
       "source": "scripts/presentation/weapons/sight_debug_markers.gd",
       "target": "scripts/presentation/weapons/sight_debug_markers.gd"
     },
@@ -4041,12 +4041,12 @@
       "target": "scripts/presentation/weapons/weapon_environment_capture.gd"
     },
     {
-      "sha256": "076949334e5bc8589b73dc1242db88ac508ed3cf43210396a0bc4d8e6e716da0",
+      "sha256": "92a6d76d6b8b440bb19b14884bc034b0fbd3d76f51cad620ffc21297da99b254",
       "source": "scripts/presentation/weapons/weapon_idle_schedule.gd",
       "target": "scripts/presentation/weapons/weapon_idle_schedule.gd"
     },
     {
-      "sha256": "5dff7247243ad19390e0c94d58dbf85748497acecedf33f6495795c2b2ff66eb",
+      "sha256": "d0417f9bcce8ad885a20790d9b9478ce9f1cf7fe782b7d7f41d385d0c87477c3",
       "source": "scripts/presentation/weapons/weapon_impact_audio.gd",
       "target": "scripts/presentation/weapons/weapon_impact_audio.gd"
     },
@@ -4076,12 +4076,12 @@
       "target": "scripts/presentation/weapons/weapon_sound_families.gd"
     },
     {
-      "sha256": "92732f0bbecedc4ac5f8e81e2c8e9d15ef9ae3ad62f48d2bb7c782c6b2fb7d98",
+      "sha256": "c12d6d5e97dbe02db58665d8ade16caae076e8a22edb587423068cb65cf17ecb",
       "source": "scripts/presentation/weapons/weapon_sun_and_shade.gd",
       "target": "scripts/presentation/weapons/weapon_sun_and_shade.gd"
     },
     {
-      "sha256": "a7f3ef5b0fd779970003bd4399a8f6e1482c812b95c8e0e4c107ce90006df29d",
+      "sha256": "504dba37d0dc91f42b6e6caf7b95b7f1f1652c0323287c72bd31c09c2ce1497d",
       "source": "scripts/presentation/weapons/weapon_view_lighting.gd",
       "target": "scripts/presentation/weapons/weapon_view_lighting.gd"
     },
@@ -4156,7 +4156,7 @@
       "target": "scripts/runtime/server_map_summary.gd"
     },
     {
-      "sha256": "dbdb43fc02ed0eb0e8640c2619aa9ed72e14346da306eeb1459cdfcd6a1c51e6",
+      "sha256": "cbc4be9365dcf6e4232f0be9b020e501d0a496824f85905e1fdf67c8069bcae2",
       "source": "scripts/runtime/starting_aim_mode.gd",
       "target": "scripts/runtime/starting_aim_mode.gd"
     },
@@ -4301,12 +4301,17 @@
       "target": "tools/content_importer/modules/maps/__init__.py"
     },
     {
+      "sha256": "7637119ff3a7eb0750eff3e0cca66f5bb693a918fd02677fc3ffedba23064bd0",
+      "source": "tools/content_importer/modules/maps/bundle_key.py",
+      "target": "tools/content_importer/modules/maps/bundle_key.py"
+    },
+    {
       "sha256": "529a184ec35ee786d487f9454a0dac270e2a517d8acc8261a316648dbc0a1511",
       "source": "tools/content_importer/modules/maps/concurrency.py",
       "target": "tools/content_importer/modules/maps/concurrency.py"
     },
     {
-      "sha256": "a4c5f95f7a6d4ad10f833c892cb9ab27dd8b69c0c196ca78e43052c0e9f18a59",
+      "sha256": "b7f6d36b6d50f4f4a988692e2c8cfe33a9b162a14dc68f608da083cbf242fd4b",
       "source": "tools/content_importer/modules/maps/costs.json",
       "target": "tools/content_importer/modules/maps/costs.json"
     },
@@ -4546,7 +4551,7 @@
       "target": "tools/content_importer/workers/godot/map_worker/map_bake_loop.gd"
     },
     {
-      "sha256": "520aaecb7d21479c67cba2afb06d0a364d4074db3ae9166c45ff6fd0fc2b5cc0",
+      "sha256": "7045896b76d851223f8050e8b89cd7f314efc58786ed07e1b9d3caa0afa14470",
       "source": "tools/content_importer/workers/godot/map_worker/map_compare_loop.gd",
       "target": "tools/content_importer/workers/godot/map_worker/map_compare_loop.gd"
     },
@@ -4561,7 +4566,7 @@
       "target": "tools/content_importer/workers/godot/map_worker/map_light_grid_loop.gd"
     },
     {
-      "sha256": "a1ece7f9094a44ce71a8b2ed97ea73430043925ed08f4a49eaeae9a2ac15198f",
+      "sha256": "785d9c3e0e152ae704e84d391c14c2667eb377e6c24b9836539d93c97939d227",
       "source": "tools/content_importer/workers/godot/map_worker/map_load_loop.gd",
       "target": "tools/content_importer/workers/godot/map_worker/map_load_loop.gd"
     },
@@ -4576,7 +4581,7 @@
       "target": "tools/content_importer/workers/godot/map_worker/map_nav_check_loop.gd"
     },
     {
-      "sha256": "8f72f31732649e8b3e105d6178ea27fc299812922cb486d76dd9b595cc06a7e9",
+      "sha256": "04483e094270cf4a888fe183677b098cdae8d7b7dc7921f4f5a3fb0d1723e6b9",
       "source": "tools/content_importer/workers/godot/map_worker/map_pack_loop.gd",
       "target": "tools/content_importer/workers/godot/map_worker/map_pack_loop.gd"
     },
@@ -4611,7 +4616,7 @@
       "target": "tools/content_importer/workers/godot/project.godot"
     },
     {
-      "sha256": "d1cefa85cd8171f7efda37934353d2a07562057595f6b5f94e5cb7ea9914f40e",
+      "sha256": "9507ff3847bc6dfe78252ec7e3ede3867de929196bd006f8c8b0991f0aacc575",
       "source": "tools/content_importer/workers/godot/worker_main.gd",
       "target": "tools/content_importer/workers/godot/worker_main.gd"
     },
@@ -4646,7 +4651,7 @@
       "target": "tools/installer/build_native.py"
     },
     {
-      "sha256": "96f1ea52c07fa1030b655eeea4f12688869001af4d76576bc556c66b702311ed",
+      "sha256": "e09dc7cceb445e1868a1d9816e0f924438cfe47c75bd8051941c190e420b409c",
       "source": "tools/installer/build_reference.py",
       "target": "tools/installer/build_reference.py"
     },
@@ -4671,12 +4676,12 @@
       "target": "tools/installer/reference.py"
     },
     {
-      "sha256": "fd266a41a064373b96d99131ac6c8e2d7141fb1f6159290c9bf265690ae77c9b",
+      "sha256": "681d6465e0d3f1b41c289213bacac68f02f38eaab6af37434936de4154b0d2c0",
       "source": "tools/public_release/overlays/tools/installer/reference.sha256",
       "target": "tools/installer/reference.sha256"
     },
     {
-      "sha256": "158e79ac9cf84fc1463404c33e3321f5574588c71fdfffb7f9a295f440204165",
+      "sha256": "ee4b3c5556e6f6ed4804cd515b9ffe2a788ad68afdf7e383f6e34d60fa29809f",
       "source": "tools/public_release/overlays/tools/installer/reference_release.json",
       "target": "tools/installer/reference_release.json"
     },
@@ -4981,7 +4986,7 @@
       "target": "tools/installer/src/map_input.rs"
     },
     {
-      "sha256": "fc25886e1021a08467c950f1b222cb96c191c5a7f5c000c35c2e760ac9e9c583",
+      "sha256": "7fcfbaa547d5ea2cf7124b46c7d302cb903f08a4e34e707b197411b4a38253de",
       "source": "tools/installer/src/map_input/bundle_key.rs",
       "target": "tools/installer/src/map_input/bundle_key.rs"
     },
@@ -5546,7 +5551,7 @@
       "target": "tools/installer_v2/source_archive.py"
     },
     {
-      "sha256": "1288b0fa7e148dec011220055b36f77d6cf830323681381b1e179768fca9fe34",
+      "sha256": "be78118d9745e47f04f0ef8f09064ab45b5b31e698fea1f5f95563b06bb8020e",
       "source": "tools/installer_v2/windows_releases.json",
       "target": "tools/installer_v2/windows_releases.json"
     },
@@ -5571,22 +5576,22 @@
       "target": "tools/maps/build_navgraph.py"
     },
     {
-      "sha256": "299afb92a59a13484e0d5240a359a202bbfaab9fe062990617df79bd265d300a",
+      "sha256": "0cf4da3f6dda419a7d4f2c4590401a06141729b0ef1d4498aff1c8912837146e",
       "source": "tools/maps/light_grid_tool.gd",
       "target": "tools/maps/light_grid_tool.gd"
     },
     {
-      "sha256": "1247d260dffcfcdc108b844e82f2816076e6bf52e5f6c86af69e4d84f58926d7",
+      "sha256": "71fb84d6ae3c0d4c189aeb755ead9146d3af025e53127f79dcf427cb7eeefc45",
       "source": "tools/maps/map_bundle_tool.gd",
       "target": "tools/maps/map_bundle_tool.gd"
     },
     {
-      "sha256": "d10ebb3ab47cd67a1877d33072cc4bb81bba6cc1bbcdf024e230baa8bdd8e005",
+      "sha256": "5039910d5cfa9c49ae22f884c0df507394b168a263fd958c2a316326ad886a23",
       "source": "tools/maps/navgraph_conditional_check.gd",
       "target": "tools/maps/navgraph_conditional_check.gd"
     },
     {
-      "sha256": "5f9cf54f7c666f6c041b56289c220e9b055ba7e9ca7d444b6f352f835085107f",
+      "sha256": "7cb35b66571ee394dfeb038692d147c6830000ef6c790292308f32b2fbbce5b9",
       "source": "tools/maps/navgraph_engine_check.gd",
       "target": "tools/maps/navgraph_engine_check.gd"
     },
@@ -5676,7 +5681,7 @@
       "target": "tools/release/compact_godot/small.py"
     },
     {
-      "sha256": "29254de17f6a937f1bcea14934404c8a8a51b1c08d66558dd0459a0b2be44837",
+      "sha256": "1ae2bd4bf8b1bca072732b390f69b1eb3300d38ad39585b30258afa87591748e",
       "source": "tools/release/godot_notices.gd",
       "target": "tools/release/godot_notices.gd"
     },
@@ -5756,7 +5761,7 @@
       "target": "tools/release/release_surface.json"
     }
   ],
-  "manifest_sha256": "200b20259f0bf9399b27a8089ae3a8079f310d1b57d5456676207fc2dbfcfe6c",
+  "manifest_sha256": "9c39d8eac2651ea0f9d28b3766b4226409d812e948dded4ac04f14b68c3c83b2",
   "readme_media": [
     {
       "bytes": 4110006,
@@ -5975,6 +5980,6 @@
       "target": "release_art/title/title.png"
     }
   ],
-  "source_commit": "3527a459478249b677f2118a2ed84d5bd0b0961f",
+  "source_commit": "d411ad904acb54b0dc6ca156945d42fbf6f74396",
   "version": 1
 }

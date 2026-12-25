@@ -1,9 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-## The bookkeeping of the commands a client sends: numbering, redundancy, send times, the
-## input round trip, and the pacing the server's snapshots ask for (skip a tick when this
-## client runs too far ahead of the server's clock). Sends and samples nothing; the
-## client packs here, sends itself, then `advance`s. The round trip is measured above the
-## link conditioner, so it includes the conditioner's delay, unlike ENet's.
+## Keeps a client's command numbers, resends, send times, input round trip and pacing (it skips a tick
+## when it runs too far ahead of the server). Sends nothing: the client packs, sends, then `advance`s.
+## The round trip is measured above the link conditioner, so it includes that delay, unlike ENet's.
 extends RefCounted
 
 const Protocol = preload("res://scripts/adapters/network_match/net_protocol.gd")

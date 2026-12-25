@@ -8,15 +8,9 @@
 # Private source textures are read through the content resolver (the ignored restricted
 # lane in a checkout, the installed store otherwise).
 extends Node3D
-## Bounded, caller-clocked presentation for a lit Molotov wick, drop, or pool, and
-## for a lit dynamite's tag_sparks sprite (kind "sparks"). It owns no gameplay
-## lifetime, physics or ignition rule.
-##
-## A pool is the client's side of a landed drop, on its own clock as in the source:
-## a burning drop is a wqfx/fire sprite over a burn mark, an unlit one a whiskey mark.
-## A pool set alight later (EV_WHISKEY_BURNS) gets the fire and burn mark then. The
-## draws use the pool's own `seed_pool` generator; `is_finished` can come after the
-## server's pool has gone.
+## Draws a Molotov's wick, drop or pool, or a lit dynamite's sparks, as the caller advances it. It
+## owns no gameplay lifetime, physics or ignition rule. A pool burns on its own clock, as in the
+## source, so keep it until `is_finished`, which can come after the server's pool has gone.
 
 const PAK_ROOT := "res://assets/_restricted_upstream/sg_pak0"
 const FIRE_FRAME_COUNT := 8

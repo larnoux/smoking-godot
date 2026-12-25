@@ -5,11 +5,9 @@
 # Smokin' Guns. GNU GPL version 2 or later; without warranty.
 class_name MapPatchLod
 extends Node
-## Redraws each patch mesh with the rows the original would draw from the current
-## camera. RB_SurfaceGrid picks the rows every frame from
-## `r_lodCurveError / (depth - lodRadius)`, depth being the LOD origin's distance along
-## the view axis after the entity's own transform; a mesh is rebuilt only when that
-## choice changes, and stays at full detail until a camera sees it.
+## Redraws each patch mesh with the rows RB_SurfaceGrid would pick for the current camera. Depth is
+## measured along the view axis, not as a distance, after the mesh's own transform. A mesh is
+## rebuilt only when that choice changes, and has full detail until its first update while visible.
 
 const PatchGrid = preload("res://scripts/presentation/maps/map_patch_grid.gd")
 const SourceAxes = preload("res://scripts/domain/space/source_axes.gd")

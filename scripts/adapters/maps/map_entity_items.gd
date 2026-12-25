@@ -5,13 +5,9 @@
 # Software; 2000-2003 Iron Claw; 2005-2012 Smokin' Guns. GNU GPL version 2 or
 # later; without warranty.
 extends RefCounted
-## Where every pickup a map places comes to rest, read once per map load: each item's
-## `G_SetItemBox` box swept 4096 units down against the BSP's brushes and the brush
-## entities already solid. `map_item_rules.gd` decides the rest from these rows.
-##
-## A row is `{entity_index, item_class, origin_source, startsolid, fields}`, with
-## `fields` limited to `map_item_rules.RULE_FIELDS`. Rows carry no game type, so one baked
-## set serves every mode, and every pickup entity gets one, start-solid included.
+## Finds where every pickup a map places comes to rest: its `G_SetItemBox` box is swept 4096 units
+## down against the BSP's brushes and the solid brush entities. Every pickup gets a row, start-solid
+## ones included, and no row carries a game type: one baked set serves every mode.
 
 const Rules = preload("res://scripts/domain/maps/map_item_rules.gd")
 const MapItemBrushWorld = preload("res://scripts/adapters/maps/map_item_brush_world.gd")

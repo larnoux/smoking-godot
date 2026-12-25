@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## What a load adds on top of the map it builds, for a host that draws it, so the arena
-## imports no script that draws. A host sets a subclass on `MapArena.load_extension`; a
-## load that draws nothing sets none. A bundle load calls only `build_views` and
-## `released`; `released` also follows a load that failed partway.
+## What a drawing host adds to a map load, set on `MapArena.load_extension` so that the arena imports
+## no script that draws. A bundle load never calls `will_read_bsp` or `entities_read`. `released` also
+## follows a load that failed partway, so an override must cope with nothing to put back.
 
 
 ## Filled by the arena from the profile; an extension reads no profile of its own.

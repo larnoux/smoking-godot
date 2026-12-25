@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived CG_PlayerShadow, CG_ImpactMark (temporary marks) and the markShadow shader:
-# SG 1.1 633725a6276cf2ab1be878d37fde0c953e79668a, code/cgame/cg_players.c:2601-2674,
-# code/cgame/cg_marks.c:123-253, code/renderer/tr_marks.c:252-445, code/qcommon/q_math.c:352-420
-# and :1039-1072, scripts/gfx.shader markShadow. Copyright 1999-2005 Id Software; 2000-2003 Iron
-# Claw; 2005-2012 Smokin' Guns. GNU GPL version 2 or later; without warranty.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_players.c,
+# cg_marks.c, tr_marks.c, q_math.c, gfx.shader.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
 ## CG_PlayerShadow traces a box 128 units down from the feet and darkens the hit plane
 ## by 1 - fraction. Draw a flat markShadow quad when the world hook is unavailable.

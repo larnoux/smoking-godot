@@ -1,10 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Source-informed cadence: Smokin' Guns 1.1 GPL-2.0-or-later commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, bg_pmove.c PM_Footsteps, which
-# reaches its footstep and splash only while the player is standing on something.
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
+# 633725a6276cf2ab1be878d37fde0c953e79668a, bg_pmove.c PM_Footsteps, which reaches its footstep
+# and splash only while the player is standing on something.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 ## One stride per `STRIDE_METRES` of grounded horizontal travel, per actor. Simulation,
 ## not presentation: the server decides a stride once, and bot hearing reads the same decision.
 extends RefCounted

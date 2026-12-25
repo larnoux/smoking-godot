@@ -1,8 +1,7 @@
 extends RefCounted
-## Every tunable of leaning, in one validated record. The eye slides sideways, drops and
-## rolls while the feet stay put, and the shot leaves from that moved eye.
-## Smokin' Guns 1.1 has no lean: every value is an intentional port addition, and
-## `enabled` turns it all off.
+## Every tunable of leaning, in one validated record. The eye slides sideways, drops and rolls
+## while the feet stay put, and the shot leaves from that moved eye. Every value is a port
+## addition (Smokin' Guns 1.1 has no lean), and `enabled` turns it all off.
 
 const MovementProfile = preload("res://scripts/domain/movement/movement_profile.gd")
 

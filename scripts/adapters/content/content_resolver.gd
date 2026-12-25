@@ -1,10 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## The one object through which game code finds an asset; the base class knows none. A caller
-## names an asset and gets a `ContentLocation` this resolver issued, then asks this resolver
-## for its path or bytes: nothing here opens an arbitrary path. A refusal is never hidden
-## behind another answer, and is recorded once in capped diagnostics. Every public operation
-## holds one recursive mutex, so worker threads may call it.
+## The base class of the one object through which game code finds assets; it knows none itself. A caller
+## gets a `ContentLocation` and trades it here for a path or bytes; no arbitrary path is opened. A refusal
+## is never hidden behind another answer. Public operations hold a recursive mutex, so workers may call.
 
 const ContentAbi := preload("res://scripts/domain/content/content_abi.gd")
 const ContentAliases := preload("res://scripts/domain/content/content_aliases.gd")

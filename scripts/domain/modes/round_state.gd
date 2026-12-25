@@ -1,19 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived Round Teamplay / Bank Robbery round lifecycle: Smokin' Guns v1.1
-# commit 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_main.c --
-# Setup_NewRound (:2248-2341), SetSpawnPos (:2167-2192), Countdown (:2425-2486),
-# CheckRound (:2494-2695), BankRobbed's gap and role swap (:2341-2420), the
-# sg_rtppoints scan in G_InitGame (:862-893) and the cvar table (:259, :364-365) --
-# code/game/g_active.c (the round freeze :1593-1605, the dead-to-team-spectator
-# promotion :1793-1825), code/game/g_team.c (SelectRandomTeamSpawnPoint's index ->
-# classname mapping :1071-1117), code/game/g_client.c (TeamCount :937, ClientSpawn's
-# takedamage :2195) and code/game/bg_public.h (team_t :1122-1133).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or later. It is
-# distributed WITHOUT ANY WARRANTY; see the GPL for details.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_main.c, g_active.c,
+# g_team.c, g_client.c, bg_public.h.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## `CheckRound` and `Setup_NewRound` without entities, roster, money or presentation.
 

@@ -1,12 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends "res://scripts/adapters/maps/map_load_extension.gd"
-## The views a map load builds beside its geometry for a screen: the sky, the light grid that
-## lights the models standing in the map, the map's own speakers, and the smoke its
-## `func_smoke` brushes give off.
-## The arena asks for them through `build_views` on the live and bundle paths alike, and
-## frees what it keeps in its own slots. The smoke has no slot (`map_arena.gd` is a bake
-## source), so it is kept in the arena's metadata and freed in `released`. None of it is
-## in a bundle. Reads only the arena's public members.
+## Builds the views a map load adds for a screen: sky, model light grid, speakers and smoke. They
+## stay out of `geometry`, which a bundle packs. The arena frees all but the smoke, which is kept in
+## the arena's metadata and freed in `released`. Only the arena's public members are used.
 
 const MapArena = preload("res://scripts/adapters/maps/map_arena.gd")
 const MapBundleReader = preload("res://scripts/adapters/maps/map_bundle_reader.gd")

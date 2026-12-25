@@ -1,3 +1,4 @@
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::path::Path;
 
@@ -124,15 +125,57 @@ fn quoted_end(line: &[u8], mut cursor: usize, quote: u8) -> usize {
     cursor.min(line.len())
 }
 
-pub fn source_digest(path: &str, data: &[u8]) -> Result<String, BundleKeyError> {
+/// `None`, for the raw bytes, where a dropped line could be inside a string, a `/*` comment or a macro.
+#[must_use]
+pub fn normalise_line_comments(text: &str, path: &str) -> Option<String> {
+    let (_, suffix) = path.rsplit_once('.')?;
+    let (marker, is_shader) = match suffix {
+        "cfg" => (";", false),
+        "gdshader" | "gdshaderinc" => ("//", true),
+        _ => return None,
+    };
+    let source = text
+        .strip_prefix('\u{feff}')
+        .unwrap_or(text)
+        .replace("\r\n", "\n");
+    if is_shader && source.contains("/*") {
+        return None;
+    }
+    let mut output = String::with_capacity(source.len());
+    for full_line in source.split('\n') {
+        let line = full_line.trim_end_matches([' ', '\t']);
+        if is_shader && line.ends_with('\\') {
+            return None;
+        }
+        if line.is_empty() || line.trim_start_matches([' ', '\t']).starts_with(marker) {
+            continue;
+        }
+        if !is_shader && (line.contains('\\') || line.matches('"').count() % 2 == 1) {
+            return None;
+        }
+        output.push_str(line);
+        output.push('\n');
+    }
+    Some(output)
+}
+
+fn normalised_bytes<'a>(path: &str, data: &'a [u8]) -> Result<Cow<'a, [u8]>, BundleKeyError> {
+    let text = std::str::from_utf8(data);
     if path.strip_suffix(".gd").is_some() {
-        let text = std::str::from_utf8(data).map_err(|error| BundleKeyError::Encoding {
+        let text = text.map_err(|error| BundleKeyError::Encoding {
             path: path.to_owned(),
             error,
         })?;
-        return Ok(sha256_bytes(normalise_gdscript(text).as_bytes()));
+        return Ok(Cow::Owned(normalise_gdscript(text).into_bytes()));
     }
-    Ok(sha256_bytes(data))
+    Ok(text
+        .ok()
+        .and_then(|text| normalise_line_comments(text, path))
+        .map_or(Cow::Borrowed(data), |text| Cow::Owned(text.into_bytes())))
+}
+
+pub fn source_digest(path: &str, data: &[u8]) -> Result<String, BundleKeyError> {
+    Ok(sha256_bytes(&normalised_bytes(path, data)?))
 }
 
 pub fn source_paths(root: &Path) -> Result<Vec<String>, BundleKeyError> {

@@ -1,11 +1,7 @@
 extends RefCounted
-## Deterministic recoil, least-squares fitted to each weapon's original view-model clips at
-## 1:1 amplitude. A discharge is an angular impulse into an underdamped wrist spring,
-## theta'' + 2 zeta wn theta' + wn^2 theta = 0 with theta'(0) = v0, plus the authored
-## handling (cocking, lever, pump) as Gaussian raises. Yaw and roll follow pitch by fitted
-## ratios plus their own Gaussian terms. Gun and bore rotate rigidly about one pivot.
-## `strength` and `recovery` shape a sample, never the stored events; `recovery` (>1
-## faster) acts only after the kick's peak, so the peak is unchanged.
+## Decodes and samples a weapon's recoil: an impulse into an underdamped spring plus Gaussian
+## handling raises, fitted to the original clips. Gun and bore must turn together about one pivot.
+## `strength` and `recovery` shape a sample, never the stored events; `recovery` spares the peak.
 
 const MAX_EVENTS: int = 16
 const RecoilTuning = preload("res://scripts/domain/aim/recoil_tuning.gd")

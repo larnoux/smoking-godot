@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends Node
-## The physical proof that a start is a start, in the Godot world the match will use:
-## inside the sealed world, grounded after 90 idle ticks, not fallen through, and able to
-## walk 0.2 m. The map tester's conservative threshold, not an original rule. Valid only in a
-## physics frame after the world has ticked: `move_and_slide` moves by that frame's delta.
+## Proves a start usable in the match's own Godot world: inside the sealed world, grounded after 90
+## idle ticks, not fallen through, able to walk 0.2 m. The thresholds are the port's, not the original's.
+## Run it in a physics frame after the world has ticked: `move_and_slide` uses that frame's delta.
 
 const PlayerController = preload("res://scripts/adapters/movement/player_body.gd")
 const MovementCommand = preload("res://scripts/domain/movement/movement_command.gd")

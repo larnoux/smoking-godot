@@ -1,22 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived first-person death view: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a,
-#   code/cgame/cg_players.c 4219-4257 (anim_vieworigin / anim_viewangles),
-#   code/cgame/cg_view.c 873-879 (CG_CalcViewValues copies them while PM_DEAD),
-#   code/cgame/cg_view.c 477-493, 552-557 (CG_OffsetFirstPersonView: view height,
-#     BG_ModifyEyeAngles, duck smoothing), code/cgame/cg_playerstate.c 591-595,
-#   code/game/bg_misc.c 3231-3284 (BG_ModifyEyeAngles),
-#   code/game/bg_pmove.c 1653-1656 and bg_public.h:150 (DEAD_VIEWHEIGHT -16).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_players.c,
+# cg_view.c, cg_playerstate.c, bg_misc.c, bg_pmove.c, bg_public.h.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
-## The first-person view of your own death: the camera rides the head of your own
-## undrawn body, kept out of walls by the source's 48-unit box trace, at the dead view
-## height. The local match and the network client both use it.
-## `begin(camera, body_view, body_transform, options)`, `advance` once per presented step
-## while dead, `end` on the respawn, a restart or leaving.
+## The first-person view of your own death: the camera rides the head of your own undrawn body at
+## the dead view height, kept out of walls by the source's 48-unit box trace. Call `begin`, then
+## `advance` once per presented step while dead, and `end` on the respawn, a restart or leaving.
 
 const MovementProfile = preload("res://scripts/domain/movement/movement_profile.gd")
 const MovementSettingsLoader = preload("res://scripts/adapters/movement/movement_settings_loader.gd")

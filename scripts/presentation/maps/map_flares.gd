@@ -1,17 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived func_flare glow: SG 1.1, code/game/g_mover.c (SP_func_flare),
-# code/cgame/cg_ents.c (CG_Flare), cg_sg_utils.c (CG_IsEntityVisible), cg_predict.c
-# (CG_Trace_Flare), code/renderer/tr_surface.c (RB_SurfaceSprite) and tr_shader.c
-# (R_FindShader's LIGHTMAP_2D implicit stage). Copyright 1999-2005 Id Software;
-# 2000-2003 Iron Claw; 2005-2012 Smokin' Guns. GNU GPL version 2 or later; without
-# warranty.
+# Derived from Smokin' Guns 1.1: g_mover.c, cg_ents.c, cg_sg_utils.c, cg_predict.c, tr_surface.c,
+# tr_shader.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive; 2005-2012 Smokin'
+# Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
-## The camera-facing `wqfx/flare` sprite the original draws over each `func_flare` lamp
-## while `cg_glowflares` is on (its default).
-## `wqfx/flare` has no shader script, so R_FindShader's LIGHTMAP_2D implicit stage draws
-## it with depth testing disabled: the glow spills over the lamp shade in front of it.
-## Known limit: the occlusion trace tests world brushes only; the original's also stops at
-## world patches and other brush entities (doors).
+## The camera-facing `wqfx/flare` sprite the original draws over each `func_flare` lamp.
+## Depth testing is off, as in the original: the glow spills over the lamp shade in front of it.
+## The occlusion trace tests world brushes only; the original's also stops at patches and doors.
 
 const ByteOutput = preload("res://scripts/presentation/maps/map_byte_output.gd")
 const NO_GLOW := 1

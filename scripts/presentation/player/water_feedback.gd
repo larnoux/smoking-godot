@@ -1,10 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-informed cue routing: Smokin' Guns 1.1 GPL-2.0-or-later commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_active.c P_WorldEffects
-# (the lethal drowning voice against a gurgle), code/cgame/cg_view.c CG_CalcFovs
-# (the underwater wobble) and cg_main.c (the local EV_UNDERWATER loop).
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_active.c, cg_view.c,
+# cg_main.c.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2010 Smokin' Guns.
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 ## Drive water sounds and wobble from replica depth and server events, including lethality.
 ## Keep one instance per presenter because the base field of view persists for the
 ## life of the instance.

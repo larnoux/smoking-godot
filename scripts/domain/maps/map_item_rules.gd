@@ -1,14 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived item spawn, placement and respawn rules: SG 1.1
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_spawn.c
-# (G_SpawnGEntityFromSpawnVars, G_CallSpawn), g_items.c (G_SpawnItem,
-# FinishSpawningItem, Touch_Item, RespawnItem, Pickup_Weapon, Pickup_Ammo,
-# Pickup_Armor, Pickup_Powerup), g_sg_utils.c G_SetItemBox, g_mover.c
-# (SP_func_static, SP_func_door, SP_func_door_rotating, InitMover),
-# server/sv_game.c SV_SetBrushModel, bg_misc.c bg_itemlist, cgame/cg_public.h
-# COINS/BILLS, g_main.c g_weaponRespawn. Copyright 1999-2005 Id Software;
-# 2000-2003 Iron Claw; 2005-2012 Smokin' Guns. GNU GPL version 2 or later;
-# without warranty.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_spawn.c, g_items.c,
+# g_sg_utils.c, g_mover.c, sv_game.c, bg_misc.c, cg_public.h, g_main.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive; 2005-2012 Smokin'
+# Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## What the original decides about a map-placed pickup: whether it exists in this game
 ## type, how big it is, where it comes to rest, what quantity it carries, and how long it

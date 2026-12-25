@@ -1,9 +1,7 @@
 extends Node
-## Writes the Godot Engine notices a build carries, as the engine binary returns them. Run it inside the
-## binary the build ships: the component list depends on how that binary was compiled.
-## A release template does not run `--script`, so this is the main scene of a tiny project:
-##   <name>.exe --headless -- <existing output folder>
-## A refusal exits 2 with one stderr line beginning GODOT_NOTICES. The output carries no date.
+## Writes the Godot Engine notices a build carries. Run it inside the binary the build ships: the component
+## list depends on how that binary was compiled. It is the main scene of a tiny project, because a release
+## template does not run `--script`: <name>.exe --headless -- <existing output folder>
 
 const LICENSE_FILE := "GODOT-LICENSE.txt"
 const COPYRIGHT_FILE := "GODOT-COPYRIGHT.txt"

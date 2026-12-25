@@ -1,18 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived reload transaction shape: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/game/bg_misc.c WP_WINCHESTER66 reload descriptors;
-# code/game/bg_pmove.c PM_ReloadStart, PM_ReloadEnd, PM_AnimLength and the
-# repeated SPECIAL2 reload action. The source-derived timing/ordering is kept
-# data-driven here; this class contains no weapon-specific constants.
-# Original source notices:
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation; version 2 or later.
-# Distributed WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU GPL.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a):
+# bg_misc.c WP_WINCHESTER66 reload descriptors; bg_pmove.c PM_ReloadStart, PM_ReloadEnd,
+# PM_AnimLength and the repeated SPECIAL2 reload action.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## A staged, cartridge-by-cartridge reload, timed and ordered by its config.
 

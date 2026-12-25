@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## Where the sounds the shipped `target_speaker` entities name live, and what each file
-## must hash to. Keys are `map_speaker_rules.normalise_noise` output, lowercased as the
-## original's filesystem hashes them; the path keeps the real case (`Gate_Squeak.wav`).
-## Some sounds ship in `included_fanpak0.pk3`, not `sg_pak0.pk3`. A sound absent from the
-## table or the lane leaves its speaker silent and reported, not an error.
-## Regenerate with `tools/maps/audit_speaker_sounds.py`.
+## The path and SHA-256 of each sound a shipped `target_speaker` names. Keys are lowercase
+## `map_speaker_rules.normalise_noise` output; paths keep the file's real case. A missing sound
+## leaves its speaker silent and reported. Regenerate with `tools/maps/audit_speaker_sounds.py`.
 
 ## `normalised noise -> [res:// path, sha256]`.
 const SOUNDS := {

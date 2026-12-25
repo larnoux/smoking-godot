@@ -1,7 +1,7 @@
 extends RefCounted
-## Deal roles once per team from one seeded stream at round start. Fill minimum quotas
-## in file order before drawing remaining roles by weight so chance cannot leave the
-## bag unguarded. Reject the entire table on any invalid entry.
+## Deals a team's roles from the role table and one seeded stream, and redeals after a death. The
+## minimums are filled in table order before the rest are drawn by weight, so chance cannot leave
+## the bag unguarded. One invalid entry refuses the whole table.
 
 ## `guard_bag`, `guard_exit` and `hunt` are the defenders'; `go_bag`, `follow` and `flank` the robbers'.
 const ROLES: Array[String] = ["guard_bag", "guard_exit", "hunt", "go_bag", "follow", "flank"]

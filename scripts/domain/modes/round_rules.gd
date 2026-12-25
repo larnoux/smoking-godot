@@ -1,28 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived rule adaptation: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_combat.c AddScore
-# (:56-73) and its `== GT_TEAM` team branch (:70-71), AddScoreRTPTeam (:76-84),
-# player_die's three score calls (:731-744) and its world-death call (:780-782),
-# the death respawn clock (:944); code/game/g_main.c CheckExitRules' sudden-death
-# return (:1919-1922), its timelimit block with the `>= GT_RTP` warmup clause and
-# the Joe Kari 15 second rule (:1927-1939), the two-client guard (:1941-1943), the
-# individual/team fraglimit block it gates away from this mode (:1981-2015) and the
-# scorelimit block (:2033-2060); CheckRound (:2494-2695), its waiting-for-players
-# test (:2506-2515), its round-over test (:2531-2532), its winner selection
-# (:2538-2555) and its `AddScoreRTPTeam(winner, 1)` (:2562); CalculateRanks'
-# numPlayingClients (:1266, :1284-1292); the cvar registrations (:244, :248, :259,
-# :364); code/game/g_client.c ClientSpawn's `>= GT_RTP` SelectCTFSpawnPoint branch
-# (:2058-2070); code/game/g_active.c G_TouchStartpoint's buy zone (:444-523,
-# :448, :497, :520) and the dead-to-team-spectator promotion (:1793-1801,
-# :1811-1817); code/game/g_cmds.c Cmd_BuyItem_f's two `>= GT_RTP` gates
-# (:2548-2558); code/game/bg_public.h BUY_TIME (:124), SF_CANBUY (:416),
-# gametype_t (:199-222) and team_t (:1122-1133).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or later. It is
-# distributed WITHOUT ANY WARRANTY; see the GPL for details.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_combat.c, g_main.c,
+# g_client.c, g_active.c, g_cmds.c, bg_public.h.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends "res://scripts/domain/modes/match_rules.gd"
 ## Round Teamplay: a kill moves no team total; only a won round does (`g_main.c:2562`).
 

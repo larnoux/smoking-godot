@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## Where a Bank Robbery round can be won: the `trigger_escape` volumes a map authors.
-## `SP_trigger_escape` clears its contents and svFlags (`g_trigger.c:150-151`);
-## `G_TouchTriggers` finds it by entity type `ET_ESCAPE` (`g_active.c:290-297`), so a
-## filter on contents would make every escape volume dead.
+## The `trigger_escape` volumes a map authors, where a Bank Robbery round is won. Match them by
+## type `ET_ESCAPE` (`g_active.c:290-297`): their contents are 0, so a contents filter finds none.
 ## Answers the broad-phase box overlap only; the brush contact test needs a physics world.
-## Source: Smokin' Guns v1.1 commit 633725a6276cf2ab1be878d37fde0c953e79668a.
 
 ## `TEAM_SPECTATOR` (`bg_public.h` `team_t`), repeated rather than imported from
 ## `team_state.gd` to keep the mode tree out of the map bundle key (see the design document).

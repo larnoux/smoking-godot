@@ -1,7 +1,6 @@
 extends RefCounted
 ## Every tunable of how a body moves and what shape it is, in the original's units (Quake units
 ## and units per second), so `config/movement.cfg` compares with the source without arithmetic.
-## `to_profile` converts to the port's metres; `to_source_params` feeds `source_pmove.gd`.
 ## Each section has its own holder because `accelerate` is a key of both `[ground]` and `[air]`.
 
 const MovementProfile = preload("res://scripts/domain/movement/movement_profile.gd")

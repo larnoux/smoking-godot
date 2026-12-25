@@ -1,14 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived default cvar registrations: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_main.c:243 (fraglimit 20),
-# :244 (timelimit 0), :248 (scorelimit 10), :249 (duellimit 3). The installed
-# server.cfg/default.cfg that ships alongside the reference install differ from
-# these registrations and are **not in this repository**; their values are
-# unconfirmed and must not be read as "the original's" defaults. Only the
-# registration defaults cited above are used here.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_main.c.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2010 Smokin' Guns. GNU GPL version 2 or later, as published by the Free Software Foundation.
-# Distributed WITHOUT ANY WARRANTY. See the GPL for details.
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Commit configuration only once every field validates. Return stable refusal tokens.
 ## Each rules class supplies any mode-specific keys, limits and defaults through its

@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## The one reader of the model catalogue (the GLB index, its GLBs and the manifest), through
-## the selected resolver, so the model loaders read the developer lane and an installed store
-## alike. Main thread only: a call from another thread is refused loudly. Every cache belongs
-## to the resolver current when it was filled, and another resolver drops them all.
+## The one reader of the model catalogue (the GLB index, its GLBs and the manifest), through the selected
+## resolver, so the developer lane and an installed store read alike. Main thread only: other threads are
+## refused with an error. Every cache belongs to the resolver that filled it; a new resolver drops them.
 
 const ContentAliases := preload("res://scripts/domain/content/content_aliases.gd")
 const ContentResolver := preload("res://scripts/adapters/content/content_resolver.gd")

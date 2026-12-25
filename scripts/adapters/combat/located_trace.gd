@@ -1,11 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived port: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_weapon.c Bullet_Fire
-# (671-760: the G_HitModelCheck retrace loop) and ShotgunPellet (986-1073).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Source-derived port: Smokin' Guns v1.1 commit 633725a6276cf2ab1be878d37fde0c953e79668a,
+# code/game/g_weapon.c Bullet_Fire (671-760: the G_HitModelCheck retrace loop) and ShotgunPellet
+# (986-1073).
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## What a bullet or pellet line does once its trace has met a participant's box: when the
 ## line passes between the limbs (`G_HitModelCheck` -1) it traces on from the box entry,

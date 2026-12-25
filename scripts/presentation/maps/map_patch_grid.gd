@@ -1,23 +1,13 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived curve tessellation: SG 1.1 633725a6276cf2ab1be878d37fde0c953e79668a,
-# code/renderer/tr_curve.c (R_SubdividePatchToGrid, LerpDrawVert, Transpose,
-# MakeMeshNormals, InvertCtrl, InvertErrorTable, PutPointsOnCurve,
-# R_CreateSurfaceGridMesh), tr_bsp.c (ParseMesh, R_MergedWidthPoints,
-# R_MergedHeightPoints, R_FixSharedVertexLodError[_r]), tr_surface.c (LodErrorForVolume,
-# RB_SurfaceGrid), tr_local.h (MAX_GRID_SIZE), tr_init.c (r_subdivisions,
-# r_lodCurveError). Copyright 1999-2005 Id Software; 2005-2012 Smokin' Guns. GNU GPL
-# version 2 or later; without warranty.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): tr_curve.c, tr_bsp.c,
+# tr_surface.c, tr_local.h, tr_init.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2005-2012 Smokin' Guns. GPL version 2 or later,
+# WITHOUT ANY WARRANTY.
 class_name MapPatchGrid
 extends RefCounted
-## Curved surfaces (BSP patches) tessellated as the original renderer does: the control
-## grid is subdivided adaptively at load, each inserted row's error is recorded, and each
-## frame draws only the rows whose error is large enough for the distance.
-## A grid is a Dictionary in source units: `width`, `height`, `xyz`, `st`, `lm`, `color`
-## (four bytes per vertex), `normal`, `width_lod_error`, `height_lod_error`, `lod_origin`,
-## `lod_radius`.
-## Not ported: R_StitchAllPatches (seals T-junction cracks with a neighbour's columns).
-## Vertex colours are halved as raw BSP bytes, not after R_ColorShiftLightingBytes: at
-## most a rounding step apart unless the shift saturates.
+## Tessellates curved surfaces (BSP patches) as the original does: the control grid is subdivided at
+## load, and the rows to draw are then chosen by distance. `_create_grid` gives a grid's keys, in
+## source units. R_StitchAllPatches is not ported, so neighbours can show T-junction cracks.
 
 ## SG raises Q3's 65 so that a lower r_subdivisions cannot overflow (tr_local.h).
 const MAX_GRID_SIZE := 129

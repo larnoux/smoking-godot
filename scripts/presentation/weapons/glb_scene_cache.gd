@@ -1,12 +1,7 @@
 extends RefCounted
-## Process-wide cache for the catalogue GLBs the first-person weapon views load: the
-## generated scene per GLB and frame rate, packed, so later loads share its meshes,
-## materials and animations. Views override materials per instance and never edit the
-## shared resources. Files come only through the content resolver.
-##
-## Scenes are built on the main thread: built on the worker it waits on the main thread,
-## and a quit during the warm-up deadlocks. The resolver is not thread-safe, so the worker
-## is handed plain values only.
+## Process-wide cache of the weapon views' GLB scenes. Views share the resources: override materials
+## per instance, never edit them. Build scenes on the main thread only, because a build on the
+## worker deadlocks a quit; the resolver is not thread-safe, so the worker gets plain values.
 
 const ContentCatalogue = preload("res://scripts/adapters/content/content_catalogue.gd")
 

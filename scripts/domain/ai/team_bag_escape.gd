@@ -1,7 +1,7 @@
 extends RefCounted
-## The port favours nearby exits without making the carrier predictable. Use horizontal
-## metres and exclude negative or NaN distances. Consume one caller-supplied roll per
-## draw regardless of zone count.
+## Which escape zone a bag carrier makes for: a weighted draw that favours near ones without making
+## the carrier predictable. Distances are horizontal metres; a negative or non-finite one is never
+## picked. A draw uses one caller-supplied roll, whatever the number of zones.
 
 ## Keeps the weight finite, and flattens it near the carrier.
 const NEAR_M: float = 10.0

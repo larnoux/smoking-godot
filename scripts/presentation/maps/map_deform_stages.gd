@@ -1,12 +1,7 @@
 extends RefCounted
-## `deformVertexes wave`, the wind the original blows through a shader's own vertices
-## (the lake maps' pine branches carry `deformVertexes wave 128 sin .75 .75 .5 .3`).
-##
-## tr_shade_calc.c RB_CalcDeformVertexes: for a wave with a non-zero frequency, every
-## vertex takes `scale = WAVEVALUE(table, base, amplitude, phase + off, frequency)` with
-## `off = (x + y + z) * deformationSpread`, and moves by `normal * scale`. Only `sin` is
-## ported, and only for a shader whose sole deform is the wave: `RB_DeformTessGeometry`
-## applies its deforms in order, and the others (bulge, move, normal, autosprites) are not.
+## `deformVertexes wave`, the wind that moves a shader's vertices along their normals, and the clock
+## a capture poses timed stages with. Waves are measured in source units and axes, time in seconds.
+## Only a `sin` wave that is the shader's sole deform is ported; any other leaves the mesh alone.
 
 ## `tr.sinTable` and friends, tr_local.h FUNCTABLE_SIZE / FUNCTABLE_MASK.
 const FUNCTABLE_SIZE := 1024

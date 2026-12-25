@@ -1,22 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived round money settlement, respawn money floor and loadout-survival
-# predicate: Smokin' Guns v1.1 commit 633725a6276cf2ab1be878d37fde0c953e79668a,
-# code/game/bg_public.h MIN_MONEY (:113), DU_MIN_MONEY (:114), ROUND_WIN_MONEY (:120)
-# and ROUND_LOSE_MONEY (:121), gametype_t (:199-222), pmtype_t (:288-301);
-# code/game/g_main.c the g_moneyRespawn / g_maxMoney registrations (:255-256), the
-# g_startingMoney / m_teamwin / m_teamlose registrations (:380-383), CheckRound's
-# winner/loser/tie decision (:2530-2555), its settlement loop (:2591-2616) and its tie
-# loop (:2628-2645), BankRobbed's settlement (:2360-2384) and Setup_NewRound's
-# player_died handling (:2272-2308); code/game/g_client.c G_RestorePlayerStats
-# (:1847-1939), ClientSpawn's player_died (:2026-2030), its three loadout decision
-# sites (:2157-2165, :2226-2244, :2319-2327), its min_money block (:2282-2299) and the
-# floor's application (:2329-2330), and the `player_died = qtrue` at its tail (:2399).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or later. It is
-# distributed WITHOUT ANY WARRANTY; see the GPL for details.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): bg_public.h, g_main.c,
+# g_client.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Round Teamplay / Bank Robbery money at a round boundary, the respawn floor and the
 ## loadout predicate. Numbers in, numbers out.

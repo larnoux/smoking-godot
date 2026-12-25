@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Source-informed water portions retain notices from bg_pmove.c and g_active.c:
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
-## Swimming, translated from Smokin' Guns 1.1 at 633725a6: PM_SetWaterLevel, PM_Friction's water terms,
-## PM_WaterMove, PM_CheckWaterJump, PM_WaterJumpMove (bg_pmove.c:50-67, 285-360, 595-735,
-## 1568-1610, 1872-1902) and P_WorldEffects' drowning (g_active.c:101-156). Collision stays an
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive; 2005-2010 Smokin'
+# Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
+## Swimming, the water jump and drowning, translated from Smokin' Guns 1.1. Collision stays an
 ## adapter concern; the world traces this needs arrive as observations.
 extends RefCounted
 

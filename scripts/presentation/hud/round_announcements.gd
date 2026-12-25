@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-informed presentation: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/game/g_main.c:2343-2358 (BankRobbed), :2424-2485 (Countdown),
-# :2494-2630 (CheckRound), code/cgame/cg_newdraw.c:505-530 (CG_DrawRoundtime),
-# :691-706 (the Bank Robbery role line), cg_draw.c:3427-3435 (Waiting for players).
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_main.c,
+# cg_newdraw.c, cg_draw.c.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2012 Smokin' Guns. GNU GPL version 2 or (at your option) later; WITHOUT ANY WARRANTY.
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Derive team round and robbery messages from the replica so both hosts agree.
 ## The HUD retains only the last centre print key.

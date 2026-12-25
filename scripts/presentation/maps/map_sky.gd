@@ -1,9 +1,6 @@
-## Resolve a map's own authored skybox declaration into a Godot sky.
-##
-## The original declares its sky as `skyparms <outerbox> <cloudheight> <innerbox>` on
-## a sky-flagged shader, and draws that shader's stages as a cloud layer over the box.
-## This is the map-agnostic form, for a loader that cannot know a map's sky shader in
-## advance; Canyon keeps its own pinned loader in `canyon_sky.gd`.
+## Turns a map's own `skyparms <outerbox> <cloudheight> <innerbox>` shader into a Godot sky: the six
+## box faces, with the shader's stages drawn over them as cloud layers. It works for any map;
+## Canyon keeps its own pinned loader in `canyon_sky.gd`.
 extends RefCounted
 
 const SHADER = preload("res://scripts/presentation/maps/quake_sky.gdshader")

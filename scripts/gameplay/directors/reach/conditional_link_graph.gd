@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## A navigation's conditional records as a graph between parts (base islands, or directed components): part ->
-## Array[Vector2i] (x the part a record leads to, y its condition), deduplicated, sorted by `edge_before`, a record whose
-## two ends share a part left out. `entities[condition]` are the entity ids that must ALL be broken for it.
+## A navigation's conditional records as a graph between parts (base islands or directed components):
+## part -> Array[Vector2i] (x the part a record leads to, y its condition), sorted by `edge_before`.
+## `entities[condition]` are the entity ids that must ALL be broken for it.
 
 
 ## `part_of`: waypoint -> part. Both ways for a bidirectional record; with `honour_permanent` a direction the permanent

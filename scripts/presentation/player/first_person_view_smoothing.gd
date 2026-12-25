@@ -1,10 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-## Where a first-person camera is drawn between two physics ticks: the body's last two
-## advanced records, interpolated by the frame's physics fraction, so the view is up to one
-## tick behind the body and never ahead. Presentation only: nothing here moves the body,
-## and the shot and traces read the tick position. While the host's draw clock is active
-## the view is drawn for the clock's moment, from the ticks kept here. Also the source's
-## stair sweep, landing dip and roll, hit shake and crouch smoothing.
+## Where a first-person camera is drawn between physics ticks, with the source's stair, landing, hit
+## shake and crouch motion. The view trails the body and never leads it; an active draw clock picks
+## the moment instead of the frame. Nothing here moves the body: shots and traces read the tick.
 extends RefCounted
 
 const DrawClock = preload("res://scripts/presentation/timing/draw_clock.gd")

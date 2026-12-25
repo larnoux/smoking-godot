@@ -1,6 +1,6 @@
-## Shuffle bots.txt once to reproduce G_AddRandomBot (g_bot.c:245-330). The port keeps names
-## unique across teams rather than per side (g_bot.c:255-260) and adds numbered repeats
-## after eight bots. Keep the table here because bots.txt is absent from exports.
+## Deals bot names from one seeded shuffle of `bots.txt`, after G_AddRandomBot (g_bot.c:245-330).
+## The port keeps names unique across teams, not per side (g_bot.c:255-260), and numbers the repeats
+## after eight bots. The table is here because exports do not contain `bots.txt`.
 extends RefCounted
 
 ## `bots.txt` `name` values, file order. Do not sort: the order is part of the draw.

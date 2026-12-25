@@ -1,10 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-informed presentation: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/cgame/cg_draw.c:2504-2512 (CG_CenterPrint), cg_main.c:1243-1245
-# (the three registrations).
+# Source-informed presentation: Smokin' Guns v1.1, 633725a6276cf2ab1be878d37fde0c953e79668a.
+# References: code/cgame/cg_draw.c:2504-2512 (CG_CenterPrint), cg_main.c:1243-1245 (the three
+# registrations).
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2012 Smokin' Guns. GNU GPL version 2 or (at your option) later; WITHOUT ANY WARRANTY.
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node
 ## CG_CenterPrint plays bang1..3.wav on the viewer's CHAN_ANNOUNCER (cg_draw.c:2511).
 ## Each non-positional bang interrupts the last. Missing sg_pak0 means silence.

@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## What a match asks of the arena it is played in, and all it asks. Positions are metres in
-## world space, a spawn point is the feet of a standing body, record angles are source
-## degrees. A neutral answer means the arena has none of the thing asked. Record tables are
-## answered by a field of the source name when one is declared, and are lent: never write
-## into or keep them. `choose_team_spawn` is absent because callers probe it with
-## `has_method`, and its presence is the answer.
+## All that a match asks of its arena. Positions are world metres, a spawn point is a standing body's
+## feet, record angles are source degrees. Record tables are lent: never write into them or keep them.
+## Do not declare `choose_team_spawn` here: callers probe it with `has_method`, and presence is the answer.
 
 ## One object for the whole match: every route follower is given this same one.
 var navigation: RefCounted = null

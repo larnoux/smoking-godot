@@ -1,10 +1,7 @@
 extends RefCounted
-## What the person looking through a body sees of it: the camera, its smoothing, the
-## first-person legs, the gun's bob and the aim debug view. The body cannot name this file
-## (an adapter may not import presentation), so it holds the rig as a plain object and
-## calls it by name. Every node keeps the name and place among the body's children it had
-## when the body built it, so node paths and the order inside a tick are unchanged. A body
-## with no rig builds none of it, as a server's participant needs none.
+## What the person looking through a body sees: camera, smoothing, first-person legs, gun bob and
+## aim debug view. The body is an adapter and may not import this file, so it calls the rig's
+## methods by name. Node names and child order are fixed: node paths and tick order rely on them.
 
 const FirstPersonLegsView = preload("res://scripts/presentation/characters/first_person_legs_view.gd")
 const ViewSmoothing = preload("res://scripts/presentation/player/first_person_view_smoothing.gd")

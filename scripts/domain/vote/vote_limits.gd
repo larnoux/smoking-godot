@@ -1,14 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Source-derived rule adaptation: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_cmds.c Cmd_CallVote_f
-# (:1833-1865, :2082-2083); code/game/g_main.c:322-324 for g_voteMinLevelTime,
-# g_voteDelay and g_maxVote.
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or later. It is
-# distributed WITHOUT ANY WARRANTY; see the GPL for details.
+# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_cmds.c Cmd_CallVote_f (:1833-1865,
+# :2082-2083); code/game/g_main.c:322-324 for g_voteMinLevelTime, g_voteDelay and g_maxVote.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## How soon and how often one player may call a vote. Counts start again with each match.
 

@@ -2,12 +2,8 @@
 # Source-derived rule adaptation: Smokin' Guns v1.1 commit
 # 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_main.c CheckVote (:3578-3605);
 # code/game/g_cmds.c Cmd_CallVote_f (:2076-2095) and Cmd_Vote_f (:2102-2145).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or later. It is
-# distributed WITHOUT ANY WARRANTY; see the GPL for details.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## One vote: who may answer, how it stands and when it lands. The owner supplies the time.
 ## Unlike the original, a vote fails only once a majority is out of reach, and an answer

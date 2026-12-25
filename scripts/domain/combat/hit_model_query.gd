@@ -1,13 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived hit model query: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_hit.c SetupLines (56-136),
-# LineHitsPlane (145-164), SmallestDistance (172-208), CheckIntersection
-# (216-273), TagOffset (281-311), G_BuildHitModel (322-363), GetVectorOfPart
-# (370-435), G_NearestPart (442-510) and G_HitModelCheck (521-542).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_hit.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Which of the 19 body locations a shot line strikes, ported from `G_HitModelCheck` with its quirks.
 ## A query allocates nothing; an instance is not safe to share between threads.

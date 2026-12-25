@@ -2,11 +2,9 @@
 # Source-informed portions retain notices from the Smokin' Guns 1.1 sources named below:
 # Copyright (C) 1999-2005 Id Software, Inc.
 extends RefCounted
-## The areas of a Tech 3 map and the area portals between them, without a node.
-## Every area starts apart (cm_load.c:300-305); only a mover standing in two joins them
-## (g_mover.c:707, 814). The answer gates which entities the server sends
-## (sv_snapshot.c:372-380) and which leaves the renderer marks (cm_test.c:455-482).
-## The source quirks it keeps are listed in the design document.
+## The areas of a Tech 3 map and the area portals between them, without a node. Every area starts
+## apart (cm_load.c:300-305); only a mover standing in two joins them (g_mover.c:707, 814).
+## The answer gates which entities the server sends and which leaves the renderer marks.
 
 ## `cm.numAreas`.
 var area_count: int = 0

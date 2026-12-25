@@ -1,19 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived Duel scheduler: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_main.c -- CheckDuel
-# (:3154-3443), SetupNextRound (:3021-3085), SetupSession (:2902-3014),
-# CountWinners (:2881-2893), ClearClients (:2719-2740), ClearMedals (:2742-2766),
-# ClearDuelData (:2768-2790), CreateSpawnlist (:2793-2815), ChooseNextSpawn
-# (:2817-2856), Du_UsedMapparts (:3087-3097), Du_PrintVSMessage (:3099-3143) --
-# code/game/g_active.c (the dead duellist's SetTeam "s" :1793-1825 and the medalled
-# winner's press :1833-1845), code/game/g_local.h mappart_t/clientmappart_t
-# (:1190-1203), code/game/bg_public.h DU_MIN_MONEY (:114).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or later. It is
-# distributed WITHOUT ANY WARRANTY; see the GPL for details.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_main.c, g_active.c,
+# g_local.h, bg_public.h.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Ports `CheckDuel` (`g_main.c:3154-3443`) without presentation, inventory or entities. A
 ## session is one part's duel, a wave is the sessions that start together, and a round runs to five wins.

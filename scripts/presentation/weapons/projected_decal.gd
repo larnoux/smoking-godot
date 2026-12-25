@@ -1,13 +1,7 @@
 extends RefCounted
-## Build a decal mesh that conforms to the geometry it is placed on.
-##
-## `gl_compatibility` has no `Decal` node, so a decal is built as a Quake-lineage engine
-## builds one: the triangles under a box around the hit, clipped to the box, with planar
-## UVs. Presentation only. `projected_decal_index.gd` finds what a decal can land on.
-##
-## A target is a `MeshInstance3D`, every triangle clipped, or a `{visual, name, vertices,
-## indices}` record, which may also carry `triangles`: the offsets into `indices` worth
-## clipping, so a map-sized mesh is not clipped whole.
+## Builds a decal mesh by clipping the triangles under a box around the hit, because
+## `gl_compatibility` has no `Decal` node. Presentation only. Pass a map-sized mesh as a record
+## with `triangles` (from `projected_decal_index.gd`), or every triangle of it is clipped.
 
 ## Triangles whose facing is at or behind this relative to the decal normal are dropped,
 ## so a decal placed on an arm does not also appear on the far side of it.

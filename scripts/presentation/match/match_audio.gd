@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-informed cue routing: Smokin' Guns 1.1 GPL-2.0-or-later commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/cgame/cg_event.c (another player's weapon
-# events, EV_DBURN), code/cgame/cg_weapons.c CG_FireWeapon and code/cgame/cg_sg_utils.c
-# CG_PlayReloadSound.
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_event.c,
+# cg_weapons.c, cg_sg_utils.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## The match presenter's sound banks and their monitor. The presenter decides what is heard and when;
 ## this decides only which bank plays it.

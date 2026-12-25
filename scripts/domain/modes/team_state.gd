@@ -1,21 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived team membership, scores and names: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/bg_public.h team_t
-# (:1122-1133) and DEFAULT_REDTEAM_NAME / DEFAULT_BLUETEAM_NAME (:99-100);
-# code/game/g_client.c TeamCount (:937-964), MappartCount (:968-993) and PickTeam
-# (:1027-1049); code/game/g_team.c OnSameTeam (:197-211); code/game/g_combat.c
-# AddScore (:56-73), AddScoreRTPTeam (:76-84), AddScoreRTP (:86-97), the suicide
-# and teamkill -1 calls (:734, :739); code/game/g_main.c the round money
-# settlement's `winner + 3` / `loser + 3` (:2598-2605), BankRobbed's
-# `g_robteam + 3` / `g_defendteam + 3` (:2367-2374) and the g_redteam/g_blueteam
-# registrations (:347-348); code/game/g_active.c `sessionTeam - 3` (:569);
-# code/game/g_local.h teamScores[TEAM_NUM_TEAMS] (:588).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or later. It is
-# distributed WITHOUT ANY WARRANTY; see the GPL for details.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): bg_public.h,
+# g_client.c, g_team.c, g_combat.c, g_main.c, g_active.c, g_local.h.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Side membership, scores and names; counts are `TeamCount` membership, never liveness.
 

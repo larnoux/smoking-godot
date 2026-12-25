@@ -1,10 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Source-informed dispatch from Smokin' Guns 1.1 GPL-2.0-or-later commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, bg_pmove.c PmoveSingle
-# (PM_WaterMove ahead of PM_LadderMove) and PM_LadderMove.
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
+# 633725a6276cf2ab1be878d37fde0c953e79668a, bg_pmove.c PmoveSingle (PM_WaterMove ahead of
+# PM_LadderMove) and PM_LadderMove.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive; 2005-2010 Smokin'
+# Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 ## The ladder half of a moving body: the contact the map reported for this step, kept
 ## for that step only, and the ladder rules that run while it holds.
 extends RefCounted

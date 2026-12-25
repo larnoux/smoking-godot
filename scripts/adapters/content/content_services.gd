@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## The resolver this process chose, held in one place so every consumer in the process agrees
-## on one generation. The `ReleaseDataPack` autoload selects once, before the first scene; no
-## consumer builds a resolver of its own or chooses a fallback. The state is static, so it
-## belongs to the process.
+## Holds the one resolver this process chose, so every consumer agrees on one generation. The
+## `ReleaseDataPack` autoload selects it once, before the first scene; no consumer builds a resolver of
+## its own or chooses a fallback.
 
 const ContentResolver := preload("res://scripts/adapters/content/content_resolver.gd")
 

@@ -1,13 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived port of G_LocationDamage: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, game/g_combat.c:1230-1446,
-# game/bg_public.h hit_locations (:1491-1512), game/bg_misc.c hit_info (:3411),
-# qcommon/q_math.c vectoangles (:432) and AngleNormalize360/180 (:652/:664).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU General Public License version 2 or (at your option) later; WITHOUT ANY
-# WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_combat.c,
+# bg_public.h, bg_misc.c, q_math.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 
 const DamageRequest = preload("res://scripts/domain/damage/damage_request.gd")

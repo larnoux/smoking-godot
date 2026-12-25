@@ -1,8 +1,6 @@
-## Where a remote participant is drawn at a server tick. Past the newest snapshot it
-## extrapolates briefly along the last velocity and then holds (the Quake 3 rule: a short
-## freeze, not a rubber band). Only magnitudes are interpolated (position, velocity,
-## facing, lean); flags and weapon state come whole from the newer sample, never averaged
-## into a state the server never had.
+## Where a remote participant is drawn at a server tick. Past the newest snapshot it extrapolates
+## briefly, then holds: Quake 3's short freeze, not a rubber band. Interpolate magnitudes only;
+## flags and weapon state come whole from the newer sample, or they form a state no server had.
 extends RefCounted
 
 const ParticipantReplica = preload("res://scripts/domain/participants/participant_replica.gd")

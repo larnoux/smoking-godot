@@ -4,10 +4,9 @@
 # 1999-2005 Id Software; 2000-2003 Iron Claw; 2005-2012 Smokin' Guns. GNU GPL
 # version 2 or later; without warranty.
 extends RefCounted
-## Composites an authored terrain blend: a base texture, a second blended over it by the
-## mesh's per-vertex alpha (`blendFunc GL_SRC_ALPHA GL_ONE_MINUS_SRC_ALPHA` with
-## `alphaGen vertex` or `oneminusvertex`), then the lightmap, as
-## `textures/pardner/stone_to_sand2` does.
+## Composites an authored terrain blend: a base texture, an overlay mixed in by its own alpha times
+## the mesh's vertex alpha, then the lightmap. The shadow hooks find and rewrite the generated
+## shader by its exact text, so its spelling must not change.
 
 const ByteOutput = preload("res://scripts/presentation/maps/map_byte_output.gd")
 const LayeredStages = preload("res://scripts/presentation/maps/map_layered_stages.gd")

@@ -1,14 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-informed water cue routing: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/cgame/cg_event.c:1034-1049
-# (EV_WATER_TOUCH/LEAVE/UNDER/CLEAR), cg_event.c:798-817 (the splash bank),
-# cg_event.c:1340-1344 (the local EV_UNDERWATER loop), cg_main.c:997-999,
-# 1039-1043, 1196 (the registered files), and code/game/g_active.c:137-144
-# (the drowning voice).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU General Public License version 2 or (at your option) later.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_event.c, cg_main.c,
+# g_active.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
 ## Plays the original's water cues for what the movement rules already decided; it owns no
 ## water state. Without the private lane every call is a silent no-op.

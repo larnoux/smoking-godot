@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Source-informed step portions retain notices from bg_slidemove.c:
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive; 2005-2010 Smokin'
+# Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 ## A player's body: node-free movement rules, moved through CharacterBody3D's slide solver.
 extends CharacterBody3D
 

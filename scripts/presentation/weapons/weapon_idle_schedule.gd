@@ -1,15 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived presentation logic: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/game/bg_pmove.c:117-130 PM_AnimLength, 2458-2513 PM_WeaponIdle,
-# 2920-2955 fire animation/idle timer, 3050-3052 timer decrement, and the two places
-# that zero the timer, 2166 PM_FinishWeaponChange and 2675 a reload's end.
-# Original source notices:
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): bg_pmove.c.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2012 Smokin' Guns. GNU GPL version 2 or (at your option) later, as published by the
-# Free Software Foundation. Distributed WITHOUT ANY WARRANTY, without even implied
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU GPL for details.
-# This is conservatively classified as source-derived presentation code.
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Schedule the held firing frame and next idle from stats[IDLE_TIMER] for one gun.
 ## The view supplies clip lengths and owns playback. This clock affects presentation only.

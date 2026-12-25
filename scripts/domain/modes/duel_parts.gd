@@ -1,16 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived Duel part and spawn rules: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_main.c (G_InitGame's
-# mappart count 838-860, FindIntermissionPoint 1460-1512, ClearItems' spawn
-# reset 2089-2161 and its Duel session call 3225), code/game/g_client.c
-# (SelectRandomFurthestSpawnPoint's Duel short circuit 264-290 and its
-# "couldn't find duel-spawnpoint" exit 333-338, SelectSpectatorSpawnPoint
-# 608-609), code/game/g_spawn.c (the part/trio/name entity keys 117-119),
-# code/qcommon/q_shared.h MAX_MAPPARTS 1089, code/game/g_local.h
-# MAX_MAPPARTS_NAME_LENGTH 1206, code/qcommon/q_shared.c Q_strncpyz 723.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_main.c, g_client.c,
+# g_spawn.c, q_shared.h, g_local.h, q_shared.c.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2010 Smokin' Guns. GNU GPL version 2 or later, as published by the Free Software Foundation.
-# Distributed WITHOUT ANY WARRANTY. See the GPL for details.
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Claim points without RNG or actor IDs (g_client.c:264-290). Keep Quake coordinates
 ## (+X forward, +Y left, Z up) and angles in pitch, yaw, roll order in degrees.

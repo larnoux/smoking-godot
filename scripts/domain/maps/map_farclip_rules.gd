@@ -3,12 +3,9 @@
 # Copyright (C) 1999-2005 Id Software, Inc.
 # Copyright (C) 2005-2010 Smokin' Guns (far clipping and map LOD by Joe Kari)
 extends RefCounted
-## What `func_static`'s `farclip`, `closeclip` and `lod` keys do: the server's reading of
-## them and the client's test, without a node, in Q3 source units. A map pairs a detailed
-## `farclip` model with a plain `closeclip` one; the original draws one of each pair.
-## `parse` is `SP_func_static` (g_mover.c:2398-2493) as the client holds its fields after
-## the wire; `is_hidden` is `CG_Mover` (cg_ents.c:916-973). The quirks kept
-## (8-bit wrap, truncating `abs`, the X/Y ellipse formula) are in the design document.
+## What `func_static`'s `farclip`, `closeclip` and `lod` keys do, in Q3 source units. `parse` is the
+## server's reading as the client holds it after the wire; `is_hidden` is the client's test. The
+## 8-bit wrap, truncating `abs` and X/Y ellipse formula are the original's quirks, not errors.
 
 ## The shipped defaults of cg_main.c:458-462; the port has no setting for them.
 const CG_FARCLIP: int = 1

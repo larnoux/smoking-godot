@@ -3,10 +3,8 @@
 # Copyright (C) 1999-2005 Id Software, Inc.; Copyright (C) 2005-2010 Smokin' Guns.
 # File: code/client/cl_input.c. Line numbers below are those of that tree.
 ## The one place the port's movement vocabulary (metres, Y up, an analog `move`, yaw in radians)
-## becomes the original's (32 units to a metre, Z up, signed-char axes, a 16-bit yaw).
-## Positions map as `godot = (-x, z, y) / 32`; the body's `rotation.y` is the original's yaw + 90°.
-## A `move` is a direction with strength min(|move|, 1): its larger component carries all of it,
-## so a unit move at any angle wishes the full speed through PM_CmdScale (bg_pmove.c:463-484).
+## becomes the original's (32 units to a metre, Z up, signed-char axes, a 16-bit yaw 90° less).
+## A `move` is a direction with strength min(|move|, 1): its larger component carries all of it.
 extends RefCounted
 
 const SourcePmove = preload("res://scripts/domain/movement/source_pmove.gd")

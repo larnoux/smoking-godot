@@ -1,10 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-## A simulated bad network: one direction of one client's link, seeded and reproducible.
-## Latency and jitter are one way; jitter is uniform in [-jitter, +jitter], never below zero.
-##
-## - Order holds within a channel: ENet's ordered modes would silently discard a late
-##   packet, and the loss measured would be this shim's.
-## - A reliable packet is only delayed, never dropped, as ENet guarantees.
+## A simulated bad network: one direction of one client's link, seeded, with one-way delays. Order
+## holds within a channel, or ENet's ordered modes would silently discard a late packet and add loss
+## of their own. A reliable packet is only delayed, never dropped, as ENet guarantees.
 extends RefCounted
 
 ## One-way presets: latency ms, jitter ms, loss percent.

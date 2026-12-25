@@ -1,9 +1,8 @@
 class_name SgMapWorkerLoad
 extends SceneTree
-## Loads maps from a mounted map pack the way a shipped game does. In this consumer root `project.binary` lacks the `editor`
-## feature and no lane is on disk, so `MapArena.load_into` refuses a live import: a map that loads came from the pack's bundle.
-##     <exe> --headless -- pack=<abs .pck> maps=<id,id,...> [profiles=collision,play] [record=<abs bake_record.json>]
-## Exit 0 when every load and check succeeded, 1 when one did not, 2 bad arguments, 3 the pack did not mount.
+## Loads maps from a mounted map pack as a shipped game does. The root it runs in must lack the `editor`
+## feature and any lane on disk, so that a map which loads can only have come from the pack's bundle.
+## Exits 0 on success, 1 when a load or check fails, 2 on bad arguments, 3 when the pack does not mount.
 
 const ArenaScript = preload("res://scripts/adapters/maps/map_arena.gd")
 const ProfileScript = preload("res://scripts/adapters/maps/map_load_profile.gd")

@@ -1,10 +1,7 @@
 extends Node3D
-## Spatial presentation of already verified private impact cues; no gameplay RNG. The
-## distance curve is the original's (source_attenuation.gd), applied from the active camera.
-##
-## DEVIATION: a cue silent where it starts gets no voice (`out_of_range`). With a full pool
-## a new cue louder than the quietest voice takes it; one no louder is dropped
-## (`voice_limit`). With no camera every cue starts and the oldest voice is stolen.
+## Plays verified impact cues as positional voices on the original's distance curve from the active
+## camera; no gameplay RNG. DEVIATION: a cue silent where it starts gets no voice, and with a full
+## pool a new cue takes the quietest voice only if it is louder.
 const SourceAttenuation = preload("res://scripts/presentation/audio/source_attenuation.gd")
 ## The original's s_alSources default (snd_openal.c:2367).
 const MAX_VOICES := 96

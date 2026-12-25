@@ -4,14 +4,9 @@
 # Copyright 1999-2005 Id Software; 2000-2003 Iron Claw; 2005-2012 Smokin' Guns. GNU GPL
 # version 2 or later; without warranty.
 extends RefCounted
-## Recognises the two authored lamp recipes.
-##
-## Lit base plus glow (`sg_glass/glass_lamp`, `glass_boclamp`, `sg_wood2/wood_window*_glow`):
-## `$lightmap`, the texture with `blendFunc filter`, a glow with `blendFunc add`. The
-## original draws `texture * lightmap + glow`.
-## Unlit single stage (`sg_sfx/lwhite`, `sg_other/lampion*`): one opaque stage and no
-## lightmap stage. A stage with no `rgbGen` and no blend gets `CGEN_IDENTITY_LIGHTING`
-## (ParseStage) and no lightmap is bound, so the original draws the image at `identityLight`.
+## Recognises the two authored lamp recipes: a lit base plus glow, `texture * lightmap + glow`, and
+## one opaque stage with no lightmap stage, which the original draws unlit at `identityLight`.
+## Any other shader is refused, and its surface keeps its other path.
 
 ## `1 / (1 << overbrightBits)`; R_SetColorMappings forces `overbrightBits` to 0 in a window.
 const IDENTITY_LIGHT := 1.0

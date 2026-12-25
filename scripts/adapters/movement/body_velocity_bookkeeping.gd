@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Source-informed portions retain notices from bg_pmove.c and bg_slidemove.c:
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive; 2005-2010 Smokin'
+# Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 ## The velocity's bookkeeping between the original's rules and the engine's mover: the
 ## velocity split (each 60 Hz command run as the `pmove_fixed` commands it holds, the body
 ## moved once by their summed displacement) and PM_SlideMove's closing clips.

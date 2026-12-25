@@ -1,11 +1,7 @@
 extends Node
-## Lights the models that stand in a lightmapped map from the map's light grid, as the
-## original lights every entity that is not part of the world. A model in `GROUP` has each
-## lit material swapped for an unshaded copy lit by the grid's
-## `ambient + directed * max(0, N.L)` per vertex (RB_CalcDiffuseColor), sampled at the
-## model's lighting origin: the root's position raised by `META_LIGHT_HEIGHT` metres (a
-## player is lit at its origin, 24 units above the feet).
-## A model whose lighting origin has not moved is not sampled or written again.
+## Lights the models in `GROUP` from the map's light grid, as the original lights its entities, by
+## swapping their lit materials for unshaded copies. The grid is sampled at the root raised by
+## `META_LIGHT_HEIGHT` metres, not at the feet, and a model that has not moved is normally skipped.
 
 const ByteOutput = preload("res://scripts/presentation/maps/map_byte_output.gd")
 const MapLightGrid = preload("res://scripts/adapters/maps/map_light_grid.gd")

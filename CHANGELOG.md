@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.1.0-alpha.17
+
+For Windows x64 and Linux x86-64.
+
+The game plays like alpha.16, and both versions can play together.
+
+### Setup
+
+- Windows Setup can update alpha.9 to alpha.16 in place. Close the game and
+  choose **Update** to keep your folder, settings and compatible imports.
+
+### Source
+
+- License headers and file descriptions are shorter. The copyright holders,
+  years, licenses and original source files are still named.
+- The notes in the settings and data files are shorter. The values are the
+  same.
+- Most changes to a comment no longer ask for a new engine build or new maps.
+
+### Known limitations
+
+- Multiplayer is experimental. There is no password, and no way to kick a
+  player. Host only for people you trust.
+- Linux requires an x86-64 glibc system. The original 1.1 game content
+  is imported separately on both platforms.
+
+Prerelease for testing. Keep the included credits and license
+files with the software.
+
 ## 0.1.0-alpha.16
 
 For Windows x64 and Linux x86-64.

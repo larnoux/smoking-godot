@@ -1,10 +1,7 @@
 extends RefCounted
-## The one conversion between Godot space (metres, Y up) and the original's source space (Quake
-## units, Z up, +X forward at yaw 0, +Y left; (PITCH, YAW, ROLL) in degrees, yaw counter-clockwise
-## from above, pitch positive DOWN). Points use the map loader's convention, godot = (-x, z, y) / 32,
-## so a converted point lands on the wall the original's trace hit. An actor's `rotation.y` of
-## `yaw` is a source yaw of `yaw - 90` degrees. An actor's `global_position` is its feet; the
-## source player origin (`trBase`) is the box's middle, 24 units higher (bg_public.h:142).
+## The one conversion between Godot space (metres, Y up) and source space (Quake units, Z up, degrees,
+## pitch positive DOWN): godot = (-x, z, y) / 32. Source yaw is an actor's `rotation.y` - 90 degrees.
+## An actor's `global_position` is its feet; the source origin is 24 units higher (bg_public.h:142).
 
 const MapEntityBody = preload("res://scripts/adapters/maps/map_entity_body.gd")
 const SourceAxes = preload("res://scripts/domain/space/source_axes.gd")

@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-## Lag compensation for the dedicated server: a remote player's shot is tested against the others where their
-## screen showed them when they fired (g_unlagged.c, on by default: g_delagHitscan 1, cg_delag 1). Only
-## shooters registered with `track_shooter` are compensated: bots see the present (SVF_BOT). A stab and a
-## thrown weapon are not rewound, as CheckKnifeAttack and missiles are not.
+## Tests a remote player's shot against the others where their screen showed them (g_unlagged.c, on by
+## default: g_delagHitscan 1, cg_delag 1). Only shooters given to `track_shooter` are compensated, never
+## bots (SVF_BOT). A stab and a throw are not rewound, as CheckKnifeAttack and missiles are not.
 extends RefCounted
 
 const ShotHistory = preload("res://scripts/gameplay/combat/shot_history.gd")

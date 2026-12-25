@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived R_LerpTag adaptation, SG v1.1 revision
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/renderer/tr_model.c:1241-1249.
-# Copyright (C) 1999-2005 Id Software, Inc.; 2005-2010 Smokin' Guns.
-# GNU GPL version 2 or (at your option) later; WITHOUT ANY WARRANTY, including
-# implied MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# Source-derived R_LerpTag adaptation, SG v1.1 revision 633725a6276cf2ab1be878d37fde0c953e79668a,
+# code/renderer/tr_model.c:1241-1249.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2005-2010 Smokin' Guns. GPL version 2 or later,
+# WITHOUT ANY WARRANTY.
 ## Load one private GLB part. The caller attaches tags and drives time. Follow R_LerpTag
 ## by interpolating and normalizing each MD3 axis separately.
 extends Node3D

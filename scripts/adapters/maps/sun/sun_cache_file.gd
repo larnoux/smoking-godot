@@ -1,9 +1,7 @@
 extends RefCounted
-## The one file format of the sun caches (.sge, .sgs): the `tagged_file.gd` header, a u64 payload
-## size so a truncated file is told apart at once, then var_to_bytes of the cache's Dictionary, no
-## objects. Files already on players' disks must keep reading. Per page, in order: {key, w, h},
-## then per field its ZSTD bytes and `<field>_size`. Static and scene-free, so a builder's driver
-## thread may `write`; no read crashes on a bad file.
+## The file format of the sun caches (.sge, .sgs): the `tagged_file.gd` header, a u64 payload size, then
+## `var_to_bytes` of a Dictionary without objects. Files on players' disks must stay readable, and a bad
+## file is refused, never a crash. Static and scene-free, so a builder's driver thread may `write`.
 
 const TaggedFile = preload("res://scripts/adapters/files/tagged_file.gd")
 

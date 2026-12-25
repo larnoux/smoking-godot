@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "revision": "physical-recoil-fit-v2",
-  "notes": "Fitted to the original view-model FIRE/ALT_FIRE clips by experiments/recoil_lab/fit_all_weapons.py; wp_rem58 keeps its committed springs and bumps with least-squares yaw coupling and a bore-0 pivot; optional yaw_bumps/roll_bumps carry handling roll; pivot in calibrated bore-0 metres (+X right, +Y up, +Z back); left hands mirror the right profile; planning/research/20260921-all-weapons-recoil-fit.md",
+  "notes": "Fitted to the original view-model FIRE/ALT_FIRE clips by experiments/recoil_lab/fit_all_weapons.py; wp_rem58 keeps its committed springs and bumps with least-squares yaw coupling and a bore-0 pivot; optional yaw_bumps/roll_bumps carry handling roll; pivot in calibrated bore-0 metres (+X right, +Y up, +Z back); left hands mirror the right profile",
   "profiles": {
     "wp_lightning": {
       "source_id": "pkg:smokinguns/sg_pak0.pk3::models/weapons2/colt_light/v_lightning.md3",

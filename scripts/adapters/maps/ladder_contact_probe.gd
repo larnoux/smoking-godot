@@ -3,11 +3,8 @@
 # bg_pmove.c (CheckLadder) and qcommon/cm_trace.c. Copyright 1999-2005 Id Software;
 # 2000-2003 Iron Claw; 2005-2012 Smokin' Guns. GNU GPL version 2 or later; without warranty.
 extends RefCounted
-## Each sweep starts `SWEEP_BACKOFF` behind its pose and runs that much further plus the inset,
-## because `cast_motion` skips a body the shape already touches. The
-## inset is the original's own resting distance off a plane (`CM_TraceThroughBrush`,
-## cm_trace.c:548-559), so a resting or pressing body touches nothing at the start; a box
-## wholly inside a brush grips nothing, as `startsolid` carries no surface flags.
+## `CheckLadder`'s three traces as swept-box queries. Each sweep starts behind its pose, because
+## `cast_motion` skips a body the shape already touches.
 
 const SURF_LADDER := 8
 ## 0.125 units, `SURFACE_CLIP_EPSILON` (qcommon/cm_local.h:135).

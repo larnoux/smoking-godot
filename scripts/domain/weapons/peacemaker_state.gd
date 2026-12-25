@@ -1,14 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived rules: Smokin' Guns v1.1, 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/game/bg_misc.c WP_PEACEMAKER; code/game/bg_pmove.c
-# PM_WeaponAction, PM_ReloadStart, PM_ReloadEnd and PM_AnimLength.
-# Original source notices:
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or later.
-# Distributed WITHOUT ANY WARRANTY; see the GPL for details.
+# Source-derived rules: Smokin' Guns v1.1, 633725a6276cf2ab1be878d37fde0c953e79668a. References:
+# code/game/bg_misc.c WP_PEACEMAKER; code/game/bg_pmove.c PM_WeaponAction, PM_ReloadStart,
+# PM_ReloadEnd and PM_AnimLength.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends "res://scripts/domain/weapons/weapon_state_contract.gd"
 ## One Peacemaker, timed from an injected arsenal recipe.
 

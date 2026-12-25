@@ -1,9 +1,7 @@
 extends SceneTree
-## Puts the port's body box at every waypoint and link the offline builder proposed, in the map as Godot loads it,
-## and writes out what the engine refuses for `prune_navgraph.py`. The builder traces brushes only; Godot also collides patches.
-##     $env:SMOKING_NAV_MAP="dm_hangemhigh"
-##     $env:SMOKING_NAV_ENGINE_OUT="<...>/dm_hangemhigh.engine.json"
-##     godot --headless --path . --script res://tools/maps/navgraph_engine_check.gd
+## Tries the port's body box at every waypoint and link the offline builder proposed, in the map as Godot
+## loads it, and writes what the engine refuses for `prune_navgraph.py`. The builder traces brushes only,
+## while Godot also collides patches. The map and output come from `SMOKING_NAV_*` environment variables.
 
 const ReferenceMapLoader = preload("res://scripts/adapters/maps/reference_map_loader.gd")
 const MapCaptureDriver = preload("res://scripts/presentation/maps/map_capture_driver.gd")

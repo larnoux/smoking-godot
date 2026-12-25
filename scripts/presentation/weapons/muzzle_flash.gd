@@ -1,12 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived: Smokin' Guns v1.1, 633725a6276cf2ab1be878d37fde0c953e79668a,
-# code/cgame/cg_weapons.c:2009-2060 (CG_AddPlayerWeapon flash model, roll and
-# dynamic light), :707 (flashModel path "<weapon>flash.md3"), :782,:804,:847,:860
-# (flashDlightColor), :3209-3252 (CG_FireWeapon muzzleFlashTime),
-# cg_local.h:57 (MUZZLE_FLASH_TIME 20), scripts/weapons.shader:6-44
-# (wqfx/f_pistol, f_rifle, f_shotgun, f_gatling).
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_weapons.c,
+# cg_local.h, weapons.shader.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2012 Smokin' Guns. GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
 ## Attach flash.md3 under tag_flash and reroll around the barrel on each frame of
 ## MUZZLE_FLASH_TIME. Use a cosmetic random stream independent of shots.

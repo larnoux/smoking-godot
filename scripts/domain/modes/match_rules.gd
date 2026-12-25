@@ -1,15 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived rule vocabulary: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_combat.c (AddScore,
-# AddScoreRTPTeam, player_die), code/game/g_main.c (CheckExitRules, ScoreIsTied,
-# G_RunFrame), code/game/g_client.c SelectSpawnPoint, code/game/bg_public.h
-# team_t.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_combat.c, g_main.c,
+# g_client.c, bg_public.h.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2010 Smokin' Guns. GNU GPL version 2 or later, as published by the Free Software Foundation.
-# Distributed WITHOUT ANY WARRANTY. See the GPL for details.
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
-## Actors are roster indices. Scoring, body, spawn and purchase rules must agree on them.
-## End checks run every mode tick without allocating and report via end_subject and end_reason.
+## The interface of a mode's rules: scoring, the body's fate, the spawn set, buying and the end.
+## Actors are roster indices, not ids. End checks run every mode tick, so they must not allocate;
+## they report through `end_subject` and `end_reason`.
 
 ## `AddScore` credits a client; `AddScoreRTPTeam` credits a team; a round mode's kill
 ## scores neither.

@@ -1,18 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived: Smokin' Guns v1.1, 633725a6276cf2ab1be878d37fde0c953e79668a,
-# code/cgame/cg_players.c:3230-3290 (CG_Turret muzzle flash and smoke),
-# cg_weapons.c:3210-3265 (CG_FireWeapon smoke timing and CHAN_WEAPON sound),
-# cg_sg_utils.c:1188-1215 (CG_AddSmokeParticle), cg_localents.c:820-873
-# (CG_AddSmoke), scripts/weapons.shader (wqfx/f_gatling), scripts/wqfx.shader
-# (wqfx/pistol_smoke).
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_players.c,
+# cg_weapons.c, cg_sg_utils.c, cg_localents.c, weapons.shader, wqfx.shader.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2012 Smokin' Guns. GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
-## What a standing Gatling shows and plays at its muzzle, as CG_Turret and
-## CG_FireWeapon do: the flash on tag_flash every frame its gunner fires (EF_FIRING),
-## rolled +-10 degrees at random, with an orange dynamic light; the gunner's own smoke
-## puffs; and each shot's sound on one channel per gun, so a new shot cuts the last
-## (CHAN_WEAPON). Presentation only, on its own cosmetic random numbers.
+## A standing Gatling's muzzle flash, light, smoke and shot sound, as CG_Turret and CG_FireWeapon
+## give them. Only its own gunner sees the smoke. One sound channel per gun: a new shot cuts the
+## last (CHAN_WEAPON). Presentation only, on its own random numbers, never the game's.
 
 const Model = preload("res://scripts/presentation/weapons/registered_weapon_model.gd")
 const ContentImage = preload("res://scripts/adapters/content/content_image.gd")

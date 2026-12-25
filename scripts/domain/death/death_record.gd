@@ -1,9 +1,7 @@
 extends RefCounted
-## One death as the server decided it; every observer, late joiners included, builds the
-## same presentation from it. Positions are in the port's world space, like a replica's
-## `position`; the caller converts DeathAnimRule's source-space fall-off target.
-## `to_wire()` is flat, so it merges into the `death` event at top level; the codec swaps
-## `victim_id` and `killer_id` for slots and back (ACTOR_ID_KEYS).
+## One death as the server decided it, presented alike by every observer, late joiners included.
+## Positions are port world space: convert DeathAnimRule's source-space target. `to_wire()` stays
+## flat to merge into the `death` event, whose `victim_id` and `killer_id` the codec swaps for slots.
 
 const CAUSE_SHOT := 0
 const CAUSE_MELEE := 1

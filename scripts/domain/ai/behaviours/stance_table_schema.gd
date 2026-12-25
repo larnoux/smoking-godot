@@ -1,6 +1,6 @@
 extends RefCounted
-## The shape of the stance table's stances and selection block, and the checks of a stance record, a
-## selection modifier and the pairs and trapezoids they carry, in the refusal form `fight_stance.gd` documents.
+## The shape of the stance table's stances and selection block, and the checks of its stance records,
+## selection modifiers, pairs and trapezoids. Refusals take the form `fight_stance.gd` documents.
 
 ## "hold" is entered only when a Set shot's target breaks line of sight, and carries the Set shot's settled error, so
 ## its own `error_*` and `reaction_scale` in the table are placeholders, not read for aiming.

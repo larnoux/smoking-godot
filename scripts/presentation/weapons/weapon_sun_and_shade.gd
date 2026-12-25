@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-informed: Smokin' Guns v1.1 633725a6276cf2ab1be878d37fde0c953e79668a,
-# code/cgame/cg_weapons.c:1585 and 2159 (the view weapon takes its parent's
-# `lightingOrigin` and is drawn `RF_DEPTHHACK | RF_FIRST_PERSON | RF_MINLIGHT`) and
-# code/renderer/tr_light.c:323-328 (the minimum light add every entity receives).
-# Copyright (C) 1999-2005 Id Software, Inc.; Copyright (C) 2000-2003 Iron Claw
-# Interactive; Copyright (C) 2005-2012 Smokin' Guns. GNU GPL version 2 or later;
-# WITHOUT ANY WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_weapons.c,
+# tr_light.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## The sky supplies bounce but misses small lamps. Keep half the directed grid
 ## light in shade and leave specular highlights to the visible sun.

@@ -1,5 +1,5 @@
 {
-  "candidate": "0.1.0.16",
+  "candidate": "0.1.0.17",
   "previous": {
     "0.1.0.9": {
       "inventory": "01a6542f5376127775552296943d2d92b483d598c03e258fce3a704c58d74ded",
@@ -28,6 +28,10 @@
     "0.1.0.15": {
       "inventory": "7145f3f8d59841c7aab34df31db08afdc71a068c4a4e38bc26ff420d380013d8",
       "launcher": "09e7e72f91d631a5133c8244f78231bb86aea6e4c4315da489b38b4d88b2a3b7"
+    },
+    "0.1.0.16": {
+      "inventory": "587d3d94ddc27ce949a7a1d927079d1bad1f74560685ae38fe8c350eef58b615",
+      "launcher": "40086b688b5757c269a61f60230fbaec0b90e83804b0c9d9e19576c1d2bbeb65"
     }
   }
 }

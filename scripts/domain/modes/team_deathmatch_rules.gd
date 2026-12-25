@@ -1,24 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived rule adaptation: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_combat.c AddScore
-# (:56-73), player_die's three score calls (:731-744) and its world-death call
-# (:780-782), the death respawn clock (:944) and the teamkill money branch
-# (:1012-1043); code/game/g_main.c ScoreIsTied (:1866-1881), CheckExitRules'
-# timelimit block (:1924-1939), its two-client guard (:1941-1943) and its live
-# fraglimit block (:1981-2015), CalculateRanks' numPlayingClients (:1266,
-# :1284-1292) and the cvar registrations (:243-244, :255, :267);
-# code/game/g_client.c ClientSpawn's spawn dispatch (:2052-2110),
-# SelectSpawnPoint (:520-521), SelectRandomFurthestSpawnPoint's scan (:248) and
-# PERS_TEAM (:2173); code/game/g_active.c the dead-body branch (:1776-1828);
-# code/game/g_cmds.c Cmd_BuyItem_f's gates (:2545-2558, :2593-2599);
-# code/game/g_team.c OnSameTeam (:197-211); code/game/bg_public.h gametype_t
-# (:199-222), team_t (:1122-1133) and LOSE_MONEY (:118).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or later. It is
-# distributed WITHOUT ANY WARRANTY; see the GPL for details.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_combat.c, g_main.c,
+# g_client.c, g_active.c, g_cmds.c, g_team.c, bg_public.h.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends "res://scripts/domain/modes/match_rules.gd"
 ## Team Deathmatch: a kill moves `PERS_SCORE` and the team total (`g_combat.c:69-71`), and
 ## sudden death is a team-score tie (`g_main.c:1873-1874`).

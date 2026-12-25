@@ -1,13 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived spectator state: Smokin' Guns v1.1, code/game/g_cmds.c -- SetTeam's
-# "spectator"/"s" branch (:654-670), the saved-wallet restore on the way back to
-# TEAM_FREE (:766-771), the no-score suicide that empties the body (:826-833),
-# StopFollowing (:931-946), ChaseCam_CheckClient (:948-974), ChaseCam_Start
-# (:983-1018) and Cmd_FollowCycle_f (:1236-1281) -- and code/game/g_active.c
-# SpectatorThink (:532-735).
+# Derived from Smokin' Guns 1.1: g_cmds.c, g_active.c.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2010 Smokin' Guns. GNU GPL version 2 or later, as published by the Free Software Foundation.
-# Distributed WITHOUT ANY WARRANTY. See the GPL for details.
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Share one spectator and wallet state across modes because SetTeam checks spectators
 ## before the gametype (g_cmds.c:654).

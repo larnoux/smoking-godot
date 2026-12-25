@@ -1,23 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived domain logic: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/game/g_hit.c:1107-1400 (G_SetLerpFrameAnimation,
-# G_ClearLerpFrame, G_RunLerpFrame, G_SwingAngles, G_PlayerAngles);
-# code/game/g_active.c:1655-1677 (the per-command server animation step);
-# code/game/bg_pmove.c:203-258, 495-532, 574-590, 1156-1238, 1710-1840,
-# 2181-2235, 2336-2340, 2717-2748, 2840-2868, 3374-3388, 3430-3458, 3915-3920
-# (legs/torso animation selection and timers);
-# code/game/g_client.c:2349-2353, 2410-2411 (spawn); code/game/g_combat.c:994-997
-# (death); code/qcommon/q_math.c (AngleMod, AngleSubtract, AngleVectors,
-# vectoangles).
-# Original source notices:
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or (at your option) later.
-# Distributed WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU GPL for details.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_hit.c, g_active.c,
+# bg_pmove.c, g_client.c, g_combat.c, q_math.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## The server's animation clock for one participant, which shots are tested against. `advance`
 ## allocates nothing: keep one `Inputs` per participant. Events are rising counters.

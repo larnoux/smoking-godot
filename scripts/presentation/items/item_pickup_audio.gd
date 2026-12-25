@@ -1,13 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived pickup cue: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/cgame/cg_event.c:1089-1133
-# (EV_ITEM_PICKUP -> trap_S_StartSound(NULL, es->number, CHAN_AUTO,
-# item->pickup_sound)), code/game/bg_misc.c:1601, 1625, 1706, 1964 (the four
-# pickup_sound files bg_itemlist actually names).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU General Public License version 2 or (at your option) later.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_event.c, bg_misc.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
 ## Spatial playback of the four private pickup cues through `private_sound_bank.gd`. A bank
 ## of its own because the weapon bank serves only `sound/weapons/` and every pickup cue is

@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-## A player body's camera drawn between physics ticks. The body, the eye and everything a shot
-## or trace reads stay on the tick: the camera moves only for the rendered frame (`present`)
-## and returns to rest at the start of every physics frame (`restore`), before any node's
-## `_physics_process`. When to present, restore and snap stays the body's.
+## Draws a player body's camera between physics ticks. Everything a shot or trace reads stays on the tick:
+## `present` moves the camera for the rendered frame only, and `restore` must put it back before any
+## node's `_physics_process`. The body decides when to call either, and when to snap.
 extends RefCounted
 
 const EyePose = preload("res://scripts/adapters/movement/body_eye_pose.gd")

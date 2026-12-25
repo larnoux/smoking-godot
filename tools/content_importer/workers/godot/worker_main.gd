@@ -1,10 +1,7 @@
 extends Node
-## Headless content worker:
-##   <dir>/<stem>.exe --headless -- --mode <mode> --request <request.json> --result <result.json>
-## <stem>.exe is a copy of the release export template, with this project's <stem>.pck beside it: the templates
-## refuse --main-pack. The request file holds a JSON object ({} for identity); stdout is not part of the protocol.
-## Exit 0 ok, 2 bad request, 4 failed. Godot's rename over an existing file is delete-then-move, so the result path
-## must not exist at start (exit 2, nothing written) and the result is renamed from <result>.tmp into it.
+## The headless content worker: reads a JSON request file, runs one mode and writes a JSON result file.
+## The result path must not exist at start, because Godot's rename over an existing file is
+## delete-then-move. Exits 0 when done, 2 on a bad request, 4 on a failure; stdout is not in the protocol.
 
 const Probe := preload("probe_scene.gd")
 const Media := preload("media_probe.gd")

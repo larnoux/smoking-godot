@@ -1,13 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Source-derived rules: Smokin' Guns v1.1, code/game/ai_dmq3.c BotCheckReload and
 # BotCheckAttack, ai_main.c BotInputToUserCommand, bg_pmove.c PM_WeaponAction.
-## How a source bot works a pistol pair (akimbos), shared by the bot policies. The first
-## pistol (`weapon`, the left hand) fires on BUTTON_ATTACK, the second (`weapon2`, the right
-## hand) on BUTTON_ALT_ATTACK, and a hand reloads only while its own fire button is held with
-## BUTTON_RELOAD (bg_pmove.c PM_WeaponAction).
-## Deviation: the source reads the gun in hand as `ammo[weapon]`, which for an identical pair
-## is the second pistol's count. Every rule here reads each pistol's own rounds, and a pair
-## holds reload until both pistols are full.
+## The buttons a bot presses to work a pistol pair: attack fires `weapon` (left hand), alternate
+## `weapon2` (right), and a hand reloads only with its own fire button held (PM_WeaponAction).
+## Read each pistol's own rounds, never the source's `ammo[weapon]`, wrong for an identical pair.
 extends RefCounted
 
 

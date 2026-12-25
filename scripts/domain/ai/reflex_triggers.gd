@@ -1,7 +1,7 @@
 extends RefCounted
-## Check Evade before Retreat and Fight. Measure 3D distance in metres from the bot's
-## feet to the resting hazard. The caller must exclude hazards the bot cannot perceive
-## because evade_threat trusts the supplied list.
+## When a bot's reflexes start, and their order: evade, then retreat, then fight. Distances are 3D
+## metres from the bot's feet to the resting hazard. `evade_threat` trusts its list, so the caller
+## must leave out hazards the bot cannot perceive.
 
 ## A reload counts as "under fire" when an enemy is visible this close.
 const RELOAD_CLOSE_M: float = 12.0

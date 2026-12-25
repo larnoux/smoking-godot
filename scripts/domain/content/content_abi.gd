@@ -1,13 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## The content ABI this build reads, its schema ids and reason codes, and the shape checks
-## every record shares. The contract is `tools/content_importer/contracts/V1_CONTRACT.md`;
-## the reason codes are the same strings the Python side uses.
-##
-## Every record validator returns the same two shapes:
-##   {"ok": true,  "value": <value>}
-##   {"ok": false, "reason": "<code>", "path": "<JSON pointer of the offending field>"}
-## A path of "" is the document itself.
+## The content ABI this build reads: schema ids, reason codes and the shape checks records share.
+## `tools/content_importer/contracts/V1_CONTRACT.md` is the contract; Python uses the same codes.
+## Validators return `ok()` or `fail()`, whose `path` is a JSON pointer ("" is the document).
 
 const CONTENT_ABI := 1
 

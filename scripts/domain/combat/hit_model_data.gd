@@ -1,12 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Source-derived .hit file layout and parse order: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_hit.c G_ParseHitFile
-# (818-1069) and G_LoadHitFiles (1078-1105), code/game/bg_public.h hit file
-# structures (1470-1570).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_hit.c G_ParseHitFile (818-1069) and
+# G_LoadHitFiles (1078-1105), code/game/bg_public.h hit file structures (1470-1570).
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## The parsed `{lower,upper,head}.hit` hit model, with the per-frame values the query needs
 ## precomputed at parse time. Positions are MD3 fixed point, 1/64 Quake unit. `parse()` never

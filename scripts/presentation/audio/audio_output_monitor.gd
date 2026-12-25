@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends Node
-## Reports a run whose sounds never reach the player, telling a dead output device from
-## banks that dispatched nothing, from a listener far from every source, and from an
-## owner whose own weapon (the one non-positional voice) never sounded. It plays and
-## silences nothing: it prints one error when counters and the Master peak meter disagree.
-## A hidden-desktop run (Dummy driver plus SMOKING_HIDDEN_RUN=1) turns off only the
-## "no driver" check: the Dummy driver still mixes and drives the peak meter.
+## Prints one error, naming the likely cause, when a run's sounds do not reach the player. It
+## plays and silences nothing. A hidden run on the Dummy driver skips only the "no driver" check:
+## Dummy still mixes and drives the Master peak meter, so the other checks stay valid.
 
 const SourceAttenuation = preload("res://scripts/presentation/audio/source_attenuation.gd")
 const DevSwitches = preload("res://scripts/adapters/settings/dev_switches.gd")

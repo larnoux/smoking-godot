@@ -1,10 +1,7 @@
 extends RefCounted
 ## The original's three `.hit` volumes, parsed once per process and cached, success or failure.
-## `DEFAULT_ROOT` is read only through the content resolver: a dedicated server carries these
-## files, the only original ones that decide where a bullet hits. Any other root is raw files.
-## A miss leaves `ok` false and callers keep box hits. Installed, it is a `push_error` with the
-## resolver's reason appended to `error`, since the store was verified at start; nothing quits
-## here (start-up refuses a broken store), and no hash is checked.
+## `DEFAULT_ROOT` is read only through the content resolver, because a dedicated server carries
+## these files. A miss leaves `ok` false and callers keep box hits; installed, it is a `push_error`.
 
 const HitModelData = preload("res://scripts/domain/combat/hit_model_data.gd")
 const ContentAliases = preload("res://scripts/domain/content/content_aliases.gd")

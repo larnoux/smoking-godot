@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## Which population a start came from (`kind_of`), and the process-wide launch filter
-## that restricts a match to some of them. Empty means every kind: a filter only
-## restricts. A host seating a match applies `PLAY_DEFAULT` unless a human chose; tools,
+## Which population a start came from, and the process-wide launch filter on them; an empty filter
+## allows every kind. A host seating a match applies `PLAY_DEFAULT` unless a human chose; tools,
 ## bakes and suites stay unfiltered.
 
 ## In the order a report prints them.

@@ -1,20 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived Bank Robbery rules object: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_main.c -- CheckRound's escape
-# branch (:2519-2528), BankRobbed (:2343-2420) with its team point (:2347-2348), its
-# settlement (:2360-2384) and its role rotation (:2386-2410), CheckRound's own
-# rotation (:2657-2685), the defenders' timeout win (:2546-2551), SetSpawnPos's role
-# assignment (:2193-2213) and Setup_NewRound's PERS_ROBBER (:2304-2307) --
-# code/game/g_team.c (SelectRandomTeamSpawnPoint's GT_BR arm :1071-1077),
-# code/game/g_trigger.c (Touch_Escape :113-137), code/game/g_client.c (the robber's
-# dynamite floor :2251-2254), code/game/bg_misc.c (BG_CanItemBeGrabbed's PW_GOLD
-# branch :2464-2478) and code/game/bg_public.h (gametype_t :199-222).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or later. It is
-# distributed WITHOUT ANY WARRANTY; see the GPL for details.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_main.c, g_team.c,
+# g_trigger.c, g_client.c, bg_misc.c, bg_public.h.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends "res://scripts/domain/modes/round_rules.gd"
 ## Bank Robbery: Round Teamplay plus a bag; the overrides are `CheckRound`'s `GT_BR`
 ## branches (`g_main.c:2494-2695`).

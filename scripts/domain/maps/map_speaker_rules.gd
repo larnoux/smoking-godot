@@ -1,20 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived: Smokin' Guns 1.1 (ioquake3), commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-#   code/game/g_target.c:173-256   SP_target_speaker / Use_Target_Speaker
-#   code/cgame/cg_ents.c:150-163   CG_EntityEffects, the ET_SPEAKER loop
-#   code/cgame/cg_ents.c:225-244   CG_Speaker, the auto-trigger schedule
-#   code/cgame/cg_event.c:1682-1748 EV_GENERAL_SOUND / EV_GLOBAL_SOUND
-#   code/qcommon/msg.c:833-870     the entityState field widths
-#   code/qcommon/q_shared.h:693-694 random() and crandom()
-# Copyright (C) 1999-2005 Id Software, Inc.; (C) 2005-2012 Smokin' Guns.
-# GNU General Public License version 2 or (at your option) later.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_target.c, cg_ents.c,
+# cg_event.c, msg.c, q_shared.h.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2005-2012 Smokin' Guns. GPL version 2 or later,
+# WITHOUT ANY WARRANTY.
 extends RefCounted
-## What a `target_speaker` does, as arithmetic over its authored fields: what it plays,
-## whether it loops, whether it fires on its own and how often. Looping and auto-firing
-## are decided by the client from the entity state; only the use path raises an event.
-## Origins in Q3 units, times in milliseconds. The traps (the auto gate, the 8-bit
-## variance, what "global" does not mean) are in the design document.
+## What a `target_speaker` plays, whether it loops, and whether and how often it fires on its own,
+## from its authored fields. The client decides looping and auto-firing from the entity state; only
+## the use path raises an event. Origins in Q3 units, times in milliseconds.
 
 ## `target_speaker` spawnflags, g_target.c:173.
 const LOOPED_ON := 1

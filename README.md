@@ -30,7 +30,7 @@ The original experience remains the reference as the project evolves.
 
 ## Installation
 
-[What changed in alpha.16](CHANGELOG.md)
+[What changed in alpha.17](CHANGELOG.md)
 
 Both installers import Smokin’ Guns 1.1 into a separate folder and leave your
 original files untouched. Supply your Smokin’ Guns 1.1 files or use the
@@ -46,7 +46,7 @@ original files untouched. Supply your Smokin’ Guns 1.1 files or use the
 <summary>Updating an existing installation</summary>
 
 Close the game before running Setup. From alpha.9 or later,
-choose **Update** in alpha.16 to keep your folder, settings and compatible assets.
+choose **Update** in alpha.17 to keep your folder, settings and compatible assets.
 For alpha.8 or earlier, choose a new folder and import the original files again.
 
 </details>

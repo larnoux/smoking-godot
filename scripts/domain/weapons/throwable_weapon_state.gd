@@ -1,12 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived rules: Smokin' Guns v1.1, 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/game/bg_misc.c bg_weaponlist; code/game/bg_pmove.c
-# PM_WeaponAction and additional weapon functions; code/game/g_weapon.c
-# weapon_knife_fire/weapon_dynamite_fire/weapon_molotov_fire; code/game/g_missile.c
-# fire_knife/fire_dynamite/fire_molotov.
-# Original source notices: Copyright (C) 1999-2005 Id Software, Inc.;
-# Copyright (C) 2000-2003 Iron Claw Interactive; Copyright (C) 2005-2012 Smokin' Guns.
-# Distributed under GPL-2.0-or-later, WITHOUT ANY WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): bg_misc.c, bg_pmove.c,
+# g_weapon.c, g_missile.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends "res://scripts/domain/weapons/weapon_state_contract.gd"
 ## The knife, dynamite and the Molotov. A weapon plays the rules of its registry `throw_kind`,
 ## never its id. A second blade weapon is data only; a new kind of throw is a code change.

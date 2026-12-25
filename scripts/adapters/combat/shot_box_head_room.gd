@@ -1,15 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived behaviour: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, game/bg_pmove.c UpdateBoundingBox
-# (3763-3776, 4090) and PM_CheckDuck (1647-1697), game/g_active.c (1683-1684).
-# See scripts/domain/combat/shot_box.gd.
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Source-derived behaviour: Smokin' Guns v1.1 commit 633725a6276cf2ab1be878d37fde0c953e79668a,
+# game/bg_pmove.c UpdateBoundingBox (3763-3776, 4090) and PM_CheckDuck (1647-1697),
+# game/g_active.c (1683-1684). See scripts/domain/combat/shot_box.gd.
+# Copyright (C) 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
-## Raises each participant's one box by the original's head room on the physics server for the
-## length of a trace (`begin` to `end`); nothing moves inside the bracket, so no movement sees
-## it. Calls nest; nest it inside lag compensation's rewind. A leaning body's box also grows
-## to hold its bent column, and `leaning_entry` takes a hit back to the bent body.
+## Raises each participant's one box by the original's head room on the physics server, from `begin`
+## to `end`. Nothing may move inside the bracket. Calls nest; nest it inside lag compensation's rewind.
+## A leaning body's box also grows, and `leaning_entry` takes a hit back to the bent body.
 
 const LeanRules = preload("res://scripts/domain/movement/lean_rules.gd")
 const ShotBox = preload("res://scripts/domain/combat/shot_box.gd")

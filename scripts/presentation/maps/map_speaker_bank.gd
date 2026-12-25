@@ -1,21 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-informed: Smokin' Guns 1.1 (ioquake3), commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-#   code/cgame/cg_ents.c:150-163   the ET_SPEAKER looping voice
-#   code/cgame/cg_ents.c:225-244   CG_Speaker's one-shot schedule
-#   code/client/snd_openal.c:1258-1366  S_AL_SrcLoop and the two looping entries
-#   code/client/snd_openal.c:600-631, 2370-2373  the distance curve this obeys
-# Copyright (C) 1999-2005 Id Software, Inc.; (C) 2005-2012 Smokin' Guns.
-# GNU General Public License version 2 or (at your option) later.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_ents.c,
+# snd_openal.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2005-2012 Smokin' Guns. GPL version 2 or later,
+# WITHOUT ANY WARRANTY.
 extends Node3D
-## The map's `target_speaker` ambience: the loops that start at load and the one-shots
-## that fire on their own. The triggered speakers belong to the target dispatch.
-## `map_speaker_rules.gd` decides what each speaker is; this decides which are worth a
-## voice and plays them. It owns no gameplay state and raises no event.
-## Only speakers inside the original's silence radius get a voice, and past `LOOP_BUDGET`
-## only the loudest: the original sheds ambient loops (`SRCPRI_AMBIENT`) first.
-## Not reproduced: the original also silences a loop whose cluster leaves the player's PVS
-## (except spawnflag 4, `SVF_BROADCAST`).
+## Plays the map's looping and self-timed `target_speaker` sounds; the triggered ones belong to the
+## target dispatch. It owns no gameplay state and must raise no event. Only the loudest
+## `LOOP_BUDGET` loops in earshot get a voice; the original's PVS cut-off is not reproduced.
 
 const SoundBank = preload("res://scripts/presentation/audio/private_sound_bank.gd")
 const LoopVoices = preload("res://scripts/presentation/audio/loop_voices.gd")

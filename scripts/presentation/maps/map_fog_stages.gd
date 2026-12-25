@@ -1,17 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived fog pass: SG 1.1 633725a6276cf2ab1be878d37fde0c953e79668a, code/renderer/
-# tr_shade.c (RB_FogPass, ComputeColors), tr_shade_calc.c (RB_CalcFogTexCoords, RB_CalcModulate*ByFog),
-# tr_image.c (R_InitFogTable, R_FogFactor, R_CreateFogImage), tr_bsp.c (R_LoadFogs) and tr_shader.c
-# (FinishShader, GeneratePermanentShader). Copyright 1999-2005 Id Software; 2005-2012 Smokin' Guns.
-# GNU GPL version 2 or later; without warranty.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): tr_shade.c,
+# tr_shade_calc.c, tr_image.c, tr_bsp.c, tr_shader.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2005-2012 Smokin' Guns. GPL version 2 or later,
+# WITHOUT ANY WARRANTY.
 extends RefCounted
-## The BSP's fog lump, drawn as the original draws it: it fogs surfaces, not space. A
-## surface whose shader earns a fog pass blends the fog colour over itself once its stages
-## are done (RB_FogPass); the fog shader's own surface is nothing but that pass.
-## The coordinates are computed per vertex, as RB_CalcFogTexCoords does; the camera comes
-## from the shader's built-ins, so nothing is updated per frame.
-## The fog image is evaluated in the shader, not bound: a third sampler with back-face
-## culling crashes the Compatibility driver, and these surfaces already have two.
+## The BSP's fog lump, drawn as the original draws it: blended over surfaces, not through space.
+## Coordinates are computed per vertex, as RB_CalcFogTexCoords does; per pixel they would differ.
+## Never bind the fog image: a third sampler with back-face culling crashes the Compatibility driver.
 
 const ByteOutput = preload("res://scripts/presentation/maps/map_byte_output.gd")
 const DeformStages = preload("res://scripts/presentation/maps/map_deform_stages.gd")

@@ -1,8 +1,7 @@
 extends "res://scripts/adapters/maps/sun/sun_trace_job.gd"
-## The "live sun shadows" data for one map: the baked lightmap split into the sun's full
-## contribution T, fitted per channel from texel pairs across sun edges, and a two-sided
-## static sun visibility V2. The live pass draws `L - T * max(0, V2 - S_live)`. A map whose
-## fit is weak keeps the original lighting. Off by default.
+## Builds one map's "live sun shadows" data from its baked lightmap L: the sun's full contribution T and
+## a two-sided static sun visibility V2. The live pass draws `L - T * max(0, V2 - S_live)`. A map whose
+## fit is weak keeps the original lighting.
 
 const _SplitCache = preload("res://scripts/adapters/maps/sun_split_cache.gd")
 

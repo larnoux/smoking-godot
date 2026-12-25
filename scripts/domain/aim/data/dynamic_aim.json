@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "_comment": "AIM-DYNAMIC-001/002/005: the dynamic aim pose defaults and the lab's reference motion rule (stock_inertia + motion: camera share, lead follow and bounds), read by the game (F1 'dynamic', whose shots leave the posed barrel) and by the Free Aim V2 Lab, so the two cannot drift. Parsed by scripts/domain/aim/dynamic_aim_profile.gd; read through scripts/adapters/aim/dynamic_aim_loader.gd.",
+  "_comment": "The dynamic aim pose defaults and the lab's reference motion rule (stock_inertia + motion: camera share, lead follow and bounds), read by the game (F1 'dynamic', whose shots leave the posed barrel) and by the Free Aim V2 Lab, so the two cannot drift. Parsed by scripts/domain/aim/dynamic_aim_profile.gd; read through scripts/adapters/aim/dynamic_aim_loader.gd.",
   "long_gun_stances": ["rifle"],
   "stock_inertia": {"hip_lag_deg": 8.0, "ads_lag_deg": 6.0, "hip_tau_s": 0.22, "ads_tau_s": 0.18, "shoulder_ratio": 0.18},
   "motion": {"input_share": 0.78, "follow_turn": 0.5, "follow_stop": 8.0, "follow_transition_s": 0.06, "hip_bounds_deg": 8.0, "ads_bounds_deg": 20.0, "turn_rate_low_deg_s": 20.0, "turn_rate_high_deg_s": 90.0},

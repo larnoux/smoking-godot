@@ -1,12 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends "res://scripts/presentation/maps/map_materials.gd"
-## The material bridge of an installed game: `map_materials.gd` with `PAK_ROOT` served from
-## the process's content resolver instead of a folder. Only the three seams the base calls
-## change, and only for that root.
-## The selection is read through `ContentServices` at each call, never at construction: the
-## base constructor calls the seams before this class's own members exist.
-## This file never names the engine's file image loader: the export safety check counts its
-## callers by text.
+## `map_materials.gd` for an installed game: `PAK_ROOT` is served from the content resolver. Ask
+## `ContentServices` at each call: the base constructor runs before this class's members exist. Never
+## name the engine's file image loader here: the export safety check counts its callers by text.
 
 const ContentServices := preload("res://scripts/adapters/content/content_services.gd")
 

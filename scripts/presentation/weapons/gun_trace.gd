@@ -1,10 +1,7 @@
 extends RefCounted
-## Carries a weapon's measured geometry through its animation, and projects the
-## shot ray it defines into the host's screen. Shared by the first-person view
-## families. Presentation only: nothing here resolves a shot.
-##
-## An iron sight record names its points on the hold frame. The models animate by
-## morphing vertices, so the geometry rides how `tag_flash` has moved since that frame.
+## Carries a weapon's measured geometry through its animation and projects the shot ray it defines
+## onto the host's screen; it resolves no shot. Sight records name points on the hold frame, and
+## the models morph vertices, so the geometry rides how `tag_flash` has moved since that frame.
 
 const Settings = preload("res://scripts/adapters/aim/aim_settings_loader.gd")
 

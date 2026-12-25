@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-## The aim rig a player body composes: the source eye pivot and how much of it fits, the rule
-## that puts the fallback bore on the sight line's vertical plane, and the glue with the weapon
-## views under the body's camera, reached by method name only. The aim itself stays the body's;
-## the protected aiming contract governs both.
+## The aim rig a player body composes: the source eye pivot, the rule that keeps the fallback bore on the
+## sight line's vertical plane, and the calls to the weapon views under the camera, by method name only.
+## The aim itself stays the body's; the protected aiming contract governs both.
 extends RefCounted
 
 const AimSettings = preload("res://scripts/domain/aim/aim_settings.gd")

@@ -1,12 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived spectator input: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a,
-#   code/game/g_active.c 532-650 (SpectatorThink: the usercmd a spectator sends is
-#     the same usercmd a player sends -- same axes, same buttons, same angles),
-#   code/game/g_active.c 672-675 (the BUTTON_ATTACK press edge cycles whom the spectator watches),
-#   code/game/bg_pmove.c 463-484 (PM_CmdScale over forwardmove/rightmove/upmove).
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_active.c,
+# bg_pmove.c.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2012 Smokin' Guns. GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## SpectatorThink still uses the viewer's own usercmd. Read their bindings and look
 ## settings even while controls on their body are disabled.

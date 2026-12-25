@@ -1,10 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived: Smokin' Guns 1.1, commit 633725a6276cf2ab1be878d37fde0c953e79668a:
-# game/bg_pmove.c:1156-1317 (PM_CrashLand), 1710-1863 (PM_Footsteps); cgame/cg_view.c:453-632
-# (CG_OffsetFirstPersonView), 861-864; cgame/cg_weapons.c:1060-1131 (CG_CalculateWeaponPosition);
-# cgame/cg_main.c:373-382 (view cvar defaults). The SMOKINGUNS branches.
-# Copyright (C) 1999-2005 Id Software, Inc.; (C) 2000-2003 Iron Claw Interactive;
-# (C) 2005-2010 Smokin' Guns. GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): bg_pmove.c, cg_view.c,
+# cg_weapons.c, cg_main.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Advance bob only for display. Convert Quake units at 1/32 m each and PITCH/YAW/ROLL
 ## degrees to Godot x/y/z with pitch and roll negated.

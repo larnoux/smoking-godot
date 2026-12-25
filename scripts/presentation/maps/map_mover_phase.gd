@@ -1,10 +1,6 @@
 extends RefCounted
-## Where the original's server rules put each func_train at a given level time. The client
-## evaluates the trajectory it was sent at its own `cg.time` (CG_CalcEntityLerpPositions),
-## so a train's position is a pure function of the level time. Follows SP_func_train,
-## Reached_Train and G_MoverTeam (g_mover.c) and BG_EvaluateTrajectory (bg_misc.c).
-## Source units and degrees. Movers are assumed never blocked: a train that pushes a
-## player backs up its trTime, which a capture cannot see.
+## Where the original's server rules put each `func_train` at a given level time, in source units and
+## degrees. The answer depends on the level time alone: movers are assumed never blocked.
 
 const FRAMETIME_MSEC := 100
 const SERVER_FRAME_MSEC := 50

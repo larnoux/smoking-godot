@@ -25,6 +25,7 @@ import build_native
 import build_map_worker
 import build_worker_pack
 from content_importer.coordinator import process
+from content_importer.modules.maps.bundle_key import normalised_bytes
 from content_importer.modules.maps.kit_identity import kit_identity
 from content_importer.modules.maps.navgraph import TOOL_FILES
 
@@ -164,14 +165,22 @@ def write_zip(target, name, stage, document):
                         shutil.copyfileobj(source, output, 1024 * 1024)
 
 
+def input_row(path):
+    data = normalised_bytes(path.as_posix(), path.read_bytes())
+    return {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
 def inputs_digest():
-    """One hash over every file of this checkout that the ZIP is made from, apart from the two engine programs."""
+    """One hash over every file of this checkout that the ZIP is made from, apart from the two engine programs.
+
+    Comments and blank lines that `normalised_bytes` drops (scripts, .cfg files, shaders) do not count: the pinned ZIP
+    still behaves the same."""
     names = set(build_map_worker.code_closure(REPO)["files"])
     for name in (*SOURCE_PATHS, COMPACT_NOTICES.relative_to(REPO).as_posix()):
         path = REPO / name
         found = path.rglob("*") if path.is_dir() else [path]
         names |= {file.relative_to(REPO).as_posix() for file in found if file.is_file() and "__pycache__" not in file.parts}
-    return build_native.package_digest({name: build_native.identity(REPO / name) for name in names})
+    return build_native.package_digest({name: input_row(REPO / name) for name in names})
 
 
 def pins_for(document, rows, archive_sha256, identity, linux_engine, inputs):

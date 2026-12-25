@@ -1,22 +1,13 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-informed presentation: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/cgame/cg_event.c:1885-1898 (EV_DEATH_* on CHAN_VOICE),
-# cg_main.c:1003-1015 (snd_death), cg_players.c:3800-3812 (the landing sound).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU GPL version 2 or (at your option) later; WITHOUT ANY WARRANTY.
+# Source-informed presentation: Smokin' Guns v1.1, 633725a6276cf2ab1be878d37fde0c953e79668a.
+# References: code/cgame/cg_event.c:1885-1898 (EV_DEATH_* on CHAN_VOICE), cg_main.c:1003-1015
+# (snd_death), cg_players.c:3800-3812 (the landing sound).
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
-## Every death, whatever killed the player, plays its clip's `snd_death` sound (chosen by
-## DeathAnimRule) on the victim's voice channel; a fall-off body plays `death_land.wav`
-## where it lands. A missing private lane is silence, not an error.
-##
-## EV_DEATH_* starts on the victim's entity, and a client hears its own entity at full
-## volume, so the owner's own death is not positional; the landing starts on the world,
-## so it is positional for everyone. One voice per victim (CHAN_VOICE): a second death
-## sound cuts the first. A host turns off ActorHitFeedback's death voice and cuts its
-## pain voice on death.
+## Plays each death clip's `snd_death` on the victim's one voice channel, and `death_land.wav`
+## where a fall-off body lands. The owner's own death is not positional; a landing always is.
+## A host must turn off ActorHitFeedback's death voice, or both sound. A missing lane is silence.
 
 const DeathAnimRule = preload("res://scripts/domain/death/death_anim_rule.gd")
 const AnimConfig = preload("res://scripts/domain/characters/animation_config.gd")

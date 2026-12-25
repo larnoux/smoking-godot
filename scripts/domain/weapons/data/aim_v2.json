@@ -2606,7 +2606,7 @@
 			"weapon_id": "wp_winchester66"
 		}
 	},
-	"notes": "Metric V2 calibration. Directions derive from accepted iron-sight markings; origins use independently measured held front-face centres. Small mesh tube-axis differences are recorded visual limits per owner decision. Recoil numbers are provisional tuning defaults.",
+	"notes": "Metric V2 calibration. Directions derive from accepted iron-sight markings; origins use independently measured held front-face centres. Small mesh tube-axis differences are recorded visual limits. Recoil numbers are provisional tuning defaults.",
 	"schema_version": 1,
 	"sight_profile_path": "res://scripts/domain/weapons/data/iron_sights.json",
 	"sight_profile_sha256": "3917740FB2449A4E34A8801AF5831365E0FDAFF778522EBE9EE0346AC775ABCC"

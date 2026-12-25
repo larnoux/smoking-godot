@@ -1,7 +1,7 @@
 extends RefCounted
-## Keep the follower behind the leader on its current side, clear of the forward ray
-## by CLEAR_M. Return an already safe point in the spacing band unchanged to prevent
-## shuffling around a stationary leader.
+## Where a follower stands: behind the leader on its current side, clear of the leader's line ahead
+## by CLEAR_M. A point already clear and in the spacing band is returned unchanged, so the follower
+## does not shuffle around a stationary leader.
 
 ## The smallest distance from the leader's ray ahead that counts as off their line.
 const CLEAR_M: float = 1.2

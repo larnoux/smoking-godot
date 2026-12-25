@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Source-informed step portions retain notices from bg_slidemove.c and bg_pmove.c:
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive; 2005-2010 Smokin'
+# Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 ## What a player body stands on, and the floor and step queries its mover asks: the ground
 ## the original's rules are given under the real ground plane, cached for the body's present
 ## transform. It moves nothing except `keep_engine_floor_in_step`'s engine floor snap.

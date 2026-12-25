@@ -1,10 +1,8 @@
 class_name SgMapWorkerCompare
 extends SceneTree
-## Compares two baked map bundles structurally: a `.scene.res` is not byte-reproducible, so two bakes of one map are
-## equal when their header, derived facts, dependency lists and scene trees are.
-##     <exe> --headless -- a=<abs .mapbundle> b=<abs .mapbundle> scene_a=<abs .scene.res> scene_b=<abs .scene.res>
-##         [mask=<key,key>] [sharing=ignore] [auto_names=ignore]
-## Exit 0 only when every count is zero and the dependency lists are equal; 2 bad arguments, 3 a scene would not load.
+## Compares two baked map bundles by header, derived facts, dependency lists and scene tree, because a
+## `.scene.res` is not byte-reproducible. Exits 0 only when nothing differs, 2 on bad arguments and 3 when
+## a scene does not load. The design document has the command line.
 
 const MapBundleFormat = preload("res://scripts/adapters/maps/map_bundle_format.gd")
 const StoreScript = preload("res://scripts/adapters/maps/map_texture_store.gd")

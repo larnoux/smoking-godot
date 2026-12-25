@@ -1,27 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived domain logic: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/game/g_hit.c:552-699 (G_ParseAnimationFile),
-# code/cgame/cg_players.c:291-472 (CG_ParseAnimationFile),
-# code/game/bg_public.h:969-1113 (animNumber_t, animation_t, ANIM_TOGGLEBIT).
-# Original source notices:
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or (at your option) later.
-# Distributed WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU GPL for details.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_hit.c, cg_players.c,
+# bg_public.h.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
-## The timing table of one `animation.cfg`, parsed as `G_ParseAnimationFile` does, and the
-## one home of the player animation ids (`animNumber_t`).
-## Optional `footsteps`, `headoffset`, `sex`, then MAX_ANIMATIONS lines of `first frame,
-## frame count, looping frames, fps`; a negative count plays backwards, fps 0 reads as 1.
-## Smokin' Guns compiles out Quake 3's legs-frame offset (`#ifndef SMOKINGUNS` in cgame,
-## commented out in game): legs clips address the lower model's frames 472 and up as written.
-## LEGS_RUN_SLIDE is never read: the client copies LEGS_RUN into it, the server leaves it
-## zero, so `G_RunLerpFrame` returns early and a diagonal run freezes the server's legs
-## frame. `parse()` defaults to the server table.
+## The timing table of one `animation.cfg`, parsed as `G_ParseAnimationFile` does, and the one home
+## of the player animation ids. Legs frames are used as written, without Quake 3's legs offset.
+## LEGS_RUN_SLIDE stays zero in the server table, `parse()`'s default; the client copies LEGS_RUN.
 
 # ---BOTH--- #
 const BOTH_DEATH_DEFAULT := 0

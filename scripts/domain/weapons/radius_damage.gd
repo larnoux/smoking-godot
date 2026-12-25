@@ -1,12 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived port of Smokin' Guns 1.1, commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a: game/g_combat.c G_RadiusDamage
-# (2161-2223) and CanDamage (2062-2154), game/g_missile.c G_ExplodeMissile
-# (103-131), SetWhiskeyPool (441-481) and fire_dynamite (1396-1404),
-# game/bg_misc.c playerMins/playerMaxs (31-32), game/bg_pmove.c PM_CheckDuck
-# (1640-1695) and server/sv_world.c SV_LinkEntity's one-unit absbox pad.
-# Copyright (C) 1999-2005 Id Software, Inc.; (C) 2000-2003 Iron Claw Interactive;
-# (C) 2005-2012 Smokin' Guns. GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_combat.c,
+# g_missile.c, bg_misc.c, bg_pmove.c, sv_world.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## The source's radius damage, in legacy units and source axes (z up). Line of sight is
 ## the caller's `trace` callable.

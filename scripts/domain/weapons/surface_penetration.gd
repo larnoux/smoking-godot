@@ -1,12 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived shoot-through-wall rules: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/bg_misc.c:3119-3228
-# (`prefixInfo` and `BG_ShootThruWall`), code/game/g_weapon.c:762-830
-# (`Bullet_Fire`'s penetration loop), code/qcommon/surfaceflags.h:74-112.
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU General Public License version 2 or (at your option) later.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): bg_misc.c, g_weapon.c,
+# surfaceflags.h.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## `BG_ShootThruWall` arithmetic in source units: the material table, the probe geometry and
 ## the distance and damage rules. The trace is an adapter's.

@@ -1,9 +1,7 @@
 extends RefCounted
-## Blend state between a weapon hip pose and its measured iron sight pose.
-##
-## Presentation only: where the view model sits and which frame it holds while
-## aimed. It never decides whether aiming is allowed, and changes no spread,
-## damage, timing or shot query.
+## Blend state between a weapon's hip pose and its measured iron sight pose. It resolves no shot,
+## damage or timing. A view given the simulated aim pose reports that pose's blend instead;
+## without one, the body's zoom and the range's spread follow this blend.
 
 const Profile = preload("res://scripts/domain/weapons/iron_sight_profile.gd")
 const AimSettingsLoader = preload("res://scripts/adapters/aim/aim_settings_loader.gd")

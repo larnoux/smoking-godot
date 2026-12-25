@@ -1,8 +1,6 @@
-## The wire format between the dedicated server and its clients: its version and every name
-## callers use, each a constant alias or a one-line forward to the codecs beside it, which
-## never preload this file. Commands and snapshots are packed by hand, so a client cannot
-## smuggle anything and a snapshot costs tens of bytes per actor; the small rare messages use
-## variant serialisation with objects refused. Malformed input decodes to an empty result.
+## The wire format between the dedicated server and its clients: the version, and every name callers
+## use, forwarded to the codecs beside it. A codec must never preload this file. Malformed input
+## decodes to an empty result, and variant serialisation always refuses objects.
 extends RefCounted
 
 const ParticipantReplica = preload("res://scripts/domain/participants/participant_replica.gd")

@@ -1,9 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# SG v1.1 bg_public.h:1338-1347 (MASK_SOLID, MASK_SHOT); game/g_weapon.c:56-64 (Weapon_Trace,
-# MASK_SHOT at :63), :227-300 (CheckKnifeAttack: the box at :263 is MASK_SHOT, the 32-unit wall
-# line at :276 is Weapon_Trace), :587 Bullet_Fire (Weapon_Trace at :639 and :708, the exit-face
-# trace at :807 asks MASK_SOLID|CONTENTS_BODY), :936 ShotgunPellet (Weapon_Trace at :960 and
-# :1030); game/bg_misc.c:3137-3202 (BG_ShootThruWall, MASK_SHOT at :3177-3202).
+# Derived from Smokin' Guns 1.1: bg_public.h, g_weapon.c, bg_misc.c.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
 # 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted

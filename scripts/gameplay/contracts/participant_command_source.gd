@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## Where one participant's intent for a tick comes from, as the match asks for it. A source
-## may extend this or merely answer the same methods. A network source also exposes
-## `last_consumed_seq` (int, negative until a sent command is consumed) and
-## `last_was_neutral`, read by name; without them the session sequence is used.
+## Where one participant's intent for a tick comes from. A source may extend this or merely answer the
+## same methods. A network source also exposes `last_consumed_seq` (int, negative until a sent command
+## is consumed) and `last_was_neutral`, read by name; without them the session sequence is used.
 
 
 ## Asked once per tick for a live seat with nothing submitted. Null means no step at all: the

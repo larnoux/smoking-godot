@@ -1,11 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Source-informed adaptation of Smokin' Guns v1.1 HUD drawing at revision
 # 633725a6276cf2ab1be878d37fde0c953e79668a: code/cgame/cg_draw.c:2570,2631-2644,3413,3427-3435,
-# code/cgame/cg_drawtools.c:354, code/cgame/cg_main.c:371.
-# Original notices: Copyright (C) 1999-2005 Id Software, Inc.;
-# Copyright (C) 2000-2003 Iron Claw Interactive;
-# Copyright (C) 2005-2010 Smokin' Guns.
-# Distributed under GPL-2.0-or-later, WITHOUT ANY WARRANTY.
+# code/cgame/cg_drawtools.c:354, code/cgame/cg_main.c:371. Distributed under
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Where and how the gold centre print and the "Waiting for players" line are placed on a
 ## 640x480 design canvas scaled by `scale_factor` and centred on the viewport.

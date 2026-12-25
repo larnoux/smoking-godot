@@ -1,16 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived rules: Smokin' Guns v1.1, 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/game/bg_public.h GATLING_RANGE, GATLING_UP/DOWN and
-# ACTIVATE_RANGE; code/game/bg_pmove.c:3515-3625 (the gunner's view clamp and
-# orbit); code/game/g_sg_utils.c Gatling_Think and G_CanEntityBeActivated;
-# code/game/bg_misc.c gatling_mins/maxs and gatling_mins2/maxs2.
-# Original source notices:
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or later.
-# Distributed WITHOUT ANY WARRANTY; see the GPL for details.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): bg_public.h,
+# bg_pmove.c, g_sg_utils.c, bg_misc.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Where a gunner stands at a Gatling in the world, how far they may look, what makes them
 ## let go, and whether they can reach one to take it over. Geometry on values only.

@@ -1,12 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived hit location order, mesh names, fore/back names and body parts:
-# Smokin' Guns v1.1 commit 633725a6276cf2ab1be878d37fde0c953e79668a,
-# game/bg_public.h hit_locations and PART_* (1470-1512), game/bg_misc.c hit_info
-# (3411-3434).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Source-derived hit location order, mesh names, fore/back names and body parts: Smokin' Guns v1.1
+# commit 633725a6276cf2ab1be878d37fde0c953e79668a, game/bg_public.h hit_locations and PART_*
+# (1470-1512), game/bg_misc.c hit_info (3411-3434).
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## The original's 19 body hit locations. An index is the `hit_locations` enum value that
 ## `G_HitModelCheck` returns and `lasthurt_location` stores. The ids match the body damage

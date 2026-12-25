@@ -1,21 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived launch and trajectory rules: Smokin' Guns v1.1
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_weapon.c
-# (weapon_knife_fire 153-161, weapon_dynamite_fire 1398-1423,
-# weapon_molotov_fire 1431-1456, CalcMuzzlePointOrigin 1888-1905,
-# FireWeapon 1985-1987), g_missile.c (fire_knife 1258-1294, fire_dynamite
-# 1385-1454, fire_molotov 1456-1497, MISSILE_PRESTEP_TIME 27), bg_misc.c
-# (BG_EvaluateTrajectory 2601-2616, BG_EvaluateTrajectoryDelta 2656-2671,
-# BG_ModifyEyeAngles 3231-3284, BG_SetWhiskeyDrop 3346-3358), bg_public.h:41
-# (DEFAULT_GRAVITY 900 under SMOKINGUNS), q_shared.h:582 (SnapVector).
-# Copyright (C) 1999-2005 Id Software, Inc.; Copyright (C) 2000-2003 Iron Claw
-# Interactive; Copyright (C) 2005-2012 Smokin' Guns. GNU GPL version 2 or later;
-# WITHOUT ANY WARRANTY. See docs/PROVENANCE.md.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_weapon.c,
+# g_missile.c, bg_misc.c, bg_public.h, q_shared.h.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
-## The launch of a thrown knife, dynamite or Molotov, in legacy units (Z up; degrees as PITCH,
-## YAW, ROLL, pitch positive looking down). `launch` answers the trajectory exactly as the
-## original server put it in the entity state, so it compares field by field with captures.
-## The source's two world queries are injected callables; without them, the open-air answer.
+## The launch of a thrown knife, dynamite or Molotov, in legacy units: Z up, degrees as (PITCH, YAW,
+## ROLL), pitch positive looking down. The `tr*` fields equal the original's entity state, but
+## `trTime` counts from the throw. Without the two world-query callables the throw is in open air.
 
 const MovementSettings = preload("res://scripts/domain/movement/movement_settings.gd")
 

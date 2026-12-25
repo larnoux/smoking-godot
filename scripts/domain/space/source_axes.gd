@@ -1,9 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## The original's Z-up source units against the port's Y-up metres: the swap (-x, z, y) is its
-## own inverse, so both directions differ only in the scale.
-## Bit-exact by contract: `to_port` divides and `to_source` multiplies, because `v / 32.0` and
-## `v * (1.0 / 32.0)` differ and movement replays, baked spawn pools and prediction compare bits.
+## The original's Z-up units against the port's Y-up metres. Bit-exact: never swap `/` for `*`.
 ## The `.map` brush readers, culler frustum planes and item box roll use
 ## their own swaps and do not call here.
 

@@ -1,24 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived round-boundary rules: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a. `ClearItems` is game/g_main.c:2089-2163
-# with its two spawnflag defines at :2086-2087; its call sites are :2311 (Round
-# Teamplay / Bank Robbery, immediately before `g_round++` at :2313) and :3225 (Duel).
-# Supporting reads: game/g_mover.c:919-1005 (`InitMover`), :1223-1324 (`SP_func_door`),
-# :1348-1429 (`SP_func_door_rotating`), :1433-1450 (`func_breakable_die`),
-# :1505-1556 (`SP_func_breakable`); game/g_items.c:471-505 (`RespawnItem`);
-# game/g_target.c:185-196 (`Use_Target_Speaker`); game/g_sg_utils.c:471-500
-# (`LaunchGatling`); game/g_missile.c:141-168 (`G_InstantExplode`), :436-470
-# (`SetWhiskeyPool`), :516-540 (`BottleBreak`), :1258-1290 (`fire_knife`),
-# :1385-1450 (`fire_dynamite`), :1456-1480 (`fire_molotov`); game/g_utils.c:478-489
-# (`G_FreeEntity`); game/bg_public.h:199-222 (gametype_t), :458-500 (EF_*), :615
-# (WP_MOLOTOV), :1194 (MOD_DYNAMITE), :1350-1380 (entityType_t);
-# game/g_local.h:50-65 (FL_*), :130 (`gentity_t::flags`).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or later. It is
-# distributed WITHOUT ANY WARRANTY; see the GPL for details.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_main.c, g_mover.c,
+# g_items.c, g_target.c, g_sg_utils.c, g_missile.c, g_utils.c, bg_public.h, g_local.h.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive; 2005-2012 Smokin'
+# Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## What a round boundary (`ClearItems`, `g_main.c:2089-2163`) does to one entity: narrower
 ## than a match restart's `map_entity_rules.reset`, and a `DOOR_RETURN` door stays put.

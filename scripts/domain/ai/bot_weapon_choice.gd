@@ -6,9 +6,9 @@
 # 2005-2012 Smokin' Guns. GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
 extends RefCounted
 
-## BotChooseBestWeapon scans down the enum, excluding throwables. Take the first owned
-## weapon with loaded or reserve ammunition. With two pistols, return WP_AKIMBO.
-## The caller applies the resulting intent.
+## The source bot's weapon pick (BotChooseBestWeapon): the first owned weapon with loaded or reserve
+## rounds, scanning down the enum without the throwables. A pistol becomes an akimbo pair when the
+## bot has two. The caller applies the resulting intent.
 
 ## bg_public.h:593-614 in descending enum order, less WP_DYNAMITE/WP_MOLOTOV, which
 ## the source loop starts below, and WP_NONE, which it stops above.

@@ -1,15 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Source-derived mover trajectories: Smokin' Guns v1.1 commit
 # 633725a6276cf2ab1be878d37fde0c953e79668a, g_mover.c:2528-2740 and bg_misc.c.
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU General Public License version 2 or (at your option) later.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive; 2005-2012 Smokin'
+# Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
-## Where the original's server puts each func_rotating, func_bobbing and func_pendulum
-## at a given level time. Each has a fixed trajectory the client evaluates at `cg.time`,
-## so its pose is a pure function of the level time. The match and the capture driver
-## both pose them from here. Source units and degrees throughout.
+## Where the original's server puts each func_rotating, func_bobbing and func_pendulum: a pure
+## function of the level time. The match and the capture driver both pose them from here.
+## Source units and degrees throughout.
 
 enum Trajectory { STATIONARY, LINEAR, SINE }
 

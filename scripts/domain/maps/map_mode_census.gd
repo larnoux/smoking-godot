@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## Check actual spawns and objectives using normalized_class_counts and picker rules.
+## Each audited map's spawn and objective counts (`normalized_class_counts`) and the modes they allow.
 ## Source: Smokin' Guns v1.1 (633725a6276cf2ab1be878d37fde0c953e79668a).
 
 ## Counts of `team_CTF_redplayer`, `team_CTF_redspawn`, `team_CTF_blueplayer` and

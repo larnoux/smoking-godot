@@ -1,22 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Presentation-only adaptation of Smokin' Guns 1.1, commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a: cgame/cg_weapons.c
-# CG_MissileHitWall (WP_DYNAMITE and WP_MOLOTOV, 3598-3616) and CG_BottleBreak
-# (3283-3292), cgame/cg_effects.c CG_MakeExplosion (436-502), cgame/cg_localents.c
-# CG_AddSpriteExplosion (1060-1096), CG_AddFragment (590-720) and
-# CG_ReflectVelocity (365-390), cgame/cg_sg_utils.c CG_LaunchParticle (104-160),
-# scripts/wqfx.shader (wqfx/dynexp).
-# Copyright (C) 1999-2005 Id Software, Inc.; (C) 2000-2003 Iron Claw Interactive;
-# (C) 2005-2012 Smokin' Guns. GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_weapons.c,
+# cg_effects.c, cg_localents.c, cg_sg_utils.c, wqfx.shader.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
-## Blast: one wqfx/dynexp sprite raised a quarter of its radius, its two additive
-## stages cross-fading frames N and N+1 at 8 fps, and a dynamic light full for the
-## first half. No smoke and no debris: the source registers wqfx/smokeexp but never
-## draws it, and the blast event carries no surface.
-##
-## Original bottle: four glass gibs launched at (dx, dy, 1) * 100, dx and dy -1 or 0 (the
-## source's integer `(rand()%10)/5 - 1`), bouncing, tumbling, and sinking at the end.
-## Randomness is the caller's cosmetic generator; the gibs' floor test is a cosmetic ray.
+## Dynamite's blast sprite and light, and a broken bottle's glass gibs. The blast has no smoke or
+## debris, because the source draws none. Randomness is the caller's cosmetic generator and the
+## gibs' floor test is a cosmetic ray; neither may touch the game's.
 
 const Model = preload("res://scripts/presentation/weapons/registered_weapon_model.gd")
 const ContentImage = preload("res://scripts/adapters/content/content_image.gd")

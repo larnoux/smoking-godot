@@ -1,10 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived item presentation: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a; code/cgame/cg_ents.c CG_Item and its
-# `#ifndef SMOKINGUNS` bob/rotate block, cg_weapons.c CG_RegisterWeapon's
-# midpoint, g_sg_utils.c G_SetItemBox.
+# Source-derived item presentation: Smokin' Guns v1.1, 633725a6276cf2ab1be878d37fde0c953e79668a;
+# code/cgame/cg_ents.c CG_Item and its `#ifndef SMOKINGUNS` bob/rotate block, cg_weapons.c
+# CG_RegisterWeapon's midpoint, g_sg_utils.c G_SetItemBox.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2012 Smokin' Guns. GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
 ## Keep world items still because CG_Item excludes rotation under SMOKINGUNS.
 ## Use map_items.gd poses in Godot space. The light grid approximates the original

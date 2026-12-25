@@ -1,18 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-informed fire cue routing: Smokin' Guns 1.1, commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a: cgame/cg_main.c:1692
-# (cgs.media.firesound, sound/world/fire.wav), cgame/cg_localents.c:551-553 (one
-# looping fire sound per burning whiskey fire, all on ENTITYNUM_NONE),
-# game/g_missile.c:367 and 470 (WhiskeyBurn's G_Sound of the pool's noise_index,
-# sound/world/electro.wav, on every burn).
-# Copyright (C) 1999-2005 Id Software, Inc.; (C) 2000-2003 Iron Claw Interactive;
-# (C) 2005-2012 Smokin' Guns. GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_main.c,
+# cg_localents.c, g_missile.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
-## The Molotov's world sounds: the burning-fire loop and the burn cue. The weapon
-## bank serves only `sound/weapons/`, so these `sound/world/` files are verified here.
-##
-## The source adds every fire's loop on ENTITYNUM_NONE, and ioq3's OpenAL keeps one
-## loop per entity number, so one fire loop sounds however many burn, at the newest.
+## The Molotov's fire loop and burn cue, verified here because the weapon bank serves only
+## `sound/weapons/`. One loop sounds however many fires burn, at the newest: the source puts them
+## all on ENTITYNUM_NONE, and ioq3's OpenAL keeps one loop per entity number.
 
 const SoundBank = preload("res://scripts/presentation/audio/private_sound_bank.gd")
 

@@ -1,10 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-## The server tick a client draws other players at: `CL_AdjustTimeDelta` and `CL_SetCGameTime`
-## (code/client/cl_cgame.c:939-995, 1118-1156). It creeps toward the newest snapshot and backs
-## off when it came too near, so it settles about one interval behind on an even line.
-## Two departures: our server's ticks can run slow for seconds, which 2 ms a snapshot cannot
-## follow, so a snapshot older than the picture is answered by halving too; and a halving is
-## paid out over ticks instead of jumped.
+## The server tick a client draws other players at, about one snapshot interval behind on an even line:
+## `CL_AdjustTimeDelta`, `CL_SetCGameTime` (code/client/cl_cgame.c:939-995, 1118-1156). Two departures: a
+## snapshot older than the picture is halved toward too, and a halving is paid out over ticks.
 extends RefCounted
 
 const CREEP_MS: float = 1.0

@@ -5,16 +5,9 @@
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
 # 2005-2012 Smokin' Guns. GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
 extends RefCounted
-## What a Gatling looks like while it is built up or packed: pure timings on the
-## host's phase and the milliseconds spent in it. Presentation only.
-##
-## CG_Turret works from `time2`, the time the build ends; packing negates the clock,
-## so a pack plays the build backwards. Both reduce to `remaining_ms`.
-##
-##   tripod     folds out over the first TRIPOD_TIME (frame 21 closed -> 0 open)
-##   middle     hidden in first person until half the tripod time has passed
-##   magazine   hidden until one stage after the tripod
-##   g_mag_v    frame 40 until two stages remain, then 41 -> 0 (it slides home)
+## How a Gatling looks while it is built up or packed, from the host's phase and the milliseconds
+## spent in it. Presentation only. A pack plays the build backwards, so time every stage from
+## `remaining_ms`, which serves both.
 
 const GatlingMount = preload("res://scripts/domain/weapons/gatling_mount_rules.gd")
 const TRIPOD_FRAMES: int = 21

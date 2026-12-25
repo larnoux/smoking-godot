@@ -1,13 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived free-spectator mover: Smokin' Guns v1.1, code/game/bg_pmove.c --
-# the PM_SPECTATOR dispatch (:3929-3934), PM_FlyMove (:755-792), PM_Friction
-# (:288-357, whose spectator term is :346-348), Smokin' Guns' own PM_Accelerate
-# (:365-452), PM_CmdScale (:456-483) and the SMOKINGUNS movement-parameter block
-# (:50-68) -- and code/game/g_active.c SpectatorThink (:532-614), which is what
-# sets `ps.speed` to 400 and the trace mask that lets the spectator through bodies.
+# Derived from Smokin' Guns 1.1: bg_pmove.c, g_active.c.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2010 Smokin' Guns. GNU GPL version 2 or later, as published by the Free Software Foundation.
-# Distributed WITHOUT ANY WARRANTY. See the GPL for details.
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## PM_FlyMove uses only friction and acceleration. PM_SPECTATOR returns before
 ## PM_SetWaterLevel (bg_pmove.c:3933). The caller handles collision.

@@ -1,9 +1,7 @@
 extends SceneTree
-## Writes each map's light grid, already colour-shifted, to a sidecar that `pack_map_data.gd` packs beside the
-## bundles, so a release that ships no BSP can still light guns, placed models and bullet marks.
+## Writes each map's colour-shifted light grid to a sidecar, so a release without a BSP can light models.
 ##   GODOT --headless --path . --script tools/maps/light_grid_tool.gd -- write <all|id,id,...>
-## Exit code: the number of maps that failed. A BSP that cannot be opened writes no sidecar: one that said
-## "unreadable" would ship as if it were the grid.
+## Exits with the number of failed maps. An unreadable BSP must write no sidecar: it would ship as the grid.
 
 const MapLightGrid = preload("res://scripts/adapters/maps/map_light_grid.gd")
 const MapLoadProfile = preload("res://scripts/adapters/maps/map_load_profile.gd")

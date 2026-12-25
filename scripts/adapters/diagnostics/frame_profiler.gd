@@ -1,11 +1,8 @@
 class_name FrameProfiler
 extends RefCounted
-## Wall time per "group/leaf" section between begin() and end(), published by mark_frame(): a
-## physics section sums every tick between two rendered frames, which is what a frame pays.
-## Not a GPU or sampling profiler; unbracketed work is left for `engine_frame_metrics.gd`.
-## Disabled, every entry point is one bool test and a return. Main thread only: the table and
-## stack are static and unlocked, and scopes entered from a worker thread tore the table, so
-## there the recording calls return without recording anything.
+## Wall time per "group/leaf" section between begin() and end(), published by mark_frame(). A physics
+## section sums every tick between two rendered frames. Work outside a section is not measured here. The
+## tables are static and unlocked, so on a worker thread the recording calls return and record nothing.
 
 const MAX_DEPTH: int = 32
 

@@ -1,15 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived rule adaptation: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_main.c CheckDuel
-# (:3154-3443) and CheckExitRules (:1892-1978, the duellimit block at :1959-1978);
-# code/game/g_combat.c player_die/AddScore (:56-72, :728-782);
-# code/game/g_active.c ClientEvents' dead-body branch (:1793-1824) and
-# Cmd_BuyItem_f's gates via code/game/g_cmds.c:2534-2601;
-# code/game/g_main.c:243-251 cvar registrations; code/game/bg_public.h:199-222
-# gametype_t.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_main.c, g_combat.c,
+# g_active.c, g_cmds.c, bg_public.h.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2010 Smokin' Guns. GNU GPL version 2 or later, as published by the Free Software Foundation.
-# Distributed WITHOUT ANY WARRANTY. See the GPL for details.
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends "res://scripts/domain/modes/match_rules.gd"
 ## Compare round wins in sess.losses (g_main.c:3424) with duellimit. Only is_tied reads
 ## kills. The part scheduler owns session survival and the five stars.

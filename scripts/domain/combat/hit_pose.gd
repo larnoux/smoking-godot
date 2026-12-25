@@ -1,8 +1,7 @@
 extends RefCounted
-## Exactly the inputs `G_HitModelCheck` reads, so the animation state and the hit model
-## need not know each other. Source space: Quake units, Z up, degrees as (PITCH, YAW, ROLL).
-## Frames are absolute MD3 frames; `*_backlerp` is the fraction still owed to the old frame
-## (1.0 is entirely `*_old_frame`).
+## The inputs `G_HitModelCheck` reads, plus the port's lean, so the animation state and the hit model
+## need not know each other. Quake units, Z up, degrees as (PITCH, YAW, ROLL); only `lean_tilt` is in
+## radians. Frames are absolute MD3 frames; a `*_backlerp` of 1.0 is entirely `*_old_frame`.
 
 ## `ent->s.pos.trBase`.
 var origin: Vector3 = Vector3.ZERO

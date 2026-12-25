@@ -1,14 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived orchestration: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/g_active.c ClientThink_real
-# (1510-1523 STAT_KNOCKTIME countdown, 1627-1677 pmove then G_PlayerAngles and
-# G_RunLerpFrame), code/game/g_weapon.c (G_HitModelCheck callers 684/740/1006/1064),
-# code/game/g_combat.c (1373-1414 lasthurt_anim), code/game/bg_pmove.c PM_CrashLand
-# (the landing delta).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU GPL version 2 or later; WITHOUT ANY WARRANTY.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): g_active.c,
+# g_weapon.c, g_combat.c, bg_pmove.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## The authoritative side's picture of every participant's body: animation clock, hit pose, death clip.
 

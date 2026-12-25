@@ -1,5 +1,5 @@
 {
- "measured": "2026-11-07, 16 logical cores (Ryzen 7 5800X3D, 8 physical), 32 GB RAM; survey and survey_union rows 2026-11-08 (IMPORT-UNITS-4 wiring: per-map surveyall 16 wide, peak_bytes the old whole-lane survey's)",
+ "measured": "Measured with 16 logical cores and 32 GB RAM; survey and survey_union with 16 maps at a time, their peak_bytes from one survey of all maps.",
  "units": {
   "actor_facts": {
    "*": {

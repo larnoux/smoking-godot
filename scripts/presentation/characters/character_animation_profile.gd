@@ -1,27 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived presentation logic: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/cgame/cg_players.c:291-508, 1547-1693, 1718-1775;
-# code/game/bg_pmove.c:203-246, 1700-1837, 2181-2235, 2847-2868;
-# code/cgame/cg_players.c:3689-3722 (BOTH_DEATH_LAND playback);
-# code/game/g_client.c:792-839 (the BOTH_DEAD_* holds).
-# Original source notices:
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or (at your option) later.
-# Distributed WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU GPL for details.
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): cg_players.c,
+# bg_pmove.c, g_client.c.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
-## Presentation-only multipart character frame scheduler, fed clip dictionaries by the
-## private catalogue manifest.
-##
-## A death plays the server's clip, then holds its one-frame `BOTH_DEAD_*` clip
-## (DeathAnimRule.dead_hold_anim). A fall-off (BOTH_FALL, BOTH_FALL_BACK) holds its last
-## frame until `show_landing()` plays BOTH_DEATH_LAND and holds BOTH_DEAD_LAND. Only
-## BOTH_DEATH_DEFAULT is required: a missing death clip plays it instead, and a missing
-## hold clip holds the death clip's last frame.
+## Chooses the frames of a character's lower and upper parts; presentation only. Of the death
+## clips only BOTH_DEATH_DEFAULT is required: it replaces a missing death clip, and a missing hold
+## clip keeps the death's last frame. A fall-off holds its last frame until `show_landing()`.
 
 const LEGS_IDLE := "LEGS_IDLE"
 const LEGS_RUN := "LEGS_RUN"

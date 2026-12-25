@@ -1,12 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Source-informed presentation timing and pain selection: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/cgame/cg_event.c:683-705, cg_players.c:1897-1916,
-# cg_local.h:52, cg_main.c:1004-1015; code/game/g_active.c:74-79.
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2010 Smokin' Guns
-# GNU GPL version 2 or (at your option) later; WITHOUT ANY WARRANTY.
+# 633725a6276cf2ab1be878d37fde0c953e79668a. References: code/cgame/cg_event.c:683-705,
+# cg_players.c:1897-1916, cg_local.h:52, cg_main.c:1004-1015; code/game/g_active.c:74-79.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
 class_name ActorHitFeedback
 ## Presentation-only consumer of authoritative local-match hit events.

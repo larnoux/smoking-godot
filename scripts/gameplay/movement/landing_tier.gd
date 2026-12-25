@@ -2,10 +2,8 @@
 # Source-informed naming: Smokin' Guns v1.1 commit 633725a6276cf2ab1be878d37fde0c953e79668a,
 # code/game/bg_pmove.c:1255-1302 (PM_CrashLand's five landing events) and
 # code/cgame/cg_event.c:820-927 (what a client does with each).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU GPL version 2 or (at your option) later; WITHOUT ANY WARRANTY.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 ## The tier a landing is published as, from the pmove event that raised it. The server's
 ## session and a client's own predicted body both read this table, so they name a landing
 ## alike. Only the original's movement rules raise these events.

@@ -1,15 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived Duel intro/medal/spectate clock: Smokin' Guns v1.1 commit
-# 633725a6276cf2ab1be878d37fde0c953e79668a, code/game/bg_public.h (DU_INTRO_CAM,
-# DU_INTRO_DRAW, DU_CROSSHAIR_START, DU_CROSSHAIR_FADE, MEDAL_TIME), code/game/g_main.c
-# (Countdown, CheckDuel's du_introend and medal grant), code/game/g_active.c (the
-# camera/draw movement freeze, SF_DU_INTRO, the dead-to-spectator delay and button
-# press), code/game/g_client.c (ClientSpawn's WP_NONE draw) and
-# code/cgame/cg_draw.c:2748-2757 (the crosshair fade, mirrored server-side in
-# code/game/g_weapon.c:1971-1980 for accuracy).
+# Derived from Smokin' Guns 1.1 (633725a6276cf2ab1be878d37fde0c953e79668a): bg_public.h, g_main.c,
+# g_active.c, g_client.c, cg_draw.c, g_weapon.c.
 # Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
-# 2005-2010 Smokin' Guns. GNU GPL version 2 or later, as published by the Free Software Foundation.
-# Distributed WITHOUT ANY WARRANTY. See the GPL for details.
+# 2005-2010 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
 ## Compute Duel clocks without allocating each frame. Measure elapsed time from the
 ## specific event each method expects, whether round start, victory or death.

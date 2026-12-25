@@ -1,9 +1,7 @@
 extends RefCounted
-## Which gun indicators are drawn: the box the gun may lead inside, the line out of the
-## muzzle, and the barrel's sight markers. The settings switches and the F8 cycle share this
-## state, so they cannot disagree. Presentation only: none of it moves a shot.
-## Static because its two writers never coexist: the settings screen exists only with no
-## match running, the key only with one. Seeded on first use; never written back to config.
+## Which gun indicators are drawn. Presentation only: none of it moves a shot. The state is static
+## so the settings switches and the F8 cycle share it and cannot disagree. It is seeded from the
+## config on first use and never written back.
 
 const AimSettings = preload("res://scripts/domain/aim/aim_settings.gd")
 

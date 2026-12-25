@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## What a map load is for (capture, play, collision), as one table. The three columns
-## declare the same keys and `map_arena.gd` takes only a profile name, so a caller cannot
-## invent a fourth state. Only `capture` reads the two environment switches or writes the
-## byte-output global, and it restores what it found.
+## What each kind of map load (capture, play, collision) builds, as one table. All three declare the
+## same keys, and `map_arena.gd` takes only a profile name. Only `capture` lets the two environment
+## switches be read or the process-wide byte-output global be written, and that is put back after.
 
 const DevSwitches = preload("res://scripts/adapters/settings/dev_switches.gd")
 

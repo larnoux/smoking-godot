@@ -1,23 +1,13 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-derived domain logic: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
-# References: code/game/g_client.c:662-884 (BodySink, CopyToBodyQue),
-# code/game/g_local.h BODY_QUEUE_SIZE.
-# Original source notices:
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# This adaptation is free software under the GNU General Public License as
-# published by the Free Software Foundation, version 2 or (at your option) later.
-# Distributed WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU GPL for details.
+# Source-derived domain logic: Smokin' Guns v1.1, 633725a6276cf2ab1be878d37fde0c953e79668a.
+# References: code/game/g_client.c:662-884 (BodySink, CopyToBodyQue), code/game/g_local.h
+# BODY_QUEUE_SIZE.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends RefCounted
-## The eight left-behind bodies as a ring (CopyToBodyQue, BodySink); every client runs its
-## own from the replicated deaths and respawns, and they agree. A body is admitted when its
-## player respawns, not when they die. BodySink thinks on the 50 ms grid from 4000 ms after
-## admission: nothing before 10000 ms, one unit lower each think through 15000 ms (101 in
-## all), unlinked at the first think past 15000 ms. Duel bodies never sink. In round modes
-## every body from an earlier round goes at the next think after the round changes.
+## The eight left-behind bodies as a ring that sinks and expires them (CopyToBodyQue, BodySink).
+## Every client runs its own from the replicated deaths and respawns, so the answers may depend only
+## on those and the times passed in. A body is admitted when its player respawns, not when they die.
 
 const DeathAnimRule = preload("res://scripts/domain/death/death_anim_rule.gd")
 

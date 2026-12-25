@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 extends RefCounted
-## The header adapters' binary files begin with: a u32 tag (four bytes read little-endian, so
-## "SGNV" is 0x564E4753) and a u32 version, both little-endian. Each format keeps its own tag
-## and version and words its own refusals, which its readers match on. Static and scene-free,
-## so a builder's worker thread may call it.
+## The header of the adapters' binary files: a u32 tag and a u32 version, both little-endian, so "SGNV" is
+## 0x564E4753. Each format words its own refusals, and its readers match on those words. Static and
+## scene-free, so a builder's worker thread may call it.
 
 const HEADER_BYTES := 8
 

@@ -1,11 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Source-informed presentation: Smokin' Guns v1.1,
-# 633725a6276cf2ab1be878d37fde0c953e79668a.
+# Source-informed presentation: Smokin' Guns v1.1, 633725a6276cf2ab1be878d37fde0c953e79668a.
 # References: code/game/g_client.c:660-884 (CopyToBodyQue, BodySink).
-# Copyright (C) 1999-2005 Id Software, Inc.
-# Copyright (C) 2000-2003 Iron Claw Interactive
-# Copyright (C) 2005-2012 Smokin' Guns
-# GNU GPL version 2 or (at your option) later; WITHOUT ANY WARRANTY.
+# Copyright (C) 1999-2005 Id Software, Inc.; 2000-2003 Iron Claw Interactive;
+# 2005-2012 Smokin' Guns. GPL version 2 or later, WITHOUT ANY WARRANTY.
 extends Node3D
 ## Draws the bodies the domain BodyQueue keeps after their players respawn, as frozen copies
 ## of the character view. Drawing only: every client builds its own from the deaths it
